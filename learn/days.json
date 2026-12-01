@@ -15884,6 +15884,283 @@
           }
         ]
       }
+    },
+    {
+      "n": 68,
+      "stage": 3,
+      "week": 10,
+      "tpl": "chain",
+      "date": "2026-12-01",
+      "title": {
+        "zh": "复盘：三问读一本账",
+        "en": "Review: three questions, one ledger"
+      },
+      "subtitle": {
+        "zh": "阶段三第十九课。翻车周收尾：三问读账本——11 条分项是基线 2 加超额 9，回滚 8 分钟零新增，漏过的错法写成用例 #217；每个结论都要追到一个座位，没有座位的结论等于没发生。",
+        "en": "Stage 3, lesson nineteen. Closing the crash week: read the ledger with three questions — the 11 misses split into 2 baseline plus 9 excess, the rollback added zero in 8 minutes, and the unseen error mode became case #217; every conclusion must land on a seat, and a conclusion without one never happened."
+      },
+      "sections": [
+        {
+          "h": {
+            "zh": "机制：三问是三个检索式",
+            "en": "Mechanism: three questions are three queries"
+          },
+          "p": {
+            "zh": "翻车周走完了：13:40 新版上线、14:00 告警、14:48 指针切回 b7c1、灰度四步零新增走完——今天是阶段三的复盘日，把这一周读成经验。复盘的机制不是「开会总结」，是第 61 天那套方法照搬过来：带问句检索账本流水。三个问句各有各的检索式——第一问「哪烧的」查燃烧率曲线的尖峰（第 65 天的双窗线），尖峰对应的账本行就是烧钱现场；第二问「哪接住的」查处置时间线（第 66 天的三问判决），每个时间戳核对一次响应动作；第三问「哪漏的」查五闸清单的覆盖面（第 53 天），翻车错法逐个对 202 条回归集——在集合外就是漏。三问的产出不是感想，是三个座位：账本行、回滚按钮、回归集新用例。",
+            "en": "The crash week is done: the new build shipped at 13:40, the alert fired at 14:00, the pointer moved back to b7c1 at 14:48, and the four gradation steps walked with zero new misses — today is stage three's review day, reading that week into experience. Review is not 'a meeting to summarize'; it is day 61's method carried over: query the ledger with question sentences. Each of the three questions has its own query — 'where did it burn' reads the spike on the burn-rate curve (day 65's dual-window lines), and the ledger rows under the spike are the burn site; 'what caught it' reads the response timeline (day 66's three-question verdict), checking one response action per timestamp; 'what slipped through' reads the five-gate list's coverage (day 53), matching the crash's error mode against the 202-case regression set — outside the set means missed. The three questions produce no sentiments, only three seats: a ledger row, the rollback button, and a new regression case."
+          },
+          "deep": {
+            "zh": "为什么三问按这个顺序？第一问先定账：不知道烧了多少，后面全是情绪。第二问再定性：接住的部分是资产（回滚按钮、快检清单），要写进下次演练；漏过的部分是负债。第三问才动笔：每个漏点落到一个座位——写回第 62 天的两处（版本头一行、回归集一条）。顺序反过来（先讨论「以后注意什么」再查账）产出的是金句，不是座位；金句三天就忘，座位每次运行都会被走到。",
+            "en": "Why this order? Question one fixes the account first: without knowing how much burned, everything after is emotion. Question two classifies: what caught the error is an asset (the rollback button, the quick-check list) to write into the next drill; what slipped is a liability. Only question three picks up the pen: each miss lands on a seat — day 62's two places (one header line, one regression case). Reverse the order (discuss 'lessons' before checking the ledger) and you produce slogans, not seats; slogans fade in three days, but seats are walked through on every future run."
+          }
+        },
+        {
+          "h": {
+            "zh": "算一笔账：11 条烧在哪",
+            "en": "The math: where the 11 misses burned"
+          },
+          "p": {
+            "zh": "先列分项再写总数。翻车周的总学费是 11 条错分，分两笔：基线本来烧的——稳态错分率 0.167 条/时（第 65 天的 1× 线），告警前后共 12 小时观察窗，2 条，这笔钱不翻车也要烧，不算学费；缺陷超额烧的——新版 13:40 上线后燃烧率跳到 1.8 条/时，超出基线约 1.63 条/时，从上线到 14:00 冻结再加长窗回看，超额 9 条，这笔才是翻车的学费。核对：2 + 9 = 11，与账本行数一致。再看接住的部分值多少钱：14:48 回滚到快检全绿共 8 分钟，之后停线 48 分钟内零新增错分，灰度四步四天零新增——处置侧没有花一分学费。漏的部分：嵌套转义错法不在 202 条回归集里，五闸全绿照样放行——这就是为什么学费必须变成用例 #217：下一个版本的回归集是 203 条，同样的错法第二次出现时会被闸三当场拦下。",
+            "en": "Itemize first, total last. The crash week's tuition is 11 misclassified tickets in two piles: the baseline's share — the steady miss rate of 0.167 per hour (day 65's 1× line) over a 12-hour window around the alert is 2 misses, money that would have burned anyway, not tuition; the defect's excess — after the 13:40 ship the burn rate jumped to 1.8 per hour, about 1.63 over baseline, and from ship to the 14:00 freeze plus the long-window look-back the excess is 9 misses, and that pile is the tuition. Check: 2 + 9 = 11, matching the ledger rows. Now what the response was worth: from the 14:48 rollback to a green quick check took 8 minutes, the 48-minute stoppage added zero new misses, and the four gradation steps added zero across four days — the response side spent no tuition. What slipped: the nested-escape error mode was outside the 202-case regression set, so all five gates passed it — which is exactly why the tuition must become case #217: the next version's regression set is 203 cases, and the same error mode gets caught at gate three the second time it appears."
+          },
+          "deep": {
+            "zh": "为什么把「基线本来烧的 2 条」从学费里剔除？因为它决定复盘的改进目标。如果不剔除，你会把目标定成「下次翻车少烧 11 条」——但基线的 2 条与版本质量无关，怎么改进发布流程都省不掉；真正可改进的敞口只有超额的 9 条，而它由两个旋钮决定：发现速度（14:00 告警，20 分钟）和处置速度（14:48 回滚，48 分钟）。复盘把 9 条拆到这两个旋钮上：告警再快也只是分钟级，真正的大头是「敢不敢立刻退」——第 66 天那一分钟判决保住的正是这 9 条里的 7 条。",
+            "en": "Why exclude the baseline's 2 from tuition? Because it sets the improvement target. Without the exclusion you'd aim to 'burn fewer than 11 next time' — but the baseline's 2 has nothing to do with build quality and no release process saves it; the only improvable exposure is the excess 9, governed by two knobs: detection speed (the 14:00 alert, 20 minutes) and response speed (the 14:48 rollback, 48 minutes). The review splits the 9 across the knobs: detection is already minutes-fast, the big lever is 'dare to retreat at once' — day 66's one-minute verdict is what saved 7 of those 9."
+          }
+        },
+        {
+          "h": {
+            "zh": "误区：复盘不是追责会",
+            "en": "Misconception: review is not a blame meeting"
+          },
+          "p": {
+            "zh": "复盘最常见的死法是开成追责会。错的问题问「谁的锅」：是 13:40 按发布键的人吗？换掉他，13:40 的发布路径一点没变——嵌套转义依然不在 202 条里，五闸依然全绿，下一次翻车换个人按键而已。对的问题问「哪个座位没挡住」：这次是回归集（闸三的 202 条没见过这个错法），下次就是它——写回用例 #217，座位补上，账才清。第二个误区是「复盘＝开个总结会」：会开完结论散在会议纪要里，而纪要不在任何一次运行的必经路上——第 62 天说过，结论没有座位就不存在。第三个误区是「翻车丢人，少提为妙」：这次 11 条学费买了三个 discoveries（闸的覆盖边界、回滚按钮可用、灰度刻度可信），不说出来等于白交学费，下月原样再烧一遍。",
+            "en": "Review's most common death is becoming a blame meeting. The wrong question asks 'whose fault': the person who pressed ship at 13:40? Replace them and nothing about the path changes — nested escapes are still outside the 202 cases, the five gates still pass all green, and the next crash just waits for a different finger. The right question asks 'which seat failed to block': this time it's the regression set (gate three's 202 cases never saw this error mode) — write back case #217, the seat is patched, the account settles. Misconception two: 'review = a summary meeting'; when it ends, the conclusions scatter into minutes that sit on no run's mandatory path — day 62's rule: a conclusion without a seat does not exist. Misconception three: 'crashes are embarrassing, mention them less'; this crash's 11 misses bought three discoveries (the gates' coverage boundary, a working rollback button, credible gradation steps) — not saying them out loud means paying tuition for nothing and burning the same money again next month."
+          },
+          "deep": {
+            "zh": "追责叙事为什么总是赢？因为它更省力：指一个人比审计一张清单快得多。但它省下的力气会加倍还回去——追责会之后团队的理性策略是「少发布、少试新、多签字」，恰好把第 64 天的错误预算里最值钱的 70 条试新额度冻结掉：第二年稳态照烧 20 条，试新的收益归零。复盘制度真正的对手不是某次事故，是这种从账本退回情绪的引力——所以三问必须写成检索式，让会议从「谁来讲讲感受」变成「把这三张查询结果投出来」。",
+            "en": "Why does blame always win? It's cheaper: pointing at a person beats auditing a checklist. But the saved effort is repaid double — after a blame meeting the rational team strategy is 'ship less, try less, sign more', which freezes the most valuable line of day 64's error budget: the 70-miss trial allocation. Next year the steady 20 burns as usual while trial returns drop to zero. The real opponent of review culture isn't any incident; it's this gravity pulling the ledger back into emotion — which is why the three questions must be written as queries, turning the meeting from 'share your feelings' into 'project these three query results'."
+          }
+        },
+        {
+          "h": {
+            "zh": "延伸：每个结论要一个座位",
+            "en": "Extension: every conclusion needs a seat"
+          },
+          "p": {
+            "zh": "翻车周的三问各追到一个座位，收束成三行写回：版本头加一行「2026-11-23 嵌套转义翻车，v2.5 修复，灰度四步重上」；回归集加用例 #217「同窗口同表查询 ≤1 次」（第 62 天已落笔，本周灰度全绿是它的首次实战）；演练清单加一项「灰度自动退回触发测试」——判决是预写的，触发逻辑也要预验。再往前看：这套「烧钱 → 三问 → 座位」的回路就是阶段三的收官形状——第 84 天的迁移考会让你把 2000 条分诊线从零走一遍，复盘回路是考纲里唯一不能缺考的一站。第 85 天起进入阶段四（RAG 与知识系统），你会在那里再见到今天的主题：检索流水（第 61 天的问句账本）本身就是一个小型知识库，复盘流就是它的第一批语料。",
+            "en": "The crash week's three questions each land on a seat, closing into three write-backs: the header gains a line '2026-11-23 nested-escape crash, fixed in v2.5, re-released through four gradation steps'; the regression set gains case #217 'same-window same-table queries ≤1' (penned on day 62; this week's all-green gradation was its first live test); the drill list gains 'gradation auto-retreat trigger test' — the verdict is pre-written, so the trigger logic must be pre-verified. Looking ahead: this 'burn → three questions → seat' loop is stage three's closing shape — day 84's migration exam will have you walk the 2,000-item triage line from scratch, and the review loop is the one station you cannot skip. From day 85, stage four (RAG & knowledge) begins, and today's theme returns there: the queried ledger flow (day 61) is already a small knowledge base, and review notes are its first corpus."
+          },
+          "deep": {
+            "zh": "为什么说回归集「越滚越厚」是复利？算一下边际：回归集 202 条时，闸三的盲区是「没见过的错法」，翻一次车补一条，盲区单调收窄；假设错法总量有限（工程系统里通常如此），翻车次数 N 之后盲区趋近于零——每次翻车的学费都在给下一次翻车降价。这条曲线和第 14 天的前缀缓存同构：一次性成本（翻车的疼）换来永久性的单价下降（同样的错不再犯）。所以成熟团队不怕翻车，怕的是翻完没有 +1：费用交了，资产没入账。",
+            "en": "Why is a 'thickening' regression set compound interest? Marginal math: at 202 cases, gate three's blind spot is 'error modes never seen'; each crash adds one case and the blind spot shrinks monotonically. If the total set of error modes is finite (usually true in engineering systems), the blind spot tends to zero after N crashes — every crash's tuition lowers the price of the next one. The curve is isomorphic to day 14's prefix cache: a one-time cost (the pain of the crash) buys a permanent unit-price drop (the same mistake never again). Mature teams don't fear crashes; they fear crashing without the +1: the fee is paid but the asset never books."
+          }
+        }
+      ],
+      "action": {
+        "h": {
+          "zh": "动手（15 分钟）",
+          "en": "Hands-on (15 min)"
+        },
+        "p": {
+          "zh": "给你自己最近一次「翻车」（改坏过的配置、写砸过的提示、删错过的文件）开一次三问复盘：① 哪烧的：把损失折成一个数。（提示：别算情绪账——重做 40 分钟就写 40 分钟，别写「一下午」。）② 哪接住的：当时是什么让你止损？（提示：接住你的那个动作，就是该写进清单的资产。）③ 哪漏的：事前的哪道检查见过这类错吗？（提示：没见过就写下一条新用例——座位落笔，复盘才算闭环。）",
+          "en": "Run a three-question review on your own latest crash (a config you broke, a prompt you botched, a file you deleted): (1) where did it burn — fold the loss into one number (don't book emotions: 40 minutes of rework is 40 minutes, not 'an afternoon'). (2) what caught it — the action that stopped your bleeding is the asset that belongs on a checklist. (3) what slipped through — did any pre-existing check know this error class? If not, write one new case: the seat gets its line, and only then is the review closed."
+        }
+      },
+      "takeaway": {
+        "zh": "复盘＝带三问读账本：哪烧的（11 条＝基线 2＋超额 9）、哪接住的（回滚 8 分钟零新增）、哪漏的（嵌套转义不在 202 条里）——每问追到一个座位，漏过的写成用例 #217；结论没有座位就等于没发生，下月原样再烧一遍。",
+        "en": "Review = reading the ledger with three questions: where it burned (11 = baseline 2 + excess 9), what caught it (rollback, 8 minutes, zero new), what slipped (nested escapes, outside the 202 cases) — each question lands on a seat, and the miss becomes case #217; a conclusion without a seat never happened, and next month burns the same money again."
+      },
+      "anim": {
+        "tpl": "chain",
+        "hook": {
+          "zh": "翻车不可怕，同一块石头绊两回才可怕——复盘把石头搬进账本。",
+          "en": "A crash isn't scary; stepping on the same stone twice is — review carries the stone into the ledger."
+        },
+        "coverHook": {
+          "zh": "11 条学费复盘完，下月 0 条重烧",
+          "en": "11 misses reviewed, zero re-burned next month"
+        },
+        "question": {
+          "zh": "翻车周复盘会：三问读一本账",
+          "en": "Crash-week review: three questions, one ledger"
+        },
+        "steps": [
+          {
+            "k": "gather",
+            "tagZh": "问一 · 哪烧的",
+            "tagEn": "Q1 · where it burned",
+            "capZh": "燃烧率尖峰对回账本行（第 65 天）",
+            "capEn": "burn-rate spike maps to ledger rows (day 65)",
+            "inZh": "一周账本流水",
+            "inEn": "one week of ledger rows",
+            "outZh": "11 条分项 · 基线 2＋超额 9",
+            "outEn": "11 split · baseline 2 + excess 9",
+            "tok": "0 token"
+          },
+          {
+            "k": "defect",
+            "tagZh": "问二 · 哪接住的",
+            "tagEn": "Q2 · what caught it",
+            "capZh": "处置时间线逐点核对（第 66 天）",
+            "capEn": "response timeline, point by point (day 66)",
+            "inZh": "告警 14:00 · 三问判决",
+            "inEn": "14:00 alert · the verdict",
+            "outZh": "回滚 8 分钟 · 零新增",
+            "outEn": "rollback 8 min · zero new misses",
+            "tok": "快检 0.26 美元"
+          },
+          {
+            "k": "doc",
+            "tagZh": "问三 · 哪漏的",
+            "tagEn": "Q3 · what slipped",
+            "capZh": "错法对 202 条回归集（第 53 天）",
+            "capEn": "error mode vs the 202 cases (day 53)",
+            "inZh": "嵌套转义 · 集合外",
+            "inEn": "nested escapes · outside the set",
+            "outZh": "新用例 #217 · 座位落笔",
+            "outEn": "case #217 · seat penned",
+            "tok": "0.02k"
+          }
+        ],
+        "retry": {
+          "failZh": "✗ 开成追责会——石头还在原地",
+          "failEn": "✗ a blame meeting — the stone hasn't moved",
+          "okZh": "✓ 三问各追到座位——教训进新版",
+          "okEn": "✓ three questions, three seats — the lesson ships"
+        },
+        "mergeZh": "三问三个座位：账本行 · 回滚按钮 · 回归集 #217——复盘闭环合拢",
+        "mergeEn": "Three seats: the ledger row · the rollback button · case #217 — the review loop closes",
+        "readoutZh": [
+          {
+            "num": "11 条",
+            "cap": "翻车周学费 · 基线 2＋超额 9"
+          },
+          {
+            "num": "8 分钟",
+            "cap": "回滚处置 · 零新增错分"
+          },
+          {
+            "num": "+1",
+            "cap": "回归集 202→203 · 用例 #217"
+          }
+        ],
+        "readoutEn": [
+          {
+            "num": "11",
+            "cap": "crash-week tuition · baseline 2 + excess 9"
+          },
+          {
+            "num": "8 min",
+            "cap": "rollback response · zero new misses"
+          },
+          {
+            "num": "+1",
+            "cap": "regression 202→203 · case #217"
+          }
+        ],
+        "note": {
+          "zh": "示意：同一周翻车账本的复盘（第 65–67 天的线）。三问是三个检索式，产出是三个座位——超额 9 条拆给发现速度（20 分钟告警）与处置速度（48 分钟回滚）；嵌套转义在 202 条之外，五闸放行，写成 #217 后下一版回归集 203 条。追责会省下的审计力气，会用冻结试新额度的形式加倍还回去。",
+          "en": "Illustrative: reviewing the same week's crash ledger (days 65–67's lines). Three questions are three queries, and their output is three seats — the excess 9 splits across detection speed (the 20-minute alert) and response speed (the 48-minute rollback); nested escapes sat outside the 202, five gates passed, and as #217 the next regression set is 203. The audit effort a blame meeting saves is repaid double as frozen trial budget."
+        },
+        "viz": [
+          {
+            "chips": [
+              {
+                "tag": "账本 7 天"
+              },
+              {
+                "tag": "→",
+                "alt": true
+              },
+              {
+                "tag": "尖峰 14:00"
+              },
+              {
+                "tag": "→",
+                "alt": true
+              },
+              {
+                "tag": "三问三座位",
+                "merged": true
+              }
+            ],
+            "label": "每问追到一个座位，不算情绪账",
+            "en": "Each question lands on a seat — no emotion bookings"
+          },
+          {
+            "wide": true,
+            "bars": [
+              {
+                "tag": "超额烧 9 条 · 缺陷 1.8 条/时",
+                "val": 82,
+                "cls": "",
+                "txt": "上线到冻结 · 真学费"
+              },
+              {
+                "tag": "基线烧 2 条 · 0.167 条/时",
+                "val": 18,
+                "cls": " materin-learn-viz__bar--en",
+                "txt": "不翻车也要烧 · 不算学费"
+              },
+              {
+                "tag": "回滚后 4 天 · 新增 0 条",
+                "val": 2,
+                "cls": "",
+                "txt": "灰度四步零新增"
+              }
+            ],
+            "label": "11 条 ＝ 基线 2 ＋ 超额 9",
+            "en": "11 = baseline 2 + excess 9"
+          },
+          {
+            "routes": [
+              {
+                "tag": "「复盘＝开个总结会」",
+                "cls": "",
+                "verdict": "✗ 没座位的结论必复发",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "「先找是谁的锅」",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "✗ 换人不改发布路径",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "「翻车丢人，少提为妙」",
+                "cls": "",
+                "verdict": "✗ 不写回，下月再翻",
+                "vcls": " materin-learn-viz__route-word--bad"
+              }
+            ],
+            "label": "三个误区都让复盘停在会议室",
+            "en": "All three traps keep the review in the meeting room"
+          },
+          {
+            "routes": [
+              {
+                "tag": "第 84 天 · 阶段三迁移考",
+                "cls": "",
+                "verdict": "复盘是必考站"
+              },
+              {
+                "tag": "第 85 天 · RAG 建库",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "复盘流就是语料"
+              },
+              {
+                "tag": "每次翻车 ＋1 用例",
+                "cls": "",
+                "verdict": "✓ 回归集越滚越厚",
+                "vcls": " materin-learn-viz__route-word--ok"
+              }
+            ],
+            "label": "座位越厚，下次翻车越便宜",
+            "en": "The thicker the seats, the cheaper the next crash"
+          }
+        ]
+      }
     }
   ]
 }
