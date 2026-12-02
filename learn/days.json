@@ -16161,6 +16161,283 @@
           }
         ]
       }
+    },
+    {
+      "n": 69,
+      "stage": 3,
+      "week": 10,
+      "tpl": "chain",
+      "date": "2026-12-02",
+      "title": {
+        "zh": "值班手册：判决先写好",
+        "en": "Runbook: verdicts pre-written"
+      },
+      "subtitle": {
+        "zh": "阶段三第二十课。翻车周散会，机制钉进一页纸：手册每行三栏——读数、人、动作；判决预写在没事故的日子，冻结目标 15 分钟，回滚演练每月 15 分钟保鲜；没有手册的值班室，每次事故都在现场重新发明判决。",
+        "en": "Stage 3, lesson twenty. The crash week adjourns and the mechanism gets pinned to one page: every runbook row has three fields — reading, person, action; verdicts are pre-written on calm days, the freeze target is 15 minutes, and a 15-minute monthly drill keeps the rollback fresh; without a runbook, every incident re-invents its verdict live."
+      },
+      "sections": [
+        {
+          "h": {
+            "zh": "机制：手册是预写的判决",
+            "en": "Mechanism: the runbook is pre-written verdicts"
+          },
+          "p": {
+            "zh": "翻车周的散会礼是把机制钉进一页纸。值班手册不是文档，是判决的预写：每行三栏——读数（什么线响了）、人（谁动手）、动作（几分钟内做完）。三行条目把第 64–67 天的机制各钉一行：燃烧率行接第 65 天的双窗线（14×/1 时、5×/6 时），判决栏接第 66 天的三问（入口性？烧钱速率？有座位吗？），刻度行接第 67 天的四步灰度（超 1× 自动退回上一步）。判决为什么必须预写？第 66 天的分岔点在 14:08 那一分钟——回滚版和修前进版从同一读数出发，走出 5 条额度的差；现场想判决的人顶着告警的压力，判决必然漂移。手册把「想」挪到没事故的日子：判决栏写死「入口性一律退，退不需要审批理由；修前进才需要写明为什么不退」——第 66 天的举证倒置，今天是它落笔的日子。",
+            "en": "The crash week's closing ceremony pins the mechanisms onto one page. A runbook is not documentation; it is pre-written verdicts: every row has three fields — the reading (which line fired), the person (who acts), the action (done within how many minutes). Three rows pin days 64–67 one each: the burn-rate row wires day 65's dual-window lines (14×/1h, 5×/6h), the verdict column carries day 66's three questions (entry-point? burn rate? a seat?), the scale row carries day 67's four-step gradation (over 1× auto-retreats one step). Why must verdicts be pre-written? Day 66's fork sat at 14:08 — the rollback and fix-forward rooms left from the same reading and ended 5 allowances apart; a person deciding live under alarm pressure drifts. The runbook moves the thinking to a day without incidents: the verdict column reads 'entry-point errors always retreat; retreat needs no approval reason; fixing forward requires stating why not retreat' — day 66's burden reversal, and today is the day it gets penned."
+          },
+          "deep": {
+            "zh": "为什么只有三栏？因为值班室读手册的带宽是一条行：读数要能被机器判断（不靠「感觉不对」），人要具体到名字或班次（第 65 天的 10 分钟找人就是没写名字的代价），动作要带时限（15 分钟冻结、8 分钟快检）。多一栏就多一处现场争议；少一栏就多一次「先讨论再动手」。第 56 天说过告警的预算是注意力——手册是同一预算在文档侧的形态：一行一个判决，不写解释，解释住在第 61 天的复盘语料里。",
+            "en": "Why only three fields? A control room reads the runbook one row at a time: the reading must be machine-checkable (not 'something feels off'), the person must be a name or a shift (day 65's 10 minutes of finding someone is the price of not writing a name), the action must carry a time limit (15-minute freeze, 8-minute quick check). One field more invites live debate; one field less invites 'let's discuss first'. Day 56 said an alert's budget is attention — the runbook is that same budget in document form: one verdict per row, no explanations; explanations live in day 61's review corpus."
+          }
+        },
+        {
+          "h": {
+            "zh": "算一笔账：40 分压到 15 分",
+            "en": "The math: 40 minutes down to 15"
+          },
+          "p": {
+            "zh": "先列分项再写总数。第 65 天的冻结花了 40 分钟，拆开是三笔：找人 10 分钟（手册没写名字，值班表靠翻通讯录）、想判决约 15 分钟（现场争论退还是修）、查座位 15 分钟（找检查点和快检清单）。手册把后两笔预写掉：判决栏写死退路（0 分钟）、座位直接印在条目里（查座 2 分钟），加上动手 3 分钟，冻结压到 15 分钟——核对：10＋2＋3＝15。按翻车速率 1.8 条/时，省下的 25 分钟＝0.75 条错分；一年按 4 次事故算是 3 条——钱不算多，但主要收益是「每次事故的处置时长变成常数」：值班室从即兴表演变成照表执行。演练的账单独算：没演练的回滚首按 30 分钟（第 66 天），每月 15 分钟演练把它钉回 8 分钟——快检 40 条 0.26 美元，一次演练的成本不到一次事故的百分之一。",
+            "en": "Itemize first, total last. Day 65's freeze took 40 minutes, in three piles: finding the person, 10 minutes (no name in the runbook; the roster meant scrolling a directory); deliberating the verdict, about 15 minutes (arguing retreat vs fix-forward live); finding the seat, 15 minutes (locating the checkpoint and the quick-check list). The runbook pre-writes the last two piles: the verdict column pins the retreat (0 minutes) and the seat is printed into the row (2 minutes of checking), plus 3 minutes to act — freeze drops to 15. Check: 10 + 2 + 3 = 15. At the crash rate of 1.8 misses per hour, the saved 25 minutes = 0.75 misses; at four incidents a year that is 3 misses — not much money, but the main win is that response time becomes a constant: the control room goes from improvisation to reading off a sheet. Drills bill separately: an undrilled rollback first-press took 30 minutes (day 66); a 15-minute monthly drill pins it back to 8 — the 40-case quick check costs $0.26, under one percent of one incident."
+          },
+          "deep": {
+            "zh": "为什么「处置时长是常数」比省钱重要？因为成本模型的形状变了：没有手册时，处置时长是随机变量——30 分钟还是 3 小时取决于当晚谁值班；手册把方差砍掉，错误预算（第 64 天）的敞口计算才能从「按最坏情况留」变成「按 15 分钟算」，省下的敞口就是敢试新的额度。这和第 44 天批处理同构：批处理把请求形状标准化让吞吐可算，手册把处置形状标准化让风险可算。",
+            "en": "Why does 'response time as a constant' matter more than the money? Because the cost model's shape changes: without a runbook, response time is a random variable — 30 minutes or 3 hours depending on who is on call; the runbook cuts the variance, so the error budget's (day 64) exposure math can shift from 'reserve for the worst case' to 'compute at 15 minutes', and the freed exposure is exactly the trial allowance. Isomorphic to day 44's batching: batching standardizes request shape so throughput is computable; the runbook standardizes response shape so risk is computable."
+          }
+        },
+        {
+          "h": {
+            "zh": "误区：手册不是文档是判决",
+            "en": "Misconception: a runbook is verdicts, not documents"
+          },
+          "p": {
+            "zh": "其一：「手册写完就行」。判决没演练过等于没写——第 67 天的灰度自动退回是判决，触发逻辑也要预验（第 68 天演练清单的新增项）；没验过的判决在事故日第一次运行，和没写一样。其二：「出事再翻手册来得及」。手册三行读一遍只要 1 分钟，但现场最贵的就是第 1 分钟：告警响起的头几分钟人在确认「是不是真的」，判决窗口就在这段时间里错过——第 66 天修前进版的 14:08 判决就是这么滑出去的。其三：「手册让负责人写」。负责人知道机制，但不知道执行面：第 65 天那 10 分钟找人，只有值过班的人知道花在哪——手册由值班的人写，负责人只审判决栏是否与账本一致。",
+            "en": "One: 'write it and it's done.' An undrilled verdict was never written — day 67's gradation auto-retreat is a verdict, and its trigger logic must be pre-verified (day 68's new drill item); a verdict that runs for the first time on incident day is as good as absent. Two: 'we can open the runbook when it happens.' Reading three rows takes one minute, but the most expensive minute is the first: in the opening minutes of an alarm people are busy confirming 'is this real', and that is exactly when the verdict window closes — day 66's 14:08 fix-forward verdict slipped out this way. Three: 'the owner should write it.' The owner knows the mechanisms but not the execution surface: only someone who has been on call knows where day 65's 10 minutes went — the person on call writes the runbook; the owner only audits that the verdict column matches the ledger."
+          },
+          "deep": {
+            "zh": "为什么「现场判决必然漂移」值得单独说？第 66 天已给出机制：激励惩罚「诚实的快退」时，团队偏向「体面的慢修」。告警压力只是放大器：事故现场的新信息（积压数字、群里的催问）不断涌入，任何当场权衡都会被最新的、最响的信息带偏——第 40 天的位置权重在人身上同样成立。预写判决等于把位置钉死：事故日的第一动作不是权衡，是翻到那一行照做；权衡留给复盘（第 61 天），那里有时间核对每一条信息。",
+            "en": "Why does 'live verdicts always drift' deserve its own note? Day 66 gave the mechanism: when incentives punish honest fast retreats, teams drift toward graceful slow fixes. Alarm pressure is only an amplifier: fresh information keeps arriving (backlog counts, chat pings), and any live weighing gets pulled by the newest, loudest input — day 40's position weights hold on people too. Pre-written verdicts pin the position: the first action on incident day is not weighing but flipping to the row and executing; the weighing belongs to review (day 61), where there is time to check every input."
+          }
+        },
+        {
+          "h": {
+            "zh": "延伸：判决跟着演练保鲜",
+            "en": "Extension: verdicts stay fresh by drill"
+          },
+          "p": {
+            "zh": "手册三行落笔后，保鲜机制是每月 15 分钟的演练清单：回滚演练（第 66 天：找座位→切指针→快检 40 条）、灰度自动退回触发测试（第 68 天新增：判决是预写的，触发逻辑也要预验）、冻结计时（从告警响起到冻结完成，目标 15 分钟，超时改手册而不是改人）。往前看：第 84 天迁移考的手册要跟着重标定——合同审查线的冻结动作不同（停的是审而非分）、判据更紧（一次错审≈60 条错分），三栏不变、读数与动作换值；第 85 天 RAG 建库的第一条手册行也在这里预演：检索命中率跌破 SLO 即冻结索引切换——同一张表，换了考察对象。",
+            "en": "Once the three rows are penned, freshness comes from a 15-minute monthly drill list: the rollback drill (day 66: find the seat → flip the pointer → 40-case quick check), the gradation auto-retreat trigger test (day 68's new item: verdicts are pre-written, so triggers must be pre-verified), and freeze timing (from alert to freeze done, target 15 minutes; when late, fix the runbook, not the person). Ahead: day 84's migration exam re-calibrates the runbook — the contract line freezes reviews, not triage, and its verdicts tighten (one bad review ≈ 60 misses); the three fields stay, the readings and actions swap values. Day 85's RAG build rehearses its first runbook row here: retrieval hit rate under SLO freezes the index switch — same sheet, new subject."
+          },
+          "deep": {
+            "zh": "为什么演练排「每月」而不是「每季」？保鲜期由两个衰减速度决定：人事更替（新值班的人没按过按钮）和系统漂移（指纹座位、白名单、分配器配置都被别的改动在挪）。月度节奏同时覆盖两者：任何一次真实事故最多隔一个月就有一次演练校准；季度排期会让新人带着没按过的按钮值半年班——第 66 天那 30 分钟首按，就是半年攒下的利息。",
+            "en": "Why monthly drills, not quarterly? The freshness period decays at two speeds: staff rotation (new people have never pressed the button) and system drift (fingerprint seats, whitelists and dispatcher configs are being moved by unrelated changes). A monthly cadence covers both: any real incident is at most a month from a drill calibration; a quarterly schedule lets a newcomer carry an unpressed button for half a year — day 66's 30-minute first press was six months of accrued interest."
+          }
+        }
+      ],
+      "action": {
+        "h": {
+          "zh": "动手（15 分钟）",
+          "en": "Hands-on (15 min)"
+        },
+        "p": {
+          "zh": "给你自己最常救火的那条线写三行值班手册：① 写读数、人、动作三栏——人写到名字，动作带时限。（提示：读数写不出，说明第 56 天的三张表还没建——先补表再写手册。）② 给其中一行预写判决：什么情况一律退，不许现场权衡。（提示：判决栏抄第 66 天的举证倒置——退不需要理由，修前进才要写明为什么不退。）③ 排一次 15 分钟演练：照手册走一遍，卡在哪一行，就改哪一行。（提示：卡住的那行，多半是座位还没建。）",
+          "en": "Write three rows of an on-call runbook for the line you most often rescue: (1) three fields — reading, person, action; names, not 'whoever is around', and time limits on actions. (Hint: if you can't write the reading, day 56's three tables don't exist yet — build the tables first.) (2) Pre-write one verdict: which situations always retreat, no live weighing. (Hint: copy day 66's burden reversal — retreat needs no reason; fixing forward must state why not.) (3) Schedule a 15-minute drill: walk the sheet once; whichever row you stall on, fix that row. (Hint: the stalled row is usually a seat that was never built.)"
+        }
+      },
+      "takeaway": {
+        "zh": "值班手册＝预写的判决：每行三栏——读数、人、动作；40 分钟冻结拆开是找人 10＋想判 15＋查座 15，预写后压到 15 分（10＋2＋3），每次事故省 0.75 条错分；判决没演练等于没写，每月 15 分钟演练保鲜。",
+        "en": "A runbook = pre-written verdicts: three fields per row — reading, person, action; the 40-minute freeze splits into 10 finding the person + 15 deliberating + 15 finding the seat, and pre-writing cuts it to 15 (10+2+3), saving 0.75 misses per incident; an undrilled verdict was never written — a 15-minute monthly drill keeps it fresh."
+      },
+      "anim": {
+        "tpl": "chain",
+        "hook": {
+          "zh": "判决预写在没事故的日子，值班室只做照表执行。",
+          "en": "Verdicts get written on calm days; the on-call room only executes the sheet."
+        },
+        "coverHook": {
+          "zh": "判决预写：冻结 40 分压到 15 分",
+          "en": "Verdicts pre-written: freeze cut 40 to 15 min"
+        },
+        "question": {
+          "zh": "同一次告警：有手册和无手册的值班室差多少？",
+          "en": "Same alert: how far apart are the runbook and no-runbook rooms?"
+        },
+        "steps": [
+          {
+            "k": "gather",
+            "tagZh": "行一 · 读",
+            "tagEn": "Row 1 · read",
+            "capZh": "双窗线响了即冻结（第 65 天）",
+            "capEn": "dual-window fires → freeze (day 65)",
+            "inZh": "燃烧率读数 14×/5×",
+            "inEn": "burn rate 14× / 5×",
+            "outZh": "冻结 · 目标 15 分钟",
+            "outEn": "freeze · target 15 min",
+            "tok": "手册行一"
+          },
+          {
+            "k": "outline",
+            "tagZh": "行二 · 判",
+            "tagEn": "Row 2 · judge",
+            "capZh": "三问＋举证倒置预写死（第 66 天）",
+            "capEn": "three questions + burden reversal, pre-written (day 66)",
+            "inZh": "14:08 分岔点",
+            "inEn": "the 14:08 fork",
+            "outZh": "入口性一律退 · 0 分钟权衡",
+            "outEn": "entry-point → retreat · 0 min weighing",
+            "tok": "手册行二"
+          },
+          {
+            "k": "price",
+            "tagZh": "行三 · 走",
+            "tagEn": "Row 3 · walk",
+            "capZh": "四步刻度超 1× 自动退（第 67 天）",
+            "capEn": "four-step scale, over 1× auto-retreat (day 67)",
+            "inZh": "修好的版本",
+            "inEn": "the fixed build",
+            "outZh": "全量 · 灰度窗关闭",
+            "outEn": "full traffic · gradation closed",
+            "tok": "手册行三"
+          }
+        ],
+        "retry": {
+          "failZh": "✗ 没有手册——冻结 40 分钟，判决现场漂移",
+          "failEn": "✗ no runbook — 40-minute freeze, verdict drifting live",
+          "okZh": "✓ 照表执行——15 分钟冻结，账上少 0.75 条",
+          "okEn": "✓ by the sheet — 15-minute freeze, 0.75 misses saved"
+        },
+        "mergeZh": "谁在什么读数下做什么动作——三栏判决，演练保鲜",
+        "mergeEn": "Who does what at which reading — three-field verdicts, kept fresh by drills",
+        "readoutZh": [
+          {
+            "num": "15 分钟",
+            "cap": "冻结目标 · 手册预写后"
+          },
+          {
+            "num": "8 分钟",
+            "cap": "演练后的回滚 · 月度保鲜"
+          },
+          {
+            "num": "0.75 条",
+            "cap": "每次事故省 · 25 分 × 1.8 条/时"
+          }
+        ],
+        "readoutEn": [
+          {
+            "num": "15 min",
+            "cap": "freeze target · after the runbook"
+          },
+          {
+            "num": "8 min",
+            "cap": "drilled rollback · monthly refresh"
+          },
+          {
+            "num": "0.75",
+            "cap": "saved per incident · 25 min × 1.8/hr"
+          }
+        ],
+        "note": {
+          "zh": "示意：第 65–68 天的翻车周机制钉成三行手册。判决预写在没事故的日子：燃烧率行接双窗线（第 65 天），判决栏接三问与举证倒置（第 66 天），刻度行接四步灰度（第 67 天）；复盘座位（第 68 天）直接印在条目里。冻结从 40 分钟压到 15 分钟（找人 10＋查座 2＋动手 3），演练清单每月 15 分钟保鲜——没演练过的判决等于没写。",
+          "en": "Illustrative: days 65–68's crash-week mechanisms pinned into a three-row runbook. Verdicts are pre-written on calm days: the burn-rate row wires day 65's dual-window lines, the verdict column carries day 66's three questions and burden reversal, the scale row carries day 67's four-step gradation, and day 68's review seats are printed into the rows. Freeze drops from 40 to 15 minutes (10 finding the person + 2 the seat + 3 acting), and a 15-minute monthly drill keeps it fresh — an undrilled verdict was never written."
+        },
+        "viz": [
+          {
+            "chips": [
+              {
+                "tag": "读数"
+              },
+              {
+                "tag": "→",
+                "alt": true
+              },
+              {
+                "tag": "人"
+              },
+              {
+                "tag": "→",
+                "alt": true
+              },
+              {
+                "tag": "动作·预写",
+                "merged": true
+              }
+            ],
+            "label": "一行一个判决，解释住在复盘里",
+            "en": "One row, one verdict; explanations live in review"
+          },
+          {
+            "wide": true,
+            "bars": [
+              {
+                "tag": "不翻手册 · 冻结 40 分",
+                "val": 100,
+                "cls": "",
+                "txt": "找人 10＋想判 15＋查座 15"
+              },
+              {
+                "tag": "翻手册 · 冻结 15 分",
+                "val": 38,
+                "cls": " materin-learn-viz__bar--en",
+                "txt": "找人 10＋查座 2＋动手 3"
+              },
+              {
+                "tag": "月度演练 · 回滚 8 分",
+                "val": 20,
+                "cls": "",
+                "txt": "快检 40 条 · 0.26 美元"
+              }
+            ],
+            "label": "省 25 分钟＝省 0.75 条错分",
+            "en": "25 min saved = 0.75 misses saved"
+          },
+          {
+            "routes": [
+              {
+                "tag": "「手册写完就行」",
+                "cls": "",
+                "verdict": "✗ 没演练的判决没验过",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "「出事再翻手册来得及」",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "✗ 现场判决会漂移",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "「手册让负责人写」",
+                "cls": "",
+                "verdict": "✗ 谁值班谁写",
+                "vcls": " materin-learn-viz__route-word--bad"
+              }
+            ],
+            "label": "三条误区都让手册停在纸上",
+            "en": "Three traps keep the runbook on paper"
+          },
+          {
+            "routes": [
+              {
+                "tag": "第 84 天 · 迁移考",
+                "cls": "",
+                "verdict": "手册跟着任务重标定"
+              },
+              {
+                "tag": "第 85 天 · RAG 建库",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "命中率跌破即冻结"
+              },
+              {
+                "tag": "每月 15 分钟演练",
+                "cls": "",
+                "verdict": "✓ 判决保鲜不漂移",
+                "vcls": " materin-learn-viz__route-word--ok"
+              }
+            ],
+            "label": "演练是手册的保鲜期",
+            "en": "Drills are the runbook's freshness date"
+          }
+        ]
+      }
     }
   ]
 }
