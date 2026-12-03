@@ -16438,6 +16438,276 @@
           }
         ]
       }
+    },
+    {
+      "n": 70,
+      "stage": 3,
+      "week": 10,
+      "tpl": "strform",
+      "date": "2026-12-03",
+      "title": {
+        "zh": "复盘的复利：学费变成资产",
+        "en": "Review compound interest: tuition becomes an asset"
+      },
+      "subtitle": {
+        "zh": "阶段三第二十一课。翻车周散会后的第一周，账本会自己说话：回归集 203 条把五闸盲区收窄一条，手册三行让冻结 40 分变 15 分，燃烧率基线 0.5× 把「正常」钉成可判读的数——学费不复盘就是烧掉的钱，复盘落座才是资产。",
+        "en": "Stage 3, lesson twenty-one. The week after the crash week, the ledger speaks for itself: the 203-case regression set narrows gate three's blind spot by one, the runbook's three rows cut the freeze from 40 to 15 minutes, and the 0.5× burn-rate baseline pins 'normal' into a readable number — unrecovered tuition is money burned; reviewed and seated, it becomes an asset."
+      },
+      "sections": [
+        {
+          "h": {
+            "zh": "机制：三种资产，三种保值方式",
+            "en": "Mechanism: three assets, three ways they hold value"
+          },
+          "p": {
+            "zh": "翻车周散会后的第一个工作日，账本会自己说话——散会时钉进座位的每个判决，这周都在按自己的方式保值。第一份资产是回归集：第 68 天的用例 #217 入列后是 203 条，它的保值方式是「拦截」——每次改动过五闸都要跑一遍，同样的错法第二次接近流水线就被闸三挡下；它的复利在第 68 天的 deep 里算过：错法总量有限，翻一次车补一条，盲区单调收窄。第二份资产是手册：第 69 天的三行把冻结压到 15 分钟，它的保值方式是「复用」——判决栏在下次事故日被照读，读一次省 25 分钟；但它会过期，人事更替和系统漂移都在挪它的座位，所以保鲜靠每月 15 分钟演练。第三份资产是基线：燃烧率的 1× 线是 0.167 条/时（第 65 天），稳态 2 条/天折成 0.5×——这份数据平时不拦截任何东西，它的保值方式是「判读」：下周任何读数落进来，0.8× 是心跳、1.75× 是计划内的花、10.8× 是火，判决即刻可下。三种资产同一天建账，保值方式却完全不同——拦的拦、用的用、读的读，混用保值方式是复盘失守的头号原因。",
+            "en": "The first working day after the crash week adjourns, the ledger speaks for itself — every verdict pinned into a seat at the close of the week is holding value in its own way. Asset one is the regression set: with case #217 in, it stands at 203, and it holds value by 'interception' — every change runs it through gate five, and the same error mode gets blocked the next time it approaches; its compounding was computed on day 68: error modes are finite, each crash adds a case, and the blind spot shrinks monotonically. Asset two is the runbook: day 69's three rows cut the freeze to 15 minutes, and it holds value by 'reuse' — the verdict column gets read on the next incident day, saving 25 minutes per read; but it expires — staff rotation and system drift both move its seats — so it stays fresh through the 15-minute monthly drill. Asset three is the baseline: the burn rate's 1× line is 0.167 misses per hour (day 65), and the steady state's 2 per day folds to 0.5× — this data intercepts nothing; it holds value by 'reading': any future reading that lands, 0.8× is a heartbeat, 1.75× is planned spending, 10.8× is a fire, and the verdict is instant. All three assets are opened the same day but held completely differently — one blocks, one gets used, one gets read; mixing up their holding styles is the top cause of review decay."
+          },
+          "deep": {
+            "zh": "为什么资产的保值方式不同？因为它们的失效面不同。回归集的失效面是「漏跑」——闸三被跳过一次，资产就闲置一次，所以它的纪律挂在流程上（第 54 天：跳闸必须写理由）；手册的失效面是「漂移」——座位被别的改动挪走而不自知，所以它的纪律挂在演练上（月度校准）；基线的失效面是「口径」——烧集中在跑批 10 小时里，摊平 24 小时就把 10.8× 看成 4.5×（第 65 天误区二），所以它的纪律挂在折算规则上。资产不是「存起来就完了」，每份资产的保值纪律都要挂在自己的失效面上——挂错了位置，资产还在账上，价值已经没了。",
+            "en": "Why do the holding styles differ? Because their failure surfaces differ. The regression set's failure surface is 'not run' — every skipped gate three idles the asset once, so its discipline hangs on the process (day 54: a skipped gate must state why). The runbook's failure surface is 'drift' — seats get moved by unrelated changes unnoticed, so its discipline hangs on drills (monthly calibration). The baseline's failure surface is 'calibration' — the burn concentrates in the 10-hour batch window, and spreading it over 24 hours turns 10.8× into a readable 4.5× (day 65's trap two), so its discipline hangs on the folding rule. An asset is not 'saved and done': each asset's discipline must hang on its own failure surface — hung in the wrong place, the asset stays on the books while its value is already gone."
+          }
+        },
+        {
+          "h": {
+            "zh": "算一笔账：一周后资产值多少",
+            "en": "The math: what the assets are worth a week later"
+          },
+          "p": {
+            "zh": "先列分项再写总数。假设散会后一周走了一次小改动、一次疑似慢烧。回归集：203 条回放一次 1.31 美元（第 57 天口径，202 条 1.3 美元＋#217 的 0.01 美元），机器 40 分钟零人时——拦下的按第 68 天账算：嵌套转义类错法如果漏到线上，照翻车周的 9 条超额记账，一次拦截价值约 9 条错分。手册：本周疑似慢烧，告警 14:00 响、值班照手册行一执行，冻结 15 分钟（10＋2＋3）——对照无手册的 40 分钟，省 0.75 条；这次连回滚按钮都没按，因为第二问核对出是计划内的试新（1.75×），判决栏写着「不到 5× 不冻结」——手册不仅省时间，还避免了误操作。基线：本周稳态烧 13 条（1.86 条/天，0.47×），读数落在 0.5× 心跳区间——「本周正常」不是感觉，是 0.47× 对 0.5× 基线的判读。合计：一次改动的闸费 1.31 美元买 9 条错分的潜在拦截，一次误报的免处置省 0.75 条，一次判读免费——三份资产一周的账面价值约 10 条错分，现金成本 1.31 美元。翻车周学费 11 条，一周就收回 10 条——复盘的复利不是比喻，是能记账的现金流。",
+            "en": "Itemize first, total last. Suppose the week after the close sees one small change and one suspected slow burn. Regression set: one replay of 203 cases costs $1.31 (day 57's basis: $1.3 for 202 plus $0.01 for #217), 40 machine minutes, zero human time — what it blocks, priced on day 68's ledger: had the nested-escape class of errors leaked to production, it books like the crash week's 9 excess misses, so one interception is worth about 9 misses. Runbook: the suspected slow burn fires the alert at 14:00, the on-call reads row one, freeze in 15 minutes (10+2+3) — versus 40 without the sheet, 0.75 saved; and the rollback button was never pressed, because question two confirmed planned trials (1.75×), and the verdict column says 'under 5×, do not freeze' — the sheet didn't just save time, it prevented a wrong action. Baseline: the week's steady state burned 13 misses (1.86/day, 0.47×), inside the 0.5× heartbeat band — 'a normal week' is not a feeling, it is 0.47× read against the 0.5× baseline. Total: $1.31 of gate fees buys the interception of ~9 potential misses, one averted false response saves 0.75, one reading is free — the three assets' book value in one week is about 10 misses, for $1.31 in cash. The crash week's tuition was 11; one week recovered 10 — review's compound interest is not a metaphor, it is cash flow you can book."
+          },
+          "deep": {
+            "zh": "为什么「误报免处置」也算资产收益？第 56 天说过告警的预算是注意力，这里补上对称的一半：处置本身也有成本且方向相反——漏处置烧真钱（错分入账），误处置烧假钱（回滚一次健康线，停机 48 分钟、快检 0.26 美元，还磨损告警信誉）。手册判决栏写「不到 5× 不冻结」，是把第 65 天的双窗灵敏度翻译成执行语言：灵敏度不只防漏报，也防「手痒」。两种失误对称记账，资产清单才算完整——只记漏报成本的复盘，会把团队推向过度响应，那也是烧钱。",
+            "en": "Why does 'averting a false response' count as asset income? Day 56 said an alert's budget is attention; here is the symmetric half: handling itself has a cost, in the opposite direction — missing a response burns real money (misses booked), a false one burns pretend money (rolling back a healthy line: 48 minutes down, $0.26 quick check, plus worn alert credibility). The verdict column's 'under 5×, do not freeze' translates day 65's dual-window sensitivity into execution language: sensitivity guards not only against missed alerts but against itchy hands. Book both failure modes symmetrically or the asset sheet is incomplete — a review that only counts miss costs pushes the team toward over-response, which also burns money."
+          }
+        },
+        {
+          "h": {
+            "zh": "误区：复盘的三个失守方式",
+            "en": "Misconception: three ways the review decays"
+          },
+          "p": {
+            "zh": "其一：「复盘会开完就完事」。座位落笔（第 62 天）只是入账，不入账的学费烧掉也就烧掉了——翻车周 11 条学费如果停在会议纪要里，一周后价值归零；对照今天的账，落座后一周就收 10 条。其二：「资产建好永远有效」。手册的座位会被漂移挪走（第 69 天演练存在的理由），回归集会被跳闸闲置（第 54 天：上月 5 次改动被跳过 3 次），基线的口径会被摊平失真（第 65 天误区二）——三份资产各有各的衰减曲线，没有一份是「建完就不用管」的。其三：「复盘就是把错误归档」。归档是仓库思维，复盘是工厂思维：用例 #217 入列不是为了「记住」嵌套转义，是为了每次改动都被它拦一遍；手册三行不是为了「记录」判决，是为了下次事故被照读；基线不是为了「保存」数据，是为了下次读数即刻判读——三份资产都要在后续运行里被反复使用，只存不用，等于学费交了两遍（一遍在事故里，一遍在仓库里）。",
+            "en": "One: 'the meeting ends and the review ends.' Seats being penned (day 62) is the booking; tuition that never gets booked simply burns — the crash week's 11 misses, left in meeting notes, are worthless a week later; booked, today's math recovers 10 in a week. Two: 'built assets stay valid forever.' The runbook's seats drift (why day 69 drills exist), the regression set idles through skipped gates (day 54: 3 of last month's 5 changes skipped gate three), the baseline's calibration distorts through averaging (day 65's trap two) — all three assets decay on their own curves; none is 'build and forget'. Three: 'a review is filing the errors away.' Filing is warehouse thinking; review is factory thinking: case #217 exists not to 'remember' nested escapes but to block every future change; the three rows exist not to 'record' verdicts but to be read on the next incident; the baseline exists not to 'archive' data but to make the next reading instantly judgeable — all three must be reused in future runs. Stored but unused, you pay tuition twice: once in the incident, once in the warehouse."
+          },
+          "deep": {
+            "zh": "为什么「只存不用」比「不存」更糟？因为只存不用有双重成本：事故本身烧了一遍（11 条），建资产再花了一遍（回放 1.31 美元/次＋演练 15 分钟/月＋周报 10 分钟）——花着资产的钱，享受不到资产的收益，还给了团队「我们已经复盘过了」的错觉，阻断下一次真复盘。这和第 20 天推测解码的经济学同构：草稿模型的收益只有在「接受率足够高」时才兑现，草稿模型挂了不用等于白养；复盘资产的收益只有在「被使用」时才兑现——资产清单上每一行都要能回答「上次被谁用了」，答不上来的行，下月预算里就该砍。",
+            "en": "Why is 'stored but unused' worse than 'never stored'? Because it costs twice: the incident burns once (11 misses), building the assets burns again ($1.31 per replay + 15 minutes of drill a month + 10 minutes of weekly report) — paying the asset's upkeep while collecting none of its yield, and worse, handing the team the illusion 'we already reviewed this', which blocks the next real review. Isomorphic to day 20's speculative decoding: the draft model's yield materializes only when the acceptance rate is high enough; a draft model that never gets used is pure overhead. An asset's yield materializes only when used — every line on the asset sheet must answer 'who used it last'; a line with no answer should be cut from next month's budget."
+          }
+        },
+        {
+          "h": {
+            "zh": "延伸：资产清单跨阶段迁移",
+            "en": "Extension: the asset sheet migrates across stages"
+          },
+          "p": {
+            "zh": "三份资产的下一站。最近的：阶段三还有 14 天（第 71–84 天），资产清单会跟着流水线一起跑——第 84 天迁移考会把 2000 条分诊线换成合同审查线，三份资产全部重标定：回归集从错分错法换成错审错法（判据更紧，一次错审≈60 条错分）、手册行一读数换成审稿燃烧率、基线从 0.2% 拧到 0.05%——资产的结构不变，数值全部换算，这正是「资产化」的证明：结构可迁移，才叫资产；只适配一条流水线的叫补丁。第 85 天起阶段四（RAG 与知识系统）开讲，今天的主题换个面貌回来：回归集 203 条本身就是一个小知识库，问句检索（第 61 天）就是它的查询语言——复盘资产与 RAG 在阶段四会合，同一套「建库—检索—判读」的机制，先在你的流水线上跑熟，再去管真正的知识库。带走一条纪律：每次复盘散会，资产清单上新增的每一行都要写「谁在什么时候会用它」——写不出使用场景的结论，一律不许入账。",
+            "en": "Where the three assets go next. Nearest: stage three has 14 days left (days 71–84), and the asset sheet runs with the pipeline — day 84's migration exam swaps the 2,000-item triage line for a contract-review line, and all three assets recalibrate: the regression set swaps triage error modes for review error modes (tighter, one bad review ≈ 60 misses), the runbook's row one swaps to review burn rate, the baseline tightens from 0.2% to 0.05% — the structure never changes, only the values, and that is the proof of asset-hood: what migrates is an asset; what fits only one pipeline is a patch. From day 85, stage four (RAG & knowledge) begins, and today's theme returns in new clothes: the 203-case regression set is already a small knowledge base, question retrieval (day 61) is its query language — the review assets and RAG converge in stage four, the same 'build — retrieve — judge' mechanism, rehearsed on your pipeline before it manages a real knowledge base. One discipline to take away: at every review's close, each new line on the asset sheet must state 'who will use it, and when' — a conclusion with no use case never gets booked."
+          },
+          "deep": {
+            "zh": "为什么「写不出使用场景就不许入账」这条纪律有效？它把第 61 天的复盘判据（结论要有座位）往前推了半步：座位回答「教训放在哪」，使用场景回答「教训什么时候被走到」——第 62 天的用例 #217 座位是回归集，使用场景是「每次改动过闸三时」；第 69 天的手册行座位是那页纸，使用场景是「下次告警响起时」。有座位没场景的结论会变成仓库积压——第 54 天「上月 5 次改动被跳过 3 次」就是这个病灶的早期形态：资产在，纪律断了，没人走到它面前。强制写场景，等于在入账时就预演第一次使用——预演过一次使用的资产，衰减曲线起点就比没预演的低。",
+            "en": "Why does 'no use case, no booking' work? It pushes day 61's review criterion (a conclusion needs a seat) half a step further: the seat answers 'where the lesson lives', the use case answers 'when the lesson gets walked through' — case #217's seat is the regression set, its use case is 'every change passing gate three'; the runbook rows' seat is that one page, their use case is 'the next time an alert fires'. A seat without a use case becomes warehouse backlog — day 54's '3 of 5 changes skipped the gate last month' is that pathology's early form: the asset exists, the discipline is severed, nobody walks up to it. Requiring the use case rehearses the first use at booking time — an asset that has rehearsed its first use decays from a lower starting point."
+          }
+        }
+      ],
+      "action": {
+        "h": {
+          "zh": "动手（15 分钟）",
+          "en": "Hands-on (15 min)"
+        },
+        "p": {
+          "zh": "给你的复盘资产盘一次账：① 列出你最近一次事故留下的资产清单——回归用例、手册行、基线数据，各一行，每行写「保值方式」。（提示：拦的挂流程、用的挂演练、读的挂口径——挂错位置的资产会安静失效。）② 给每行资产补一句「上次谁用了它」——答不上来的行，标「待激活」。（提示：不是删掉，是补使用场景——第 61 天的问句检索就是你查「资产闲置」的探针。）③ 挑一行「待激活」资产，本周安排第一次使用：跑一次回放、读一遍手册、或对一次基线判读。（提示：资产的第一笔收益要发生在你自己身上——你没见过它拦东西，就不会信它。）",
+          "en": "Audit your review assets: (1) list what your last incident left behind — regression cases, runbook rows, baseline data, one line each, each with its holding style. (Hint: interception hangs on process, reuse on drills, reading on calibration — an asset hung in the wrong place fails silently.) (2) Add 'who used it last' to each line — any line with no answer gets tagged 'pending activation'. (Hint: don't delete it; add the use case — day 61's question retrieval is your probe for idle assets.) (3) Pick one 'pending' line and use it this week: run one replay, read the runbook once, or make one baseline reading. (Hint: an asset's first yield must happen to you — if you've never seen it block anything, you won't trust it.)"
+        }
+      },
+      "takeaway": {
+        "zh": "复盘的复利＝学费变资产：回归集 203 条拦一次约 9 条错分、手册三行把冻结 40 分压到 15 分还免误回滚、基线 0.5× 让判读免费——学费 11 条一周收回约 10 条；资产各挂各的纪律（拦截挂流程、复用挂演练、判读挂口径），写不出使用场景的结论不许入账。",
+        "en": "Review's compound interest = tuition becomes assets: the 203-case set blocks ~9 misses per catch, the runbook cuts the freeze from 40 to 15 minutes and averts false rollbacks, the 0.5× baseline makes readings free — 11 of tuition, ~10 recovered in a week; each asset hangs on its own discipline (interception on process, reuse on drills, reading on calibration), and a conclusion with no use case never gets booked."
+      },
+      "anim": {
+        "tpl": "strform",
+        "hook": {
+          "zh": "学费不复盘就是烧掉的钱，复盘落座才是资产——三份资产，三种保值方式。",
+          "en": "Unrecovered tuition is money burned; reviewed and seated, it becomes an asset — three assets, three holding styles."
+        },
+        "coverHook": {
+          "zh": "学费 11 条，一周收回了 10 条",
+          "en": "11 misses of tuition, 10 recovered in a week"
+        },
+        "question": {
+          "zh": "翻车周散会后第一周：三份资产各自值多少？",
+          "en": "The week after the crash week: what are the three assets worth?"
+        },
+        "layers": [
+          {
+            "k": "spec",
+            "tagZh": "资产一 · 回归集 203 条",
+            "tagEn": "Asset 1 · regression, 203 cases",
+            "capZh": "#217 入列 · 拦截一次 ≈ 9 条",
+            "capEn": "#217 in · one block ≈ 9 misses",
+            "noteZh": "保值方式：拦截 · 挂在闸三流程上",
+            "noteEn": "holds by intercepting · hangs on gate three",
+            "acc": 82
+          },
+          {
+            "k": "example",
+            "tagZh": "资产二 · 手册三行",
+            "tagEn": "Asset 2 · runbook, three rows",
+            "capZh": "冻结 15 分 · 省 0.75 条 · 免一次误回滚",
+            "capEn": "freeze 15 min · 0.75 saved · one false rollback averted",
+            "noteZh": "保值方式：复用 · 挂在月度演练上",
+            "noteEn": "holds by reuse · hangs on the monthly drill",
+            "acc": 38
+          },
+          {
+            "k": "lock",
+            "tagZh": "资产三 · 基线 0.5×",
+            "tagEn": "Asset 3 · baseline 0.5×",
+            "capZh": "本周 0.47× 落进心跳区间 · 判读免费",
+            "capEn": "this week 0.47×, inside the band · reading is free",
+            "noteZh": "保值方式：判读 · 挂在折算口径上",
+            "noteEn": "holds by reading · hangs on the folding rule",
+            "acc": 8
+          }
+        ],
+        "mergeZh": "学费 11 条，一周收回约 10 条——复盘的复利是能记账的现金流",
+        "mergeEn": "11 of tuition, ~10 recovered in a week — review's compound interest is bookable cash flow",
+        "readoutZh": {
+          "spec": {
+            "num": "203 条",
+            "cap": "回归集 · 用例 #217 入列后"
+          },
+          "example": {
+            "num": "15 分钟",
+            "cap": "手册冻结 · 对照无手册 40 分"
+          },
+          "lock": {
+            "num": "0.47×",
+            "cap": "本周燃烧率 · 落在 0.5× 心跳带"
+          }
+        },
+        "readoutEn": {
+          "spec": {
+            "num": "203",
+            "cap": "regression set · with case #217 in"
+          },
+          "example": {
+            "num": "15 min",
+            "cap": "runbook freeze · vs 40 without"
+          },
+          "lock": {
+            "num": "0.47×",
+            "cap": "this week's burn · inside the 0.5× band"
+          }
+        },
+        "note": {
+          "zh": "示意：翻车周散会后一周的资产账。回归集 203 条回放一次 1.31 美元，拦下的错法按翻车周口径约 9 条错分；手册三行把冻结压到 15 分钟，且判决栏「不到 5× 不冻结」免了一次误回滚（误回滚成本：停机 48 分＋快检 0.26 美元）；基线 0.5× 让「本周正常」变成 0.47× 的判读。三份资产各挂各的保值纪律：拦截挂流程、复用挂演练、判读挂口径。",
+          "en": "Illustrative: one week of asset accounting after the crash week. A 203-case replay costs $1.31 and blocks error modes worth ~9 misses at crash-week prices; the runbook's three rows cut the freeze to 15 minutes, and the verdict column's 'under 5×, do not freeze' averts a false rollback (48 minutes down + $0.26 quick check); the 0.5× baseline turns 'a normal week' into the reading 0.47×. Each asset hangs on its own discipline: interception on process, reuse on drills, reading on calibration."
+        },
+        "viz": [
+          {
+            "chips": [
+              {
+                "tag": "回归集 · 拦截"
+              },
+              {
+                "tag": "＋",
+                "alt": true
+              },
+              {
+                "tag": "手册 · 复用"
+              },
+              {
+                "tag": "＋",
+                "alt": true
+              },
+              {
+                "tag": "基线 · 判读"
+              },
+              {
+                "tag": "三份资产 · 一周入账",
+                "merged": true
+              }
+            ],
+            "label": "拦的拦、用的用、读的读——混用保值方式是失守的头号原因",
+            "en": "One blocks, one gets used, one gets read — mixing holding styles is the top way reviews decay"
+          },
+          {
+            "wide": true,
+            "bars": [
+              {
+                "tag": "拦截 · 回归集 203 条",
+                "val": 82,
+                "cls": "",
+                "txt": "1.31 美元回放 · 拦一次 ≈ 9 条"
+              },
+              {
+                "tag": "复用 · 手册三行",
+                "val": 38,
+                "cls": " materin-learn-viz__bar--en",
+                "txt": "省 0.75 条 · 免一次误回滚"
+              },
+              {
+                "tag": "判读 · 基线 0.5×",
+                "val": 8,
+                "cls": "",
+                "txt": "0 token · 判读免费"
+              }
+            ],
+            "label": "现金成本 1.31 美元，账面价值约 10 条错分",
+            "en": "$1.31 in cash, ~10 misses of book value"
+          },
+          {
+            "routes": [
+              {
+                "tag": "「复盘会开完就完事」",
+                "cls": "",
+                "verdict": "✗ 不入账的学费一周归零",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "「资产建好永远有效」",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "✗ 三份各有衰减曲线",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "「复盘就是把错误归档」",
+                "cls": "",
+                "verdict": "✗ 只存不用＝学费交两遍",
+                "vcls": " materin-learn-viz__route-word--bad"
+              }
+            ],
+            "label": "失守的不是复盘会，是资产的使用纪律",
+            "en": "What decays is not the meeting but the assets' use discipline"
+          },
+          {
+            "routes": [
+              {
+                "tag": "第 84 天 · 迁移考",
+                "cls": "",
+                "verdict": "三份资产数值重标定",
+                "vcls": ""
+              },
+              {
+                "tag": "第 85 天 · RAG 建库",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "回归集就是小知识库",
+                "vcls": ""
+              },
+              {
+                "tag": "资产清单纪律",
+                "cls": "",
+                "verdict": "✓ 无使用场景不入账",
+                "vcls": " materin-learn-viz__route-word--ok"
+              }
+            ],
+            "label": "结构可迁移的才叫资产——明天：阶段三收官倒计时",
+            "en": "What migrates is an asset — tomorrow: stage three's countdown"
+          }
+        ]
+      }
     }
   ]
 }
