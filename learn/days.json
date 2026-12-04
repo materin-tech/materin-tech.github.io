@@ -16708,6 +16708,298 @@
           }
         ]
       }
+    },
+    {
+      "n": 71,
+      "stage": 3,
+      "week": 11,
+      "tpl": "turns",
+      "date": "2026-12-04",
+      "title": {
+        "zh": "倒计时：第 84 天的考卷",
+        "en": "Countdown: the day-84 exam paper"
+      },
+      "subtitle": {
+        "zh": "阶段三第二十二课。迁移考还有 14 天，但它不是突击测验：考卷由翻车周三份资产自动写出——基准答案、判分题库、判分脚本；考试范围是回归集 203 条跑新线，答题时间是 6 天试跑。考卷今天出好，之后 13 天冻结；这 7 行是阶段三最后一行新代码。",
+        "en": "Stage 3, lesson twenty-two. The migration exam is 14 days out — but it is no cram quiz: the paper is written automatically by the crash week's three assets — golden answers, a grading question bank, and a grading script; the exam is the 203-case regression set run on the new line, and the test window is a 6-day dry run. The paper is finished today, frozen for the next 13 days; these 7 lines are stage three's last new code."
+      },
+      "sections": [
+        {
+          "h": {
+            "zh": "机制：考卷翻车周就出好了",
+            "en": "Mechanism: the paper was written during the crash week"
+          },
+          "p": {
+            "zh": "迁移考还有 14 天，但它不是周五的突击测验——考卷已经在翻车周里写完了大半。看三份资产怎么自动变成考卷三件套：第一件，基准答案。回归集 203 条的本质是「输入＋对错判决」的成对记录（第 68 天），在分诊线上它叫回归用例，换到合同线上它就是考题——其中 87 条是通用错法（缓存指纹、格式校验、幻觉、重试语义），不依赖分诊语义，原题直接上考卷；剩下 116 条是分诊专属（燃烧率、座位、灰度），按第 69 天手册的做法换读数重标：行一从「双窗线」换成「审稿燃烧率」，判决栏从「错分三问」换成「错审三问」。第二件，判分题库。翻车周的 11 条失败模式清单（第 68 天复盘）本来就是按「错法→判据」组织的，判分规则只需要把每条错法翻成一句可执行的问句。第三件，判分脚本。第 43 天的输出校验器换个方向用：校验器问「这份产出坏吗」，判分脚本问「这份产出对多少」——同一套 schema 检查＋逐字对照＋judge 问句，只是判决从「拦截/放行」换成「得分/失分」。",
+            "en": "The migration exam is 14 days out, but it is no cram quiz — most of the paper was already written during the crash week. Watch the three assets turn into the paper's three pieces automatically. Piece one, golden answers: the regression set's 203 cases are paired 'input + verdict' records (day 68); on the triage line they were regression cases, on the contract line they are exam questions — 87 of them are generic error modes (cache fingerprints, format validation, hallucination, retry semantics) that don't depend on triage semantics and go onto the paper verbatim; the remaining 116 are triage-specific (burn rate, seats, gradation) and get relabeled by day 69's runbook method: row one's reading swaps from the dual-window lines to review burn rate, the verdict column from triage's three questions to review's three questions. Piece two, the question bank: the crash week's 11-item failure-mode list (day 68) is already organized as 'error mode → criterion'; grading only needs each mode turned into one executable prompt. Piece three, the grading script: day 43's output validator, used in the other direction — the validator asks 'is this output broken?', the script asks 'how much is this output right?' — same schema checks + verbatim comparison + judge prompts, only the verdict changes from block/pass to score/lose."
+          },
+          "deep": {
+            "zh": "为什么判分脚本要「防考官舞弊」？因为 judge 也是模型，分数会漂——同一份答案今天 82 分明天 74 分（第 56 天：观测必须机器可判读）。机制解法有三层：逐字对照类题目用脚本判（零漂移）；语义类题目给 judge 的判分问句里写死判据出处（「错审的定义见手册行二，一次错审≈60 条错分」）；主观题必须加出处题——答案要引用依据，judge 只核对依据是否存在。三层合起来，考官的裁量空间被压到「引用是否真实」这一件事上。",
+            "en": "Why must the grading script guard against a cheating examiner? Because the judge is also a model and scores drift — the same answer gets 82 today and 74 tomorrow (day 56: readings must be machine-checkable). The mechanism has three layers: verbatim-comparison items are graded by script (zero drift); semantic items embed the criterion's provenance in the judge prompt ('the definition of a bad review is in runbook row two; one bad review ≈ 60 misses'); subjective items must add a provenance question — the answer must cite its basis, and the judge only checks whether the citation exists. Together the three layers compress the examiner's discretion to one thing: whether the citation is real."
+          }
+        },
+        {
+          "h": {
+            "zh": "算一笔账：1.32 美元买回 13.5 小时",
+            "en": "The math: $1.32 buys back 13.5 hours"
+          },
+          "p": {
+            "zh": "先列分项再写总数。出卷三件套今天的成本：回归集 203 条全集回放一次 1.31 美元（第 70 天口径），机器 40 分钟——其中 87 条通用错法（缓存指纹、格式校验、幻觉、重试语义）不依赖分诊语义，原样落卷当基准答案；116 条分诊专属（燃烧率、座位、灰度）按第 69 天手册的做法换读数重标，重标只改「读数与判决」两栏，机器自检新旧语义一致。判分脚本约 2k，按输入 1.5 美元/M 折 0.01 美元，外加人工把 11 条失败模式写成判分问句，约 1.5 小时。合计：现金 1.32 美元（核对：1.31＋0.01＝1.32），人工 2 小时——判分脚本的人工是大头，但只写一次。对照第 49 天的裸迁移账：三类站点重标合计 15.5 小时，全是「重新发明判据」的人工；资产出卷把它压到 2 小时，省下的 13.5 小时不是省在快，是省在「不用重新发明」——答案、题库、判卷人全部复用，人只做核对。",
+            "en": "Itemize first, total last. Today's cost of writing the paper: one full replay of the 203-case regression set costs $1.31 (day 70's basis), 40 machine minutes — 87 generic modes (cache fingerprints, format validation, hallucination, retry semantics) don't depend on triage semantics and land on the paper verbatim as golden answers; the 116 triage-specific ones (burn rate, seats, gradation) get relabeled by day 69's runbook method, where relabeling touches only the reading and verdict columns, with a machine check that old and new semantics agree. The grading script is about 2k, $0.01 at $1.5/M input, plus about 1.5 hours of human work turning the 11 failure modes into grading prompts. Total: $1.32 in cash (check: 1.31 + 0.01 = 1.32) and 2 hours of human time — the script's human cost is the biggest chunk, but it is written once. Against day 49's bare-migration ledger: the three station classes took 15.5 hours of relabeling, all of it 'reinventing criteria' by hand. Writing the paper with assets cuts that to 2 hours; the 13.5 saved are not saved by being fast but by not reinventing — answers, question bank, and grader are all reused, and people only verify."
+          },
+          "deep": {
+            "zh": "为什么最贵的不是钱、是那 2 小时人工？因为复盘资产的形状就是「把重复成本从人工挪到机器」：翻车周已经付过 11 条学费，判据的「发明成本」沉没在那周里；今天的人工只是核对机器输出——看一遍 87 条原题是否真的不依赖分诊语义、判分问句是否漏判据。这正是第 70 天「复利的现金流」在考试场景的兑现：同一份学费，第一次收在闸口（拦约 9 条错分），第二次收在考卷（省 13.5 小时）——资产被使用的次数越多，单次摊薄越薄。",
+            "en": "Why is the 2 hours of human time the real cost, not the money? Because review assets are exactly 'moving repeat cost from humans to machines': the crash week already paid 11 misses of tuition, and the 'invention cost' of the criteria sank that week; today's human time only verifies machine output — scanning the 87 verbatim cases to confirm they truly don't depend on triage semantics, and the grading prompts for missing criteria. That is day 70's 'compound interest as cash flow' cashing in again in the exam scenario: the same tuition collected once at the gate (blocking ~9 misses) and once on the exam paper (saving 13.5 hours) — the more times an asset is used, the thinner its per-use cost."
+          }
+        },
+        {
+          "h": {
+            "zh": "误区：考官舞弊比考生舞弊更常见",
+            "en": "Misconception: a cheating examiner beats a cheating student"
+          },
+          "p": {
+            "zh": "其一：「考前一周才出卷」。临时造题是把第 49 天的 15.5 小时重新付一遍，而且新题没走过五闸——题本身可能有错法，考官先舞弊：考卷里的坑如果不是从真实翻车里长出来的，考的就是出题人的想象力，不是系统的能力。其二：「判分让模型说了算」。无脚本的 judge 分数随天气漂：同一份合同审查结果，今天 82 明天 74，趋势图变成噪声（第 56 天：读数要机器可判读）——judge 问句不写判据出处，分数就不可审计。其三：「总分过线就上线」。第 49 天的教训原样适用：迁移的产出是分项落差清单（装配 −8、质量 −2、流量 −32），总分掩盖结构——合同审查线的 0.06% 总错审率，可能是「装配 0.01%＋幻觉 0.05%」，幻觉分项必须单独判、单独过线；总分只回答「能不能上」，分项回答「上了以后看什么」。",
+            "en": "One: 'write the paper in exam week.' Making questions from scratch pays day 49's 15.5 hours again, and fresh questions have never passed the five gates — the paper itself can carry errors, so the examiner cheats first: pits that didn't grow from real crashes test the author's imagination, not the system's ability. Two: 'let the model grade freely.' A script-less judge's scores drift with the weather: the same contract-review result gets 82 today and 74 tomorrow, and the trend chart becomes noise (day 56: readings must be machine-checkable) — a judge prompt without the criterion's provenance produces unauditable scores. Three: 'total clears the bar, ship it.' Day 49's lesson applies verbatim: the migration's output is a per-category gap list (assembly −8, quality −2, traffic −32); totals hide structure — the contract line's 0.06% overall bad-review rate could be 'assembly 0.01% + hallucination 0.05%', and the hallucination category must be judged and cleared separately; the total answers 'can we ship', the categories answer 'what to watch after shipping'."
+          },
+          "deep": {
+            "zh": "为什么「考官舞弊」排第一？因为分数是题集的函数（第 23 天）——题集是谁写的、什么时候写的，分数就为谁说话。迁移考的解释力全部来自「考卷先于被考者冻结」：第 84 天验收跑的必须是今天这份脚本的同一个 hash，中途改一版判分问句，新分数就和 0.2% 的旧基线失去可比性——口径漂移（第 65 天误区二）在考卷上的镜像。冻结不是保守，是让 14 天后的每一个分数都能和今天的账本对话。",
+            "en": "Why does examiner cheating rank first? Because scores are a function of the question set (day 23) — whoever wrote it and when decides whom the score speaks for. The migration exam's explanatory power comes entirely from 'the paper freezes before the examinee': day 84's acceptance must run today's exact script hash; revise one grading prompt midway and the new score loses comparability with the 0.2% baseline — calibration drift (day 65's trap two) mirrored onto the exam paper. Freezing is not conservatism; it makes every score 14 days from now able to talk to today's ledger."
+          }
+        },
+        {
+          "h": {
+            "zh": "延伸：第 84 天只做验收",
+            "en": "Extension: day 84 only accepts"
+          },
+          "p": {
+            "zh": "阶段三剩 14 天，排期是课程内容本身。今天（第 71 天）：出卷——三件套写完，判分脚本 hash 冻结。第 72–77 天：试跑 6 天——每天早晨用当日流水跑一次判分，修正的只有数据（缺标注的案例、出处争议）和问句歧义，脚本框架不动。第 78–82 天：双线并行——分诊线继续出活，合同线影子运行，两本账按第 56 天三栏对照。第 83 天：停机检——第 53 天的上线清单过一遍，确认合同线的五闸配置齐了。第 84 天：验收会——分项落差清单对照第 49 天格式宣读，判决栏三问（第 66 天）预写好：过线则切换，不过线则退回分诊线并写明哪一项没过。再往前：第 85 天阶段四开讲，今天的机制换个面貌回来——「题集＋判分」就是 RAG 评测集的雏形，届时考的从「模型换线」变成「知识库换版本」。",
+            "en": "Stage three has 14 days left, and the schedule itself is the lesson. Today (day 71): write the paper — the three pieces done, the grading script's hash frozen. Days 72–77: a 6-day dry run — each morning the day's flow runs once through grading, fixing only data (unlabeled cases, disputed citations) and prompt ambiguity; the script's frame doesn't move. Days 78–82: dual-line parallel — the triage line keeps shipping while the contract line runs in shadow, both ledgers compared in day 56's three fields. Day 83: the stop-check — day 53's launch checklist walks the contract line's five gates. Day 84: the acceptance meeting — the per-category gap list is read in day 49's format, the verdict column pre-written with day 66's three questions: clear the bar and switch; miss it and retreat to the triage line, stating which category failed. Further out: day 85 opens stage four, and today's mechanism returns in new clothes — 'question set + grading' is the seed of a RAG eval set, where the exam shifts from 'a model changes lines' to 'a knowledge base changes versions'."
+          },
+          "deep": {
+            "zh": "为什么试跑放在考试前而不是考试后？因为试跑是考官校准：判分脚本的歧义——边界案例算不算错、出处引用格式怎么算——要在低风险环境暴露，试跑期每发现一条歧义都是免费的；验收会当天才发现，代价是分数不可信、考试重来。这和第 67 天灰度重上同构：刻度不是给模型修的，是给判据修的——小步放回线上的从来不只是流量，还有我们对「怎么判」的信心。第 84 天验收跑这份卷，不再新写一行判据——考官也只能照卷宣判。",
+            "en": "Why dry-run before the exam instead of after? Because the dry run calibrates the examiner: the grading script's ambiguities — does a borderline case count as wrong, what citation format qualifies — must surface in a low-risk setting, and every ambiguity found during the dry run is free; found on acceptance day, the price is untrustworthy scores and a re-run. Isomorphic to day 67's gradual re-release: the scale is not tuned for the model but for the criteria — what small steps release back to production is not just traffic but our confidence in 'how to judge'."
+          }
+        }
+      ],
+      "action": {
+        "h": {
+          "zh": "动手（15 分钟）",
+          "en": "Hands-on (15 min)"
+        },
+        "p": {
+          "zh": "给你的流程预写判分脚本：① 挑一个要换模型的流程，用第 56 天三栏写「基准答案」：输入、出处、黄金输出，先凑 20 条。（提示：黄金输出抄真实留痕，不抄模型生成——答案的出处决定考试可信度。）② 每条写一行判分规则：全对、逐字、或给 judge 一句判分问句。（提示：主观题一律加出处题——先想考官会不会舞弊。）③ 把脚本钉进部署清单：换模型先跑分，分数按第 49 天口径只报分项。（提示：总分不用看，掉分的分项才是迁移的真实成本。）",
+          "en": "Pre-write a grading script for one of your pipelines: (1) pick a flow you plan to migrate and write 'golden answers' with day 56's three fields — input, source, golden output; build 20 first. (Hint: golden outputs come from real traces, never from a model — the answers' provenance decides the exam's credibility.) (2) one grading rule per case: all-must-hold, exact-match, or a one-sentence judge prompt. (Hint: subjective items always get a provenance question — think about whether the examiner can cheat.) (3) pin the script into your deploy checklist: run it before any model swap, and report per-category scores in day 49's format. (Hint: ignore the total — the category that drops is the migration's real cost.)"
+        }
+      },
+      "takeaway": {
+        "zh": "迁移考没有答题卡：考卷三件套由翻车周资产自动写出——回归集 203 条当基准答案、11 条失败模式当题库、判分脚本 2k 冻结 13 天；考试＝跑新线，只报分项，试跑 6 天修数据，第 84 天只验收。出卷 1.32 美元＋2 小时，对照裸迁移 15.5 小时。",
+        "en": "No answer sheet for the migration exam: the paper is written automatically by the crash week's assets — 203 regression cases as golden answers, 11 failure modes as the question bank, a 2k grading script frozen for 13 days; the exam = the regression set on the new line + per-category scores only, a 6-day dry run fixes the data, day 84 only accepts. $1.32 + 2 hours of writing, against 15.5 hours bare."
+      },
+      "anim": {
+        "tpl": "turns",
+        "hook": {
+          "zh": "迁移考不是突击测验：考卷由翻车周的资产自动写出，今天出好，冻结到第 84 天。",
+          "en": "The migration exam is no cram quiz: the paper is written by the crash week's assets, finished today and frozen until day 84."
+        },
+        "coverHook": {
+          "zh": "还有 14 天：考卷今天出，只出一次",
+          "en": "14 days out: the paper is written today, once"
+        },
+        "question": {
+          "zh": "同一份考卷：裸迁移重标和资产出卷差多少？",
+          "en": "Same exam: bare-migration relabeling vs assets writing the paper — how far apart?"
+        },
+        "systemLabel": {
+          "zh": "考试范围",
+          "en": "Exam scope"
+        },
+        "systemTokens": [
+          "203 条回放",
+          "0.2%→0.05%",
+          "脚本 v1"
+        ],
+        "historyLabel": {
+          "zh": "考卷三件套 · 今日出好",
+          "en": "The paper · written today"
+        },
+        "turns": [
+          {
+            "k": "t1",
+            "capZh": "D1 · 基准答案",
+            "capEn": "D1 · golden answers"
+          },
+          {
+            "k": "t2",
+            "capZh": "D2 · 失败模式",
+            "capEn": "D2 · failure modes"
+          },
+          {
+            "k": "t3",
+            "capZh": "D3 · 判分脚本",
+            "capEn": "D3 · grading script"
+          }
+        ],
+        "summaryLabel": {
+          "zh": "判分脚本 · hash 冻结",
+          "en": "Grading script · hash frozen"
+        },
+        "summaryTokens": [
+          "13 天不改",
+          "第 84 天验收"
+        ],
+        "keepLabel": {
+          "zh": "试跑窗口 · 每早 1 次",
+          "en": "Dry run · each morning"
+        },
+        "readoutZh": [
+          {
+            "num": "1.32 美元",
+            "cap": "出卷现金 · 全集回放＋脚本"
+          },
+          {
+            "num": "2 小时",
+            "cap": "人工 · 对照裸迁移 15.5 小时"
+          },
+          {
+            "num": "87/116",
+            "cap": "原样通用 / 换读数重标"
+          },
+          {
+            "num": "13 天",
+            "cap": "脚本 hash 冻结 · 第 84 天只验收"
+          }
+        ],
+        "readoutEn": [
+          {
+            "num": "$1.32",
+            "cap": "paper's cash · full replay + script"
+          },
+          {
+            "num": "2 h",
+            "cap": "human · vs 15.5 h bare migration"
+          },
+          {
+            "num": "87/116",
+            "cap": "verbatim generic / relabeled readings"
+          },
+          {
+            "num": "13 days",
+            "cap": "script hash frozen · day 84 accepts"
+          }
+        ],
+        "alert": {
+          "failZh": "✗ 考前才出卷——重造判据 15.5 小时",
+          "failEn": "✗ paper written in exam week — criteria rebuilt, examiner cheats",
+          "okZh": "✓ 资产出卷——1.32 美元 2 小时，冻结到考试日",
+          "okEn": "✓ assets write the paper — frozen until exam day"
+        },
+        "note": {
+          "zh": "示意：迁移考的考卷由翻车周资产自动写出。回归集 203 条全集回放一次 1.31 美元——87 条通用错法原样当基准答案，116 条分诊专属按手册换读数重标；判分脚本 2k 由第 43 天校验器反用；11 条失败模式即题库。出卷合计 1.32 美元现金、2 小时人工，对照第 49 天裸迁移的 15.5 小时——考卷今天出好，脚本 hash 冻结到第 84 天。",
+          "en": "Illustrative: the migration exam's paper, written automatically by the crash week's assets. One full replay of the 203-case regression set costs $1.31 — 87 generic modes go on verbatim as golden answers, the 116 triage-specific ones get relabeled by the runbook with swapped readings; the 2k grading script is day 43's validator run in reverse, $0.01; the 11 failure modes become the question bank directly. The paper costs $1.32 cash and 2 human hours, against day 49's 15.5 hours bare — written today, hash frozen until day 84."
+        },
+        "viz": [
+          {
+            "chips": [
+              {
+                "tag": "回归集 · 87 条通用"
+              },
+              {
+                "tag": "→",
+                "alt": true
+              },
+              {
+                "tag": "手册 · 换读数"
+              },
+              {
+                "tag": "→",
+                "alt": true
+              },
+              {
+                "tag": "judge · 出处题"
+              },
+              {
+                "tag": "考卷 · 今日出好",
+                "merged": true
+              }
+            ],
+            "label": "答案、题库、判卷人全是现成的",
+            "en": "Answers, questions, grader — all reused"
+          },
+          {
+            "wide": true,
+            "bars": [
+              {
+                "tag": "全集回放 · 通用＋重标",
+                "val": 89,
+                "cls": "",
+                "txt": "1.31 美元 · 机器 40 分"
+              },
+              {
+                "tag": "判分脚本 · 新写一次",
+                "val": 8,
+                "cls": " materin-learn-viz__bar--en",
+                "txt": "2k · 0.01 美元"
+              },
+              {
+                "tag": "第 49 天裸迁移 · 对照",
+                "val": 100,
+                "cls": "",
+                "txt": "15.5 小时 · 考当天动手"
+              }
+            ],
+            "label": "1.32 美元买回 13.5 小时",
+            "en": "$1.32 buys back 13.5 hours"
+          },
+          {
+            "routes": [
+              {
+                "tag": "「考前一周才出卷」",
+                "cls": "",
+                "verdict": "✗ 重造判据 15.5 小时",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "「判分让模型说了算」",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "✗ 分数随考官漂移",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "「总分过线就上线」",
+                "cls": "",
+                "verdict": "✗ 分项落差被掩盖",
+                "vcls": " materin-learn-viz__route-word--bad"
+              }
+            ],
+            "label": "考官舞弊比考生舞弊更常见",
+            "en": "A cheating examiner beats a cheating student"
+          },
+          {
+            "routes": [
+              {
+                "tag": "第 84 天 · 验收会",
+                "cls": "",
+                "verdict": "只对照，不新写",
+                "vcls": ""
+              },
+              {
+                "tag": "第 85 天 · RAG 建库",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "题集＋判分＝评测雏形",
+                "vcls": ""
+              },
+              {
+                "tag": "试跑 6 天 · 数据修",
+                "cls": "",
+                "verdict": "✓ 脚本 hash 冻结",
+                "vcls": " materin-learn-viz__route-word--ok"
+              }
+            ],
+            "label": "考卷今天冻结，第 84 天只验收",
+            "en": "Frozen today; day 84 only accepts"
+          }
+        ]
+      }
     }
   ]
 }
