@@ -17000,6 +17000,289 @@
           }
         ]
       }
+    },
+    {
+      "n": 72,
+      "stage": 3,
+      "week": 11,
+      "tpl": "bench",
+      "date": "2026-12-05",
+      "title": {
+        "zh": "试跑：考官先上考场",
+        "en": "Dry run: the examiner gets tested first"
+      },
+      "subtitle": {
+        "zh": "阶段三第二十三课。试跑考的不是合同线，是判分脚本：每早当日流水过判分，白名单只修数据与问句歧义，框架冻结；歧义连续 2 天归零，考官才上岗。",
+        "en": "Stage 3, lesson twenty-three. The dry run tests the contract line's grader, not the line: each morning the day's flow runs through grading, the whitelist fixes only data and prompt ambiguity, the frame stays frozen; the examiner earns the post only when ambiguity holds at zero."
+      },
+      "sections": [
+        {
+          "h": {
+            "zh": "机制：试跑考官，不考考生",
+            "en": "Mechanism: test the examiner, not the examinee"
+          },
+          "p": {
+            "zh": "试跑 6 天，每天早晨只做一件事：把当日流水送过判分脚本。分诊线当天 2,000 条流水里，命中回归集 203 条中当日案例约 60 条——真实流水里出现过的错法；判分三件套逐条过：逐字对照类 41 条脚本判，0 token；语义类 19 条 judge 判，每条约 2k token。修正走白名单，只放开两类：数据（缺标注的案例、出处争议）和问句歧义（边界案例算不算错审、引用格式怎么算）——框架的 schema 检查、逐字对照、judge 调用一行不动。每条歧义登记四栏：编号、触发案例、争议点、裁决；裁决不是「记下来」，是写进问句的判据出处（「边界案例按手册行三判」）——考官下一次遇到同类就不再犹豫。",
+            "en": "Six dry-run days, one job each morning: push the day's flow through the grading script. Of the triage line's 2,000 tickets, about 60 hit that day's cases in the 203-case regression set — error modes that actually appeared; the grading trio walks them one by one: 41 verbatim-comparison items graded by script at 0 tokens, 19 semantic items graded by judge at roughly 2k tokens each. Fixes go through a whitelist that opens only two doors: data (unlabeled cases, disputed citations) and prompt ambiguity (does a borderline case count as a bad review, what citation format qualifies) — the frame's schema checks, verbatim comparison, and judge calls don't move a line. Every ambiguity gets a four-field entry: number, triggering case, dispute, ruling; a ruling isn't 'noted', it's written into the prompt's criterion provenance ('borderline cases follow runbook row three') — the next time the grader meets the same shape, it doesn't hesitate."
+          },
+          "deep": {
+            "zh": "为什么试跑考的是考官？因为分数 = 模型 × 题集 × 判分尺（第 23 天），迁移考里前两项都已冻结——回归集 203 条昨天出好、新线代码上周定版，唯一没校准过的变量是判分尺。判分尺的歧义不会自己现形：它只在边界案例上露头，而真实流水每天只送来几十条边界。试跑 6 天就是把这些边界收集齐，让考官在低风险环境里把模糊地带走一遍——歧义在试跑期暴露是免费的，在验收会暴露的代价是分数不可信、考试重来。",
+            "en": "Why does the dry run test the examiner? Because score = model × question set × grading scale (day 23), and in the migration exam the first two are already frozen — the 203-case set was finished yesterday, the new line's code settled last week; the only uncalibrated variable is the grading scale. Its ambiguities don't announce themselves: they surface only on borderline cases, and real traffic delivers a few dozen a day. Six dry-run days collect those edges and walk the grader through the gray zones at low risk — an ambiguity found in the dry run is free; found at the acceptance meeting it costs untrustworthy scores and a re-run."
+          }
+        },
+        {
+          "h": {
+            "zh": "算一笔账：0.36 美元买考官",
+            "en": "The math: $0.36 buys a trusted examiner"
+          },
+          "p": {
+            "zh": "先列分项再写总数。试跑判分每天的现金成本：逐字对照 41 条脚本判，0 token；语义类 19 条 × 2k token = 38k，按输入 1.5 美元/M 折 0.06 美元/天。人工核歧义每天约 15 分钟。6 天合计：现金 0.36 美元（核对：0.06 × 6 = 0.36），人工 1.5 小时。收获是一条歧义衰减曲线：第 1 天 2 条、第 2 天 1 条、第 3 天 1 条、第 4 天 1 条、第 5–6 天 0 条——共 5 条歧义，全部裁决落进问句判据。对照不试跑的账：歧义拖到验收会才现形，203 条全集重判一次 1.31 美元，验收推迟一周、合同线影子期重排——0.36 美元买的是「第 84 天的分数可以直接采信」，这笔钱比 1.31 美元便宜，比延误一周更便宜。",
+            "en": "Itemize first, total last. The dry run's daily cash cost: 41 verbatim items graded by script at 0 tokens; 19 semantic items × 2k tokens = 38k, about $0.06/day at $1.5/M input. Human ambiguity review runs about 15 minutes a day. Six days total: $0.36 cash (check: 0.06 × 6 = 0.36) and 1.5 hours. The yield is an ambiguity decay curve: day 1 two items, day 2 one, day 3 one, day 4 one, days 5–6 zero — five ambiguities in all, every ruling written into the prompt's criterion. Against not dry-running: the ambiguity surfaces at the acceptance meeting, the full 203-case set re-grades for $1.31, acceptance slips a week and the contract line's shadow window reshuffles — $0.36 buys 'day 84's scores can be taken at face value', cheaper than $1.31 and far cheaper than a lost week."
+          },
+          "deep": {
+            "zh": "为什么最值钱的是那条衰减曲线而不是省下的钱？第 1 天 2 条、随后 1、1、1、0、0——歧义收敛是考官可信的唯一定量证据：第 6 天还在冒新歧义，说明判据本身没想清楚，考官不能上岗。这和第 65 天燃烧率同构：看的不是存量（改了几条）而是速率（今天还有没有新的）——速率归零，资产才算校准完成。金额只是这条曲线的副产品。",
+            "en": "Why is the decay curve worth more than the saved money? Two on day 1, then 1, 1, 1, 0, 0 — convergence is the only quantitative evidence that the examiner can be trusted: new ambiguities on day 6 mean the criteria themselves aren't thought through, and the grader can't take the post. Isomorphic to day 65's burn rate: watch the rate (any new ones today?), not the stock (how many were fixed) — the rate hitting zero is what certifies the calibration. The dollar figure is a byproduct of that curve."
+          }
+        },
+        {
+          "h": {
+            "zh": "误区：把试跑分当验收分",
+            "en": "Misconception: dry-run scores as acceptance scores"
+          },
+          "p": {
+            "zh": "其一：「试跑分好 = 迁移成功」。试跑分数不进验收账——数据在补、问句在改，口径每天在动，分数没有可比性；试跑报告只看歧义条数，分数只当冒烟信号。其二：「发现歧义就改脚本」。白名单只放开数据与问句措辞，框架一行不动；每次改动走第 57 天检查点留变更账——改了哪句、为什么改、哪个 hash——第 84 天验收会要能回答「这 6 天你动了什么」。其三：「歧义等真流水撞上再说」。被动等撞会漏掉低频边界，盲区留在卷外；正确做法是主动投喂——第 68 天的 11 条失败模式每条手工构造 2 条边界案例，22 条定向案例混进试跑流水，让考官先在已知坑上走一遍。",
+            "en": "One: 'a good dry-run score means the migration worked.' Dry-run scores don't enter the acceptance ledger — data is being patched, prompts edited, the basis moves daily, so the scores have no comparability; the dry-run report watches ambiguity counts, and scores serve only as a smoke signal. Two: 'found an ambiguity, edit the script.' The whitelist opens only data and prompt wording; the frame doesn't move a line, and every change goes through day 57's checkpoint with a change ledger — which line, why, which hash — because the day-84 acceptance meeting must answer 'what did you touch in these six days'. Three: 'wait for real traffic to hit it.' Passive waiting misses low-frequency edges and leaves blind spots off the paper; feed them instead — the crash week's 11 failure modes each get 2 hand-built borderline cases, 22 targeted cases mixed into the dry-run flow, so the grader walks every known pit first."
+          },
+          "deep": {
+            "zh": "为什么主动投喂比等流水撞更便宜？低频边界案例在真实流水里 6 天未必出现一次，考官的盲区就留在卷外，验收日才爆雷；定向投喂把「第 68 天已付过学费的 11 条错法」全部送到考官面前——学费已经交过一遍，再漏一次就是重复付费。这也是第 70 天复利的第三次收租：同一份失败模式清单，第一次收在闸口（拦错分），第二次收在考卷（当题库），第三次收在试跑（当投喂脚本）——资产被用的次数越多，单次摊薄越薄。",
+            "en": "Why is active feeding cheaper than waiting for traffic? A low-frequency edge may not appear once in six days of real flow, so the grader's blind spot stays off the paper and detonates on acceptance day; targeted feeding puts all 11 error modes the crash week already paid for in front of the examiner — the tuition was paid once, missing it again is paying twice. It is also the failure-mode list's third rent collection under day 70's compound interest: first at the gate (blocking misses), second on the exam paper (as the question bank), third in the dry run (as the feeding script) — the more an asset is used, the thinner its per-use cost."
+          }
+        },
+        {
+          "h": {
+            "zh": "延伸：歧义归零才上岗",
+            "en": "Extension: zero ambiguity earns the post"
+          },
+          "p": {
+            "zh": "阶段三剩 13 天，试跑的出口条件现在就写死。今天（第 72 天）：试跑开跑，登记表上线。第 73–77 天：每早一次判分＋歧义登记，衰减曲线日更，投喂案例按结果回填。第 77 天收官门：歧义连续 2 天零新增 → 判分脚本 hash 重冻——此后到第 84 天一个字节不动；不过门则试跑延长，合同线不上并行期。第 78–82 天：双线并行，分诊线出活、合同线影子运行，两本账按第 56 天三栏对照——考官从今天起带着冻结的 hash 正式上岗。第 83 天停机检，第 84 天验收会分项宣读。再往前：第 85 天阶段四开讲，今天的流程换个面貌回来——「先校考官再开考」就是 RAG 评测集的上线流程，知识库换版本前，先拿旧问题集试跑新库。",
+            "en": "Thirteen days left in stage three, and the dry run's exit condition gets written down now. Today (day 72): the dry run starts, the register goes live. Days 73–77: one grading pass each morning plus ambiguity entries, the decay curve updated daily, feeding cases backfilled from results. Day 77's exit gate: two consecutive days of zero new ambiguities → the grading script's hash re-freezes — not a byte moves until day 84; miss the gate and the dry run extends while the contract line sits out the parallel window. Days 78–82: dual-line parallel — the triage line ships while the contract line runs in shadow, both ledgers compared in day 56's three fields — the examiner formally takes the post today with a frozen hash. Day 83 stop-check, day 84 acceptance reads the per-category gaps. Further out: day 85 opens stage four and today's process returns in new clothes — 'calibrate the examiner before the exam' is exactly a RAG eval set's launch flow: before a knowledge base changes versions, dry-run the new one on the old question set."
+          },
+          "deep": {
+            "zh": "为什么收官门是「连续 2 天为零」而不是「总数达标」？因为歧义出现是散点式的——总数 5 条达标但第 6 天又冒 1 条，说明边界空间还没走完，考官的盲区仍在生长；连续 2 天零新增才说明遍历接近完成。这和第 53 天上线清单同构：门控看的从来是速率与持续，不是快照——「今天没出事」和「连续 N 天没出事」是两种安全等级，考试资格按后一种发。",
+            "en": "Why is the exit gate 'two consecutive days at zero' rather than 'total under budget'? Ambiguities arrive scattered — a total of 5 with one more on day 6 means the edge space isn't walked yet and the grader's blind spots are still growing; only two consecutive zero days show the traversal is nearly complete. Isomorphic to day 53's launch checklist: gates read rate and persistence, not snapshots — 'nothing broke today' and 'nothing broke for N straight days' are different safety grades, and exam eligibility is issued at the latter."
+          }
+        }
+      ],
+      "action": {
+        "h": {
+          "zh": "动手（15 分钟）",
+          "en": "Hands-on (15 min)"
+        },
+        "p": {
+          "zh": "给你的判分脚本预写试跑登记表：① 建三栏表——歧义编号、触发案例、裁决与去向。（提示：裁决必须落成问句判据的出处引用——只记「有争议」不裁决，考官照旧不会判。）② 从失败清单每条错法手工构造 2 条边界案例投进试跑流水。（提示：低频边界 6 天未必撞上——盲区留在卷外，等于给验收日埋雷。）③ 定收官门：歧义连续 2 天零新增才冻结 hash。（提示：看速率不看存量——昨天还冒新歧义，边界空间就没走完。）",
+          "en": "Pre-write a dry-run register for your grading script: (1) build a three-field table — ambiguity number, triggering case, ruling and destination. (Hint: a ruling must land as a provenance citation in the prompt's criterion — logging 'disputed' without ruling leaves the grader lost.) (2) hand-build 2 borderline cases per failure mode and feed them into the dry-run flow. (Hint: low-frequency edges may not appear in six days — a blind spot off the paper is a mine for acceptance day.) (3) set the exit gate: freeze the hash only after two consecutive zero days. (Hint: watch the rate, not the stock — a new ambiguity yesterday means the edge space isn't walked.)"
+        }
+      },
+      "takeaway": {
+        "zh": "试跑考的是考官不是考生：每早命中案例过判分——逐字 41 条 0 token，judge 19 条 0.06 美元/天；白名单只修数据与问句歧义，框架不动。0.36 美元＋1.5 小时买一条衰减曲线，歧义连续 2 天归零考官才上岗，第 84 天分数才可直接采信。",
+        "en": "The dry run tests the examiner, not the examinee: each morning the day's hits run through grading — 41 verbatim items at 0 tokens, 19 judge items at $0.06/day; the whitelist fixes only data and prompt ambiguity. $0.36 + 1.5 hours buys a decay curve; two consecutive zero days earn the examiner the post, and day 84's scores get taken at face value."
+      },
+      "anim": {
+        "tpl": "bench",
+        "hook": {
+          "zh": "试跑考的不是合同线，是判分脚本：22 条边界案例主动投喂，歧义归零考官才上岗。",
+          "en": "The dry run tests the grader, not the line: 22 borderline cases fed on purpose, ambiguity at zero before the examiner takes the post."
+        },
+        "coverHook": {
+          "zh": "考官先上考场：0.36 美元抓 5 条歧义",
+          "en": "The examiner is tested first: $0.36 catches 5 ambiguities"
+        },
+        "models": [
+          {
+            "k": "trust",
+            "name": {
+              "zh": "分数采信度",
+              "en": "Score trust"
+            }
+          },
+          {
+            "k": "cover",
+            "name": {
+              "zh": "边界覆盖",
+              "en": "Edge coverage"
+            }
+          },
+          {
+            "k": "calm",
+            "name": {
+              "zh": "考官稳定度",
+              "en": "Grader stability"
+            }
+          }
+        ],
+        "recipes": [
+          {
+            "k": "bare",
+            "tag": {
+              "zh": "配方 A · 不试跑：第 84 天裸考",
+              "en": "Recipe A · no dry run: bare exam on day 84"
+            },
+            "scores": [
+              40,
+              30,
+              35
+            ]
+          },
+          {
+            "k": "dry",
+            "tag": {
+              "zh": "配方 B · 试跑 6 天再考",
+              "en": "Recipe B · six dry-run days, then the exam"
+            },
+            "scores": [
+              97,
+              92,
+              96
+            ]
+          }
+        ],
+        "readoutZh": {
+          "recipe": {
+            "num": "6 天",
+            "cap": "试跑窗口 · 每早 1 次判分"
+          },
+          "flip": {
+            "num": "5 条",
+            "cap": "歧义登记 · 2/1/1/1/0/0 衰减"
+          },
+          "noise": {
+            "num": "0.36 美元",
+            "cap": "6 天判分现金 · 人工 1.5 小时"
+          }
+        },
+        "readoutEn": {
+          "recipe": {
+            "num": "6 days",
+            "cap": "dry-run window · one grading pass each morning"
+          },
+          "flip": {
+            "num": "5 items",
+            "cap": "ambiguity register · 2/1/1/1/0/0 decay"
+          },
+          "noise": {
+            "num": "$0.36",
+            "cap": "6 days' grading cash · 1.5 human hours"
+          }
+        },
+        "verdictZh": "同一个考官：试跑 6 天歧义归零，第 84 天分数可直接采信——考试前先考考官。",
+        "verdictEn": "Same examiner: six dry-run days drive ambiguity to zero and day 84's scores can be trusted — test the examiner before the exam.",
+        "note": {
+          "zh": "示意：判分考官的三项指标（0–100，越高越好）。不试跑直接考（配方 A）：judge 无校准、分数随天气漂（采信 40）；22 条定向边界没投喂、盲区留在卷外（覆盖 30）；验收会歧义才现形、全集重判返工（稳定 35）。试跑 6 天再考（配方 B）：三栏白名单修正、judge 问句带判据出处（采信 97）；11 条错法 ×2 手工投喂、边界空间走完（覆盖 92）；歧义连续 2 天归零、hash 重冻、分数直接采信（稳定 96）。试跑现金 0.36 美元＋人工 1.5 小时，对照验收日返工 1.31 美元＋延误一周。",
+          "en": "Illustrative: the grading examiner's three vitals (0–100, higher is better). Exam without a dry run (Recipe A): an uncalibrated judge drifts with the weather (trust 40); 22 targeted edges never fed, blind spots stay off the paper (coverage 30); ambiguities surface at the acceptance meeting, full re-grade and rework (stability 35). Exam after six dry-run days (Recipe B): whitelist fixes in three fields, judge prompts carry criterion provenance (trust 97); 11 error modes × 2 hand-built feedings, the edge space walked (coverage 92); two consecutive zero days, hash re-frozen, scores taken at face value (stability 96). The dry run costs $0.36 cash + 1.5 human hours, against $1.31 re-grade plus a lost week on acceptance day."
+        },
+        "viz": [
+          {
+            "chips": [
+              {
+                "tag": "当日命中 60 条"
+              },
+              {
+                "tag": "→",
+                "alt": true
+              },
+              {
+                "tag": "逐字 41 · 0 token"
+              },
+              {
+                "tag": "→",
+                "alt": true
+              },
+              {
+                "tag": "judge 19 · 0.06 美元"
+              },
+              {
+                "tag": "歧义登记表",
+                "merged": true
+              }
+            ],
+            "label": "白名单两类：数据缺口、问句歧义",
+            "en": "Whitelist opens two doors: data gaps, prompt ambiguity"
+          },
+          {
+            "wide": true,
+            "bars": [
+              {
+                "tag": "试跑判分 · 6 天",
+                "val": 8,
+                "cls": "",
+                "txt": "0.36 美元 · 人工 1.5 小时"
+              },
+              {
+                "tag": "歧义衰减 · 2/1/1/1/0/0",
+                "val": 55,
+                "cls": " materin-learn-viz__bar--en",
+                "txt": "连续 2 天归零才上岗"
+              },
+              {
+                "tag": "验收日返工 · 对照",
+                "val": 100,
+                "cls": "",
+                "txt": "全集重判 1.31 美元 · 延误一周"
+              }
+            ],
+            "label": "0.36 美元买回第 84 天的采信",
+            "en": "$0.36 buys day 84's trust"
+          },
+          {
+            "routes": [
+              {
+                "tag": "「试跑分好就赢了」",
+                "cls": "",
+                "verdict": "✗ 口径未冻，只做冒烟",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "「见歧义就改脚本」",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "✗ 白名单外一行不动",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "「等真流水撞上再修」",
+                "cls": "",
+                "verdict": "✗ 盲区留在卷外",
+                "vcls": " materin-learn-viz__route-word--bad"
+              }
+            ],
+            "label": "试跑报告看歧义条数，不看分数",
+            "en": "The dry-run report reads ambiguity counts, not scores"
+          },
+          {
+            "routes": [
+              {
+                "tag": "第 77 天 · 收官门",
+                "cls": "",
+                "verdict": "连续 2 天零新增",
+                "vcls": ""
+              },
+              {
+                "tag": "第 78–82 天 · 并行期",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "✓ hash 重冻上岗",
+                "vcls": " materin-learn-viz__route-word--ok"
+              },
+              {
+                "tag": "第 85 天 · RAG 评测",
+                "cls": "",
+                "verdict": "先校考官再开考",
+                "vcls": ""
+              }
+            ],
+            "label": "歧义归零是资格，不是锦上添花",
+            "en": "Zero ambiguity is eligibility, not a bonus"
+          }
+        ]
+      }
     }
   ]
 }
