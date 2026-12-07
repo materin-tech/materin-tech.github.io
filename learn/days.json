@@ -17506,7 +17506,7 @@
           {
             "routes": [
               {
-                "tag": "「影子错审更少＝更好」",
+                "tag": "「错审更少＝更好」",
                 "cls": "",
                 "verdict": "✗ 少拦可能只是判得松",
                 "vcls": " materin-learn-viz__route-word--bad"
@@ -17788,7 +17788,7 @@
           {
             "routes": [
               {
-                "tag": "「降级触发＝迁移失败」",
+                "tag": "「降级＝迁移失败」",
                 "cls": "",
                 "verdict": "✗ 保单生效不是事故",
                 "vcls": " materin-learn-viz__route-word--bad"
@@ -17824,7 +17824,7 @@
                 "vcls": ""
               },
               {
-                "tag": "第 85 天 · RAG 建库",
+                "tag": "第 85 天 · RAG",
                 "cls": "",
                 "verdict": "命中率跌破 SLO 即冻结切换",
                 "vcls": ""
