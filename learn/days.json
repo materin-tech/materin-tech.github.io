@@ -17362,13 +17362,13 @@
           "en": "Hands-on (15 min)"
         },
         "p": {
-          "zh": "给你的改造（或换模型）预写一张影子对照表：① 三栏——案例号、旧线读数、新线读数，每天抽 50 条旧问题喂新线。（提示：抽样按旧线的历史错法分层配额——只抽简单案例的影子账会给你「零分歧」的假安心。）② 只记差值序列，单日读数不下判决。（提示：50 条里差 1 条在噪声带内，1→2→4 才是分叉——看速率不看存量，第 65 天的定律照用。）③ 给每条分歧写「归类＋去向」：回填题集、改判据、还是记录在案。（提示：没有去处的分歧会在验收会当天变成悬案——归类不是终点，去向才是。）",
-          "en": "Pre-write a shadow-comparison sheet for your migration (or model swap): (1) three fields — case number, old-line reading, new-line reading; feed 50 old questions a day through the new line. (Hint: stratify the sample along the old line's historical error modes — a shadow ledger fed only easy cases promises a false 'zero divergence'.) (2) Record the delta sequence only; no verdicts on single-day readings. (Hint: a gap of 1 in 50 sits in the noise band; 1→2→4 is a fork — watch the rate, not the stock, day 65's law applies as-is.) (3) Give every divergence a class and a destination: backfill the question set, fix the criterion, or log and close. (Hint: a divergence without a destination becomes an open case on acceptance day — classification isn't the end, the destination is.)"
+          "zh": "给你的改造（或换模型）预写一张影子对照表：① 三栏——案例号、旧线读数、新线读数，每天抽 50 条旧问题喂新线。（提示：抽样按旧线的历史错法分层配额——只抽简单案例会给你「零分歧」的假安心。）② 只记差值序列，单日读数不下判决。（提示：50 条里差 1 条在噪声带内，1→2→4 才是分叉——看速率不看存量。）③ 给每条分歧写「归类＋去向」：回填题集、改判据、还是记录在案。（提示：没有去处的分歧会在验收会当天变成悬案——归类不是终点，去向才是。）",
+          "en": "Pre-write a shadow-comparison sheet for your migration (or model swap): (1) three fields — case number, old-line reading, new-line reading; feed 50 old questions a day through the new line. (Hint: stratify the sample along the old line's historical error modes — easy cases only promise a false 'zero divergence'.) (2) Record the delta sequence only; no verdicts on single-day readings. (Hint: a gap of 1 in 50 sits in the noise band; 1→2→4 is a fork — watch the rate, not the stock.) (3) Give every divergence a class and a destination: backfill the set, fix the criterion, or log and close. (Hint: a divergence without a destination becomes an open case on acceptance day — classification isn't the end, the destination is.)"
         }
       },
       "takeaway": {
-        "zh": "影子只记账不接活：每天 100 条按判分口径分层抽样，1.4 美元/天、5 天 7 美元；两本账三栏对齐，差值序列 1/1/0/2/1 平稳即「判决同分布」的第一证据，分歧 24 小时内拆包归类——少拦不是更好，全量对拍买不到第二条信息，差值平稳＋分歧清零两道门都过，验收会才宣读。",
-        "en": "Shadow records, never ships: 100 stratified cases a day at $1.4/day, $7 across five days; both ledgers align on three fields, a steady delta sequence (1/1/0/2/1) is the first evidence of matching verdict distributions, and every divergence gets unpacked within 24 hours — catching less isn't better, full comparison buys no second signal, and only a steady delta plus a cleared divergence list open the acceptance reading."
+        "zh": "影子只记账不接活：每天 100 条分层抽样，1.4 美元/天、5 天 7 美元；两本账三栏对齐，差值序列 1/1/0/2/1 平稳即「判决同分布」的第一证据——少拦不是更好，全量对拍买不到第二条信息，差值平稳＋分歧清零，验收会才宣读。",
+        "en": "Shadow records, never ships: 100 stratified cases a day at $1.4/day, $7 across five days; a steady delta sequence (1/1/0/2/1) is the first evidence of matching verdict distributions — catching less isn't better, full comparison buys no second signal, and only steady deltas plus cleared divergences open the acceptance reading."
       },
       "anim": {
         "tpl": "strform",
@@ -17632,13 +17632,13 @@
           "en": "Hands-on (15 min)"
         },
         "p": {
-          "zh": "给你的系统写一行降级预案并桌面演练一遍：① 选一个真实出口（低置信、外部漂移、判分失灵任一），写三行：触发读数（速率型）、顶替动作（带分钟预算）、恢复判据（连续 N 天/条）。（提示：三个判据都要机器可判读——「看起来正常」不算判据，第 56 天的规矩。）② 算误动/漏动的两笔账再定动作重量。（提示：动作重量 = 漏动损失 ÷ 误动损失 × 假阳性率——比率悬殊才配重动作，3σ 外的信号才值得停发。）③ 找人当考官走一遍桌面演练：报读数、报动作、报恢复，全程不超过 10 分钟。（提示：没演练过的预案等于没写——第 66 天的教训原样适用于降级。）",
-          "en": "Write one fallback row for your system and tabletop it once: (1) pick a real exit (low confidence, external drift, or a broken grader) and write three lines: trigger reading (rate-shaped), cover action (with a minute budget), recovery criterion (N straight days/cases). (Hint: every criterion must be machine-checkable — 'looks normal' isn't one, day 56's rule.) (2) Price the false-fire and the miss before choosing the action's weight. (Hint: weight = miss cost ÷ false-fire cost × false-positive rate — only lopsided ratios earn heavy actions, and only past-3σ signals earn a full stop.) (3) Have someone play examiner and walk the tabletop: read the number, call the action, call the recovery, all inside 10 minutes. (Hint: an undrilled plan was never written — day 66's lesson applies to fallbacks verbatim.)"
+          "zh": "给你的系统写一行降级预案并桌面演练：① 选一个真实出口（低置信、漂移、判分失灵任一），写三行：触发读数（速率型）、顶替动作（带分钟预算）、恢复判据（连续 N 天/条）。（提示：「看起来正常」不算判据，第 56 天的规矩。）② 算误动/漏动两笔账再定动作重量。（提示：重量 = 漏动损失 ÷ 误动损失 × 假阳性率——比率悬殊才配重动作。）③ 找人当考官走一遍桌面演练：报读数、报动作、报恢复，10 分钟内走完。（提示：没演练过的预案等于没写。）",
+          "en": "Write one fallback row and tabletop it: (1) pick a real exit (low confidence, drift, or a broken grader) and write three lines: trigger reading (rate-shaped), cover action (with a minute budget), recovery criterion (N straight days/cases). (Hint: 'looks normal' isn't a criterion, day 56's rule.) (2) Price the false-fire and the miss before choosing the action's weight. (Hint: weight = miss cost ÷ false-fire cost × false-positive rate — only lopsided ratios earn heavy actions.) (3) Have someone play examiner: read the number, call the action, call the recovery, inside 10 minutes. (Hint: an undrilled plan was never written.)"
         }
       },
       "takeaway": {
-        "zh": "降级预案三行一出口：触发读数、顶替动作、恢复判据，全部预写在降级之前——灰带转人工 1.5 分钟/条买回 128 分钟返工，停发一天 150 分钟防 720 分钟起步；动作重量 = 漏动损失 ÷ 误动损失 × 假阳性率，3σ 外的信号才配重动作。预案钉守门席随缓存，零 token；没演练过的预案等于没写。",
-        "en": "Three lines per exit: trigger reading, cover action, recovery criterion — all pre-written before the fallback fires. Gray-band routing at 1.5 minutes/case buys back 128 minutes of rework; a one-day stop costs 150 minutes and guards 720 minimum. Action weight = miss cost ÷ false-fire cost × false-positive rate; only past-3σ signals earn heavy actions. The plan pins in the gatekeeper seat at zero tokens; an undrilled plan was never written."
+        "zh": "降级预案三行一出口：触发读数、顶替动作、恢复判据，全部预写在降级之前——灰带转人工 1.5 分钟/条买回 128 分钟返工，停发一天 150 分钟防 720 分钟起步；动作重量 = 漏动损失 ÷ 误动损失 × 假阳性率，没演练过的预案等于没写。",
+        "en": "Three lines per exit: trigger reading, cover action, recovery criterion — all pre-written before the fallback fires. Gray-band routing at 1.5 minutes/case buys back 128 minutes; a one-day stop costs 150 and guards 720 minimum. Action weight = miss cost ÷ false-fire cost × false-positive rate; an undrilled plan was never written."
       },
       "anim": {
         "tpl": "chain",
