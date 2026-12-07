@@ -17283,6 +17283,558 @@
           }
         ]
       }
+    },
+    {
+      "n": 73,
+      "stage": 3,
+      "week": 11,
+      "tpl": "strform",
+      "date": "2026-12-06",
+      "title": {
+        "zh": "对拍：两条线的影子赛",
+        "en": "Shadow race: two lines, one ledger"
+      },
+      "subtitle": {
+        "zh": "阶段三第二十四课。合同线影子上岗：分诊线 2,000 条照跑，其中 100 条同时喂进合同线影子核算；两本账每条三栏对齐，差一条即拆包定位——影子只记账不接活，分歧本身是免费的检测器。",
+        "en": "Stage 3, lesson twenty-four. The contract line goes on duty in shadow: the triage line's 2,000 tickets run as usual, 100 of them also fed to the contract line for shadow scoring; both ledgers align on three fields per case, and every divergence gets unpacked — shadow only records, it never ships, and disagreement itself is a free detector."
+      },
+      "sections": [
+        {
+          "h": {
+            "zh": "机制：影子只记账，不接活",
+            "en": "Mechanism: shadow records, never ships"
+          },
+          "p": {
+            "zh": "并行期的第一课是分工：分诊线照常出活——2,000 条工单按第 44 天的批窗跑、按第 53 天的五闸放行，一个字节不动；合同线只在影子位上岗——每天从当日流水中抽 100 条命中过回归集的案例，喂给合同线跑一遍审查，把「它认为的错审数」记进影子账本。两条线跑的是同一份输入、不同的判决，账本按第 56 天的三栏对齐：案例号、分诊线读数、合同线读数——第 72 天冻结的判分脚本 hash 在这里兑现承诺：同一个评分尺给两条线打分，分数才有可比性。影子为什么不接活？因为它的判决还没有背书——第 71 天的考卷判的是「新线能不能考」，第 84 天验收会判的是「新线能不能上岗」；在验收会之前，影子账本上的任何分数都只作诊断用，这正是第 72 天误区一「试跑分当验收分」的平行条款：并行分也不进验收账。真正的价值在「分歧」本身：两条线对同一条工单给出不同错审数，分歧不是谁错了，是两个窗口看世界的角度不同——每一条分歧都免费送一次拆包定位的机会。",
+            "en": "Parallel week's first lesson is the division of labor: the triage line keeps shipping — 2,000 tickets through day 44's batch windows, released through day 53's five gates, not a byte moved; the contract line takes the shadow seat — each day 100 regression-set cases drawn from the day's flow are fed through the contract line's review, and its 'bad-review count' lands in the shadow ledger. Both lines run the same input through different verdicts, and the ledgers align on day 56's three fields: case number, triage reading, contract-line reading — day 72's frozen grading hash pays off here: one grading scale scoring both lines is what makes the scores comparable. Why doesn't shadow take real work? Because its verdicts carry no endorsement yet — day 71's paper judged 'can the new line be examined', day 84's meeting judges 'can the new line go live'; before acceptance, every shadow score is diagnostic only, the parallel clause of day 72's misconception 'dry-run scores as acceptance scores'. The real value lives in the divergence itself: two lines, one ticket, different bad-review counts — the divergence isn't either line being wrong, it's two windows seeing the world from different angles, and each one is a free chance to unpack and localize."
+          },
+          "deep": {
+            "zh": "为什么抽样 100 条而不是全量 2,000 条？算账：合同线单条审查约 6k token（输入 5k＋输出 1k），按输入 1.5/输出 6 美元每百万折单条约 0.014 美元——全量 2,000 条每天 27.6 美元，并行 5 天就是 138 美元，比第 84 天全集重判（1.31 美元）贵两个数量级。抽样 100 条每天 1.4 美元、5 天 7 美元，而统计功效够用：第 67 天说过速率指标在小样本窗里照样平滑——影子账看的是「错审数差值的速率」（今天差 3 条、昨天差 3 条＝平稳；今天差 9 条＝漂移），速率是连续量，100 条/天的窗口足够支撑判决。钱花在刀刃上的另一面是口径公平：抽样的 100 条按回归集分层抽（逐字类 62、语义类 38，按第 72 天判分口径的比例配额），不让语义类或逐字类单独霸窗。",
+            "en": "Why sample 100 rather than run all 2,000? The math: one contract-line review is roughly 6k tokens (5k in + 1k out), about $0.014 per ticket at $1.5/$6 per million — full 2,000 costs $27.6 a day, $138 over five shadow days, two orders of magnitude above day 84's full re-grade ($1.31). Sampling 100 costs $1.4 a day, $7 across the window, and the statistical power holds: day 67 showed rate metrics stay smooth in small-sample windows — the shadow ledger watches the rate of the bad-review delta (3 today, 3 yesterday = steady; 9 today = drift), a continuous quantity a 100-case window supports. The other half of spending well is sampling fairly: the 100 cases stratify along the regression set (62 verbatim, 38 semantic, quota-matched to day 72's grading mix), so neither class monopolizes the window."
+          }
+        },
+        {
+          "h": {
+            "zh": "算一笔账：7 美元买 5 天分诊",
+            "en": "The math: $7 buys five days of diagnosis"
+          },
+          "p": {
+            "zh": "先列分项再写总数。影子核算现金账：100 条 × 0.014 美元 ＝ 1.4 美元/天（输入 5k × 1.5 美元/M ＝ 0.0075，输出 1k × 6 美元/M ＝ 0.006，合计 0.0135 ≈ 0.014）——核对：0.0075＋0.006＝0.0135，进位口径与第 61 天复盘单一致。5 天合计 7 美元；判分侧沿用第 72 天的口径 0.06 美元/天，已含在试跑账里不重复计。影子账本第一天的读数：100 条里分诊线错审 1 条、合同线错审 2 条，绝对差 1 条——单看数字毫无意义；连续 5 天的差值序列是 1、1、0、2、1 条，均值 1 条/天、无爬升趋势——这就是「新线判决与老线同分布」的第一证据。分歧拆包的产出：5 天共 5 条分歧，其中 2 条是合同线多拦（边界条款判得严）、1 条是分诊线漏拦（第 68 天的用例 #217 在分诊线复现——影子赛白捡一次拦截）、2 条是判据口径差（引用格式判定不同）——三类分歧各回各家：多拦/漏拦回填回归集，口径差写进判分问句出处。",
+            "en": "Itemize first, total last. Shadow accounting's cash cost: 100 × $0.014 = $1.4/day (input 5k × $1.5/M = $0.0075, output 1k × $6/M = $0.006, total $0.0135 ≈ $0.014) — check: 0.0075 + 0.006 = 0.0135, rounding matches day 61's review slip. Five days total $7; the grading side stays at day 72's $0.06/day, already inside the dry-run ledger and not double-counted. The shadow ledger's day-one reading: of 100 cases, the triage line counts 1 bad review, the contract line 2 — an absolute gap of 1, meaningless alone; the five-day delta sequence runs 1, 1, 0, 2, 1, mean 1/day, no upward trend — that is the first piece of evidence that the new line's verdicts share the old line's distribution. Unpacking the divergences: 5 over five days — 2 are the contract line catching more (borderline clauses judged strictly), 1 is the triage line missing one (day 68's case #217 reappearing on the triage line — the shadow race intercepts for free), and 2 are criterion mismatches (citation-format calls). Each class goes home: over/under-catches backfill the regression set, criterion gaps land in the judge prompt's provenance."
+          },
+          "deep": {
+            "zh": "为什么差值序列比任何单日读数都值钱？第 65 天的燃烧率定律在这里第三次生效：速率是唯一可判决的量。绝对差 1 条可能是新线更严、也可能是抽样噪声（100 条里 1 条差在二项噪声的 1σ 之内）；差值若爬升（1→2→4→9），那是两条线在分叉——多半是供应商又在悄悄动模型（第 42/64 天的老剧情），影子账本会在验收会之前就把这件事顶出来。这就是「影子是免费的检测器」的准确含义：它平时拦截 0 条错审，但它把「分布漂移」的检出时间从第 64 天剧本的 30 天压到当天——检出提前 29 天，每次按第 64 天的账省约 36 分钟队列超载，5 天窗口的 7 美元买的是一份漂移保险。",
+            "en": "Why is the delta sequence worth more than any single-day reading? Day 65's burn-rate law fires here a third time: the rate is the only decidable quantity. An absolute gap of 1 could be the new line being stricter or just sampling noise (a 1-case gap in 100 sits inside 1σ of binomial noise); a climbing gap (1→2→4→9) means the two lines are diverging — most likely the vendor silently moved the model again (day 42/64's old plot), and the shadow ledger surfaces it before the acceptance meeting. That is what 'shadow is a free detector' means precisely: it blocks zero bad reviews in a calm week, but it cuts distribution-drift detection from day 64's 30-day script to the same day — 29 days earlier, saving about 36 minutes of queue overload per day by day 64's ledger; the window's $7 buys drift insurance."
+          }
+        },
+        {
+          "h": {
+            "zh": "误区：影子账本的三种读法错误",
+            "en": "Misconception: three wrong ways to read the shadow"
+          },
+          "p": {
+            "zh": "其一：「影子线错审更少＝新线更好」。错审数少可能只是判得松——第 43 天的校验环守的是「拦截正确」，不是「拦截最少」；影子期的任何优劣判决都属于第 84 天验收会，并行期的报告只陈述差值与趋势。其二：「把影子账本当天账本用」。影子分数写进任何对客材料都算抢跑——第 72 天的平行条款：口径没冻结到位的分数没有对外资格；影子账本的三栏（案例号、两线读数）进内部周报，第 56 天的节奏照旧。其三：「两条线对 100 条全部对拍」。全量对拍 2,000 条×5 天 138 美元，买来的统计增益为零——差值速率在 100 条窗里已经平滑，多花的 131 美元买不到第二条信息；预算花在拆包（人工 15 分钟/条 × 5 条 ≈ 75 分钟）而不是加样本量。对照第 72 天投喂的 22 条边界案例：它们已经在影子里跑过一遍，分歧清单里若出现它们的编号，判据出处当天就补。",
+            "en": "One: 'the shadow line counting fewer bad reviews means the new line is better.' Fewer catches may just mean looser judgment — day 43's validation ring guards 'correct interception', not 'minimal interception'; any better/worse verdict belongs to day 84's acceptance meeting, and the parallel-week report states only deltas and trends. Two: 'using the shadow ledger as the real ledger.' Shadow scores in any client-facing material are a false start — day 72's parallel clause: scores whose calibration isn't frozen carry no external standing; the shadow ledger's three fields go into the internal weekly report, day 56's rhythm unchanged. Three: 'shadow-comparing all 2,000 cases.' Full comparison costs 2,000 × 5 days = $138 and buys zero statistical gain — the delta rate is already smooth in a 100-case window; the extra $131 purchases no second piece of information. Spend the budget on unpacking instead (about 15 human minutes per case × 5 ≈ 75 minutes) rather than on sample size. Day 72's 22 fed edge cases have already run through the shadow once — if their numbers show up in the divergence list, the criterion provenance gets patched the same day."
+          },
+          "deep": {
+            "zh": "为什么「少拦」不等于「更好」却还是好消息？因为影子期的目标不是分出胜负，是把两条线的判决差异全部暴露在验收会之前——差异暴露得越全，第 84 天的判决越稳。少拦的 2 条多拦与 1 条漏拦里藏着三类不同的信号（更严、漏检、口径差），每类修法不同且都要修；若只看总数「2 比 1 多」，三类信号被压成一个数字，修法就无从谈起。观测的第一原则（第 56 天）：让每个信号都有人、有节奏、有去处——影子账本的三栏就是给分歧信号安排的去处，不是给新线发奖牌的领奖台。",
+            "en": "Why is 'catching less' not 'better' yet still good news? Because the shadow period's goal is not to pick a winner but to expose every judgment difference before the acceptance meeting — the more completely the differences surface, the steadier day 84's verdict. Inside the 2 extra catches and 1 miss hide three different signals (stricter, a miss, a criterion gap), each with its own fix, and every one needs fixing; read only the total '2 beats 1' and the three signals collapse into one number with no actionable repair. Day 56's first law of observation: every signal gets a person, a rhythm, a destination — the shadow ledger's three fields are the divergence signal's destination, not a podium for the new line."
+          }
+        },
+        {
+          "h": {
+            "zh": "延伸：分歧清零，判决才宣读",
+            "en": "Extension: divergences cleared before the verdict"
+          },
+          "p": {
+            "zh": "并行期还剩 9 天，出口条件现在写死。今天（第 73 天）：影子核算开跑，三栏账本上线，抽样配额按判分口径分层。第 74–76 天：每早 100 条影子过线，差值序列日更，分歧 24 小时内拆包归类。第 77 天收官门：差值速率连续 2 天平稳且分歧清单清零（每条都有归类与去向）→ 影子账本转档为「验收证据」，只读不改；不过门则延长影子期，验收会推迟。第 78–82 天：合同线从 100 条抽样加到 300 条（口径不变，约 4.2 美元/天），重点覆盖第 68 天投喂的边界案例族；两本账继续并行，直到第 83 天停机检。第 84 天验收会宣读的其中一栏就是这本周报：差值均值、最大单日差、分歧归类分布——三行数字，来自今天的 7 美元。再往前：第 85 天 RAG 建库，影子的机制换个面貌回来——新知识库上线前，旧问题集照跑一遍，命中率差值序列就是它的影子账本。",
+            "en": "Nine days left in the parallel window, and the exit condition gets written now. Today (day 73): shadow accounting starts, the three-field ledger goes live, the sample stratifies along the grading mix. Days 74–76: 100 shadow cases each morning, the delta sequence updated daily, every divergence unpacked within 24 hours. Day 77's exit gate: delta rate steady two straight days and the divergence list fully classified (every entry has a home) → the shadow ledger archives into 'acceptance evidence', read-only from then on; miss the gate and the shadow window extends, the acceptance meeting slips. Days 78–82: the contract line's sample grows from 100 to 300 cases (same calibration, about $4.2/day), with priority coverage of day 68's fed edge-case families; both ledgers run in parallel until day 83's stop-check. One column of day 84's acceptance reading comes straight from this weekly ledger: mean delta, worst single-day gap, divergence class distribution — three lines of numbers, bought with today's $7. Further out: day 85 builds the RAG store, and shadow returns in new clothes — before a knowledge base goes live, the old question set runs once through it; the hit-rate delta sequence is its shadow ledger."
+          },
+          "deep": {
+            "zh": "为什么出口条件是「差值平稳＋分歧清零」两道？差值平稳证明两条线的判决分布咬合（统计面），分歧清零证明每一条差异都被理解并安置（语义面）——只满足前者，可能有 2 条口径差被「均值 1 条」稀释掉，验收会当天它变成「分数对不上」的悬案；只满足后者，差值若还在爬升，说明新分布还在漂。第 53 天上线清单的同构规则再次生效：门控永远同时看速率与台账，两个零都到手才放行——一个零是运气，两个零是证据。",
+            "en": "Why does the exit gate demand both 'steady deltas' and 'cleared divergences'? Steady deltas prove the two lines' verdict distributions mesh (the statistical face); cleared divergences prove every difference was understood and seated (the semantic face) — with only the first, two criterion gaps can hide inside 'mean of 1' and resurface on acceptance day as an unexplained score mismatch; with only the second, a climbing delta means the new distribution is still drifting. Day 53's launch checklist isomorphism fires again: gates always read rate and ledger together, and only two zeros open the gate — one zero is luck, two zeros are evidence."
+          }
+        }
+      ],
+      "action": {
+        "h": {
+          "zh": "动手（15 分钟）",
+          "en": "Hands-on (15 min)"
+        },
+        "p": {
+          "zh": "给你的改造（或换模型）预写一张影子对照表：① 三栏——案例号、旧线读数、新线读数，每天抽 50 条旧问题喂新线。（提示：抽样按旧线的历史错法分层配额——只抽简单案例的影子账会给你「零分歧」的假安心。）② 只记差值序列，单日读数不下判决。（提示：50 条里差 1 条在噪声带内，1→2→4 才是分叉——看速率不看存量，第 65 天的定律照用。）③ 给每条分歧写「归类＋去向」：回填题集、改判据、还是记录在案。（提示：没有去处的分歧会在验收会当天变成悬案——归类不是终点，去向才是。）",
+          "en": "Pre-write a shadow-comparison sheet for your migration (or model swap): (1) three fields — case number, old-line reading, new-line reading; feed 50 old questions a day through the new line. (Hint: stratify the sample along the old line's historical error modes — a shadow ledger fed only easy cases promises a false 'zero divergence'.) (2) Record the delta sequence only; no verdicts on single-day readings. (Hint: a gap of 1 in 50 sits in the noise band; 1→2→4 is a fork — watch the rate, not the stock, day 65's law applies as-is.) (3) Give every divergence a class and a destination: backfill the question set, fix the criterion, or log and close. (Hint: a divergence without a destination becomes an open case on acceptance day — classification isn't the end, the destination is.)"
+        }
+      },
+      "takeaway": {
+        "zh": "影子只记账不接活：每天 100 条按判分口径分层抽样，1.4 美元/天、5 天 7 美元；两本账三栏对齐，差值序列 1/1/0/2/1 平稳即「判决同分布」的第一证据，分歧 24 小时内拆包归类——少拦不是更好，全量对拍买不到第二条信息，差值平稳＋分歧清零两道门都过，验收会才宣读。",
+        "en": "Shadow records, never ships: 100 stratified cases a day at $1.4/day, $7 across five days; both ledgers align on three fields, a steady delta sequence (1/1/0/2/1) is the first evidence of matching verdict distributions, and every divergence gets unpacked within 24 hours — catching less isn't better, full comparison buys no second signal, and only a steady delta plus a cleared divergence list open the acceptance reading."
+      },
+      "anim": {
+        "tpl": "strform",
+        "hook": {
+          "zh": "影子只记账不接活——两条线对同一份输入，分歧是免费的检测器。",
+          "en": "Shadow records, never ships — two lines on one input; disagreement is a free detector."
+        },
+        "coverHook": {
+          "zh": "7 美元看住分叉：差值 1/1/0/2/1",
+          "en": "$7 watches the fork: deltas 1/1/0/2/1"
+        },
+        "question": {
+          "zh": "并行第一天：两条线的判决差多少？",
+          "en": "Parallel day one: how far apart are the two lines' verdicts?"
+        },
+        "layers": [
+          {
+            "k": "spec",
+            "tagZh": "线一 · 分诊线照跑",
+            "tagEn": "Line 1 · triage keeps shipping",
+            "capZh": "2,000 条/天 · 五闸全绿 · 一字节不动",
+            "capEn": "2,000/day · five gates green · not a byte moved",
+            "noteZh": "岗位：出活 · 账本照旧（第 56 天三栏）",
+            "noteEn": "job: ship · ledger unchanged (day 56's three fields)",
+            "acc": 0
+          },
+          {
+            "k": "example",
+            "tagZh": "线二 · 合同线影子核算",
+            "tagEn": "Line 2 · contract line in shadow",
+            "capZh": "100 条分层抽样 · 1.4 美元/天 · 只记不判",
+            "capEn": "100 stratified cases · $1.4/day · record, don't judge",
+            "noteZh": "岗位：诊断 · 分数不进任何对外材料",
+            "noteEn": "job: diagnose · scores go nowhere client-facing",
+            "acc": 28
+          },
+          {
+            "k": "lock",
+            "tagZh": "分歧 · 24 小时拆包",
+            "tagEn": "Divergence · unpacked in 24h",
+            "capZh": "5 条三类：多拦 / 漏拦 / 口径差 · 各有去向",
+            "capEn": "5 in 3 classes: over / miss / criterion · each with a home",
+            "noteZh": "岗位：检测 · 差值速率平稳才放行",
+            "noteEn": "job: detect · gate opens only on a steady delta rate",
+            "acc": 92
+          }
+        ],
+        "mergeZh": "影子 7 美元：差值平稳＋分歧清零，第 84 天判决才有底气",
+        "mergeEn": "Shadow's $7: steady deltas and cleared divergences give day 84's verdict its footing",
+        "readoutZh": {
+          "spec": {
+            "num": "2,000 条",
+            "cap": "分诊线照跑 · 零改动"
+          },
+          "example": {
+            "num": "1.4 美元",
+            "cap": "影子核算/天 · 100 条 × 0.014"
+          },
+          "lock": {
+            "num": "1 条",
+            "cap": "差值均值 · 1/1/0/2/1 序列"
+          }
+        },
+        "readoutEn": {
+          "spec": {
+            "num": "2,000",
+            "cap": "triage shipping · zero changes"
+          },
+          "example": {
+            "num": "$1.4",
+            "cap": "shadow accounting/day · 100 × $0.014"
+          },
+          "lock": {
+            "num": "1",
+            "cap": "mean delta · the 1/1/0/2/1 series"
+          }
+        },
+        "note": {
+          "zh": "示意：并行期第 73 天的影子赛。分诊线 2,000 条照常出活（五闸、批窗、账本全不动）；合同线每天 100 条分层抽样（逐字 62＋语义 38）影子审查，单条 6k token 约 0.014 美元；两本账按三栏对齐，差值序列 1/1/0/2/1 条平稳无爬升。5 天分歧 5 条拆成三类：合同线多拦 2（边界判严）回填回归集、分诊线漏拦 1（#217 复现）白捡一次拦截、判据口径差 2 写进问句出处。全量对拍 138 美元买不到第二条信息——7 美元花在拆包上。",
+          "en": "Illustrative: day 73's shadow race in the parallel window. The triage line ships 2,000 tickets as usual (gates, batch windows, ledger untouched); the contract line reviews 100 stratified cases a day in shadow (62 verbatim + 38 semantic) at about $0.014 per 6k-token case; both ledgers align on three fields, the delta sequence 1/1/0/2/1 steady with no climb. Five divergences in five days split into three classes: the contract line's 2 extra catches (strict on borderline clauses) backfill the regression set, the triage line's 1 miss (case #217 again) is a free intercept, and 2 criterion gaps land in the judge prompt's provenance. Full comparison's $138 buys no second signal — the $7 goes to unpacking."
+        },
+        "viz": [
+          {
+            "chips": [
+              {
+                "tag": "分诊线 2,000 · 照跑"
+              },
+              {
+                "tag": "＋",
+                "alt": true
+              },
+              {
+                "tag": "合同线 100 · 影子"
+              },
+              {
+                "tag": "→",
+                "alt": true
+              },
+              {
+                "tag": "三栏对齐"
+              },
+              {
+                "tag": "差值序列",
+                "merged": true
+              }
+            ],
+            "label": "同一判分尺（hash 冻结）打两条线，分数才可比",
+            "en": "One frozen grading scale scores both lines — only then are scores comparable"
+          },
+          {
+            "wide": true,
+            "bars": [
+              {
+                "tag": "影子抽样 · 100 条/天",
+                "val": 5,
+                "cls": "",
+                "txt": "1.4 美元/天 · 5 天 7 美元"
+              },
+              {
+                "tag": "判分成本 · 已含试跑账",
+                "val": 3,
+                "cls": " materin-learn-viz__bar--en",
+                "txt": "0.06 美元/天 · 不重复计"
+              },
+              {
+                "tag": "全量对拍 · 对照",
+                "val": 100,
+                "cls": "",
+                "txt": "27.6 美元/天 · 增益为零"
+              }
+            ],
+            "label": "差值速率在 100 条窗里已平滑，131 美元买不到第二条信息",
+            "en": "The delta rate is smooth in a 100-case window — $131 buys no second signal"
+          },
+          {
+            "routes": [
+              {
+                "tag": "「影子错审更少＝更好」",
+                "cls": "",
+                "verdict": "✗ 少拦可能只是判得松",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "「影子分数对外引用」",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "✗ 口径未裁，抢跑",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "「两条线全量对拍」",
+                "cls": "",
+                "verdict": "✗ 138 美元零增益",
+                "vcls": " materin-learn-viz__route-word--bad"
+              }
+            ],
+            "label": "并行期报告只陈述差值与趋势，判决留给验收会",
+            "en": "The parallel report states deltas and trends; the verdict waits for acceptance"
+          },
+          {
+            "routes": [
+              {
+                "tag": "第 77 天 · 收官门",
+                "cls": "",
+                "verdict": "差值平稳＋分歧清零",
+                "vcls": ""
+              },
+              {
+                "tag": "第 78–82 天 · 抽样加到 300",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "4.2 美元/天 · 覆盖边界族",
+                "vcls": ""
+              },
+              {
+                "tag": "第 85 天 · RAG 建库",
+                "cls": "",
+                "verdict": "旧问题集就是影子",
+                "vcls": ""
+              }
+            ],
+            "label": "一个零是运气，两个零是证据",
+            "en": "One zero is luck; two zeros are evidence"
+          }
+        ]
+      }
+    },
+    {
+      "n": 74,
+      "stage": 3,
+      "week": 11,
+      "tpl": "chain",
+      "date": "2026-12-07",
+      "title": {
+        "zh": "降级预案：谁顶替它",
+        "en": "Fallback plan: who covers the miss"
+      },
+      "subtitle": {
+        "zh": "阶段三第二十五课。影子赛在跑，降级预案同步写死：每个出口三行——触发读数、顶替动作、恢复判据；恢复判据预写在降级前，工单回到分诊线只花 1.5 分钟人工，比硬扛漏审便宜 40 倍。",
+        "en": "Stage 3, lesson twenty-five. While the shadow race runs, the fallback plan gets written down: three lines per exit — trigger reading, cover action, recovery criterion; recovery is pre-written before the fallback ever fires, a hand-routed ticket costs 1.5 minutes, forty times cheaper than eating the miss."
+      },
+      "sections": [
+        {
+          "h": {
+            "zh": "机制：每个出口三行，恢复判据预写",
+            "en": "Mechanism: three lines per exit, recovery pre-written"
+          },
+          "p": {
+            "zh": "第 46 天讲过失败处理的三支：重试、降级、熔断——今天把「降级」钉进合同线的并行期：影子赛暴露的每一种失败模式，都要有一个预写好的顶替动作。降级预案沿用第 69 天手册的三栏语法，每行多一条「恢复判据」：行一是语义类低置信——judge 打分落在 55–70 灰带（第 72 天的判据出处区）→ 顶替动作＝转人工审查，预算 1.5 分钟/条；恢复判据＝连续 50 条灰带率低于 5% 才收回人工席。行二是供应商漂移——影子差值序列单日跳 3 条以上（第 73 天的检测器）→ 顶替动作＝合同线整体停发、工单全部回分诊线；恢复判据＝影子差值回到均值 ±1 且连续 2 天。行三是判分尺失灵——歧义登记表单日新增 2 条以上（第 72 天的衰减曲线反向）→ 顶替动作＝判分脚本回滚到冻结 hash，恢复判据＝歧义回归 0 且重跑第 72 天投喂案例全通过。三行合起来是第 66 天判决预写的镜像：回滚预案管「退回旧版本」，降级预案管「退而谁顶班」——两个预案共用同一张手册页。",
+            "en": "Day 46 covered failure handling's three branches: retry, fallback, circuit-breaker — today 'fallback' gets pinned into the contract line's parallel window: every failure mode the shadow race exposes needs a pre-written cover action. The fallback plan keeps day 69's runbook grammar, one field richer — a recovery criterion per row. Row one, low-confidence semantics: judge scores landing in the 55–70 gray band (day 72's criterion-provenance zone) → cover = route to human review, budget 1.5 minutes per case; recovery = gray-band rate under 5% across 50 straight cases before the human seat retracts. Row two, vendor drift: the shadow delta sequence jumps 3+ in a single day (day 73's detector) → cover = the contract line stops shipping entirely, all tickets route back to the triage line; recovery = the shadow delta back to mean ±1 for two straight days. Row three, a broken grading scale: the ambiguity register adds 2+ in one day (day 72's decay curve in reverse) → cover = the grading script rolls back to the frozen hash; recovery = ambiguity back to zero and every day-72 fed case re-passing. Together the three rows mirror day 66's pre-written verdicts: the rollback plan governs 'retreat to the old build', the fallback plan governs 'who covers while retreating' — both plans share one runbook page."
+          },
+          "deep": {
+            "zh": "为什么恢复判据必须预写在降级之前？因为降级生效的那一刻，窗口里同时压着三件事：灰带在涨、差值在跳、验收会临近——此刻临时想恢复条件的人会把「恢复正常」写成「看起来正常」（第 56 天：读数必须机器可判读）。预写把恢复从判断变成对表：三个判据全部是速率型（灰带率、差值回均值、歧义归零），没有一个「等明天看看」——第 53 天上线清单的门控语法在这里第二次生效：出口条件与入口条件一样要可判读、可判决。行二的恢复判据最严格（连续 2 天 ±1），因为它对应的风险最大：供应商漂移若没退干净就恢复，等于把第 64 天烧穿剧本重演一遍。",
+            "en": "Why must recovery criteria be written before the fallback fires? Because the moment a fallback engages, three pressures stack in the window: the gray band widening, the delta jumping, the acceptance meeting nearing — and recovery criteria drafted at that moment become 'looks normal' (day 56: readings must be machine-checkable). Pre-writing turns recovery from judgment into reading a sheet: all three criteria are rate-shaped (gray-band rate, delta back to mean, ambiguity at zero), none is 'wait and see tomorrow' — day 53's gate grammar fires a second time: exit conditions deserve the same machine-checkable rigor as entrance conditions. Row two's recovery is the strictest (two straight days at ±1) because its risk is the largest: recovering before vendor drift fully retreats replays day 64's burn-through script."
+          }
+        },
+        {
+          "h": {
+            "zh": "算一笔账：1.5 分钟买零漏审",
+            "en": "The math: 1.5 minutes buys zero misses"
+          },
+          "p": {
+            "zh": "先列分项再写总数。行一顶替的账：合同线灰带条按第 73 天抽样口径 100 条/天 × 8% ≈ 8 条落灰带，转人工 1.5 分钟/条 ＝ 12 分钟/天；若不设降级、硬扛灰带：按第 49 天卷 B 的口径，灰带强判错审率约 40%，8 条 × 40% ＝ 3.2 条错审/天漏进交付，每条错审下游返工 40 分钟（第 64 天口径）＝ 128 分钟——1.5 分钟/条的人工买回 128 分钟的返工，约 10.7 倍。行二的账更大：合同线停发一天，100 条抽样回分诊线，分诊线兜底成本＝100 × 1.5 分钟 ＝ 150 分钟人工——但它防的是第 64 天剧本的 18 条/天错审 × 40 分钟 ＝ 720 分钟起步，收益仍然 4.8 倍。核对：12＋150＝162 分钟/天是两行预案的最大日成本，对照不设预案的 848 分钟起步（128＋720）——约 5.2:1。预案本身零 token：三行文字钉在第 52 天策略段的守门席，随前缀吃缓存。",
+            "en": "Itemize first, total last. Row one's cover math: by day 73's sampling basis, about 8 of the daily 100 shadow cases land in the gray band (8%), routed to humans at 1.5 minutes each = 12 minutes/day; without the fallback, eating the band at day 49's卷B rate — about 40% of forced gray-band verdicts go wrong — leaks 8 × 40% = 3.2 bad reviews a day into delivery, each costing 40 minutes of downstream rework (day 64's basis) = 128 minutes. The human seat at 1.5 minutes per case buys back 128 minutes of rework, about 10.7×. Row two's stakes are bigger: a full stop costs 100 cases × 1.5 minutes = 150 minutes of human routing — but it guards against day 64's script: 18 bad reviews/day × 40 minutes = 720 minutes minimum, still 4.8×. Check: 12 + 150 = 162 minutes/day is the two rows' worst-day cost, against 848 minutes minimum without a plan (128 + 720) — about 5.2:1. The plan itself costs zero tokens: three rows pinned in day 52's gatekeeper seat, riding the prefix cache."
+          },
+          "deep": {
+            "zh": "为什么预案敢写「停发一天」这么重的动作？因为第 65 天的定律给了底气：燃烧率速率是唯一可判决的量——差值单日跳 3 条在 100 条窗里是 3σ 外的信号，假阳性率约 0.3%，一个月误停不到一次；误停一次的成本 150 分钟，漏停一次的成本 720 分钟起步，期望账仍然是停比不停便宜。这是预案设计的一般公式：动作重量 = 漏动损失 ÷ 误动损失 × 假阳性率——比率越悬殊，动作越可以重；反过来，若误停成本超过漏停，同一信号的正确动作是「加密监测」而不是「停发」。行一用 1.5 分钟的轻动作正是这个公式的另一端：灰带本身只差一条判据，误转人工的代价小到可以天天付。",
+            "en": "Why does the plan dare write something as heavy as 'stop shipping for a day'? Day 65's law supplies the nerve: the burn rate is the only decidable quantity — a 3-case jump in a 100-case window sits past 3σ, false-positive odds about 0.3%, less than one false stop a month. One false stop costs 150 minutes; one missed stop costs 720 minutes minimum — the expectation still favors stopping. That is the general formula for fallback weight: action weight = miss cost ÷ false-stop cost × false-positive rate — the more lopsided the ratio, the heavier the action may be. Row one's light 1.5-minute action is the formula's other end: the gray band is one criterion away from a verdict, and the cost of over-routing to humans is small enough to pay daily."
+          }
+        },
+        {
+          "h": {
+            "zh": "误区：降级不是失败，硬扛才是",
+            "en": "Misconception: fallback isn't failure; eating it is"
+          },
+          "p": {
+            "zh": "其一：「降级上线＝承认迁移失败」。降级是第 46 天就买好的保险，触发它只是保单生效——验收会考的是「5 闸＋预案」的整套体系，不是「永不触发」；相反，一次按表触发的降级＋一次按判据的恢复，是第 84 天验收会上最有说服力的一条证据（第 66 天的教训：练过的回滚才值钱）。其二：「恢复判据可以降级当天再补」。当天补的判据顶着告警压力写，必然写成「看起来正常」；三行预案里任何一行的恢复判据缺失，这一行在验收会按「未配置」计——第 53 天的清单语法：缺项不算风险低，算没做。其三：「人工席是成本，能省则省」。行一的 1.5 分钟/条不是降级的代价，是判决的买路钱——灰带条恰好是「模型不敢判、判据可裁决」的边界案例（第 72 天投喂的同类），人工判一条就给判分问句添一条出处：人工席同时是判据的生长点，150 分钟的行二兜底也一样——回流的每一张工单都是第 42 天意义上的错例回流。",
+            "en": "One: 'triggering the fallback admits the migration failed.' The fallback is insurance bought on day 46; triggering it is the policy paying out — the acceptance meeting grades the whole 'five gates + plan' system, not 'never fires'; on the contrary, one sheet-triggered fallback plus one criterion-gated recovery is the most convincing single exhibit at day 84 (day 66's lesson: a drilled rollback is the valuable one). Two: 'recovery criteria can be drafted on the day of the fallback.' Criteria drafted under alarm pressure inevitably read 'looks normal'; any row missing its recovery criterion counts as 'not configured' at the acceptance meeting — day 53's checklist grammar: a missing item isn't low risk, it's not done. Three: 'the human seat is a cost, cut it where possible.' Row one's 1.5 minutes per case isn't the price of falling back — it's the toll for a verdict; gray-band cases are exactly the borderline kind the model won't judge and the criterion can (day 72's fed family), and each human call adds a provenance line to the judge prompt: the human seat doubles as the criterion's growth point, and row two's 150 minutes of routing works the same — every routed ticket is an error-case backflow in day 42's sense."
+          },
+          "deep": {
+            "zh": "为什么「练过的降级」在验收会上值钱？因为分数证明能力，预案证明品格——第 84 天验收会真正要回答的不是「新线考了多少分」，是「这条线坏了的时候会发生什么」：坏了谁能看见（第 72 天试跑）、看见了谁顶班（今天）、什么时候收手（恢复判据）。三问都指向预案而非分数——迁移考的本质是把「不出事的承诺」变成「出事时的剧本」，评审官（无论人还是制度）信的从来是剧本。这也解释了为什么预案钉在守门席随前缀吃缓存：剧本必须和策略段同一版本、同一指纹——剧本过期的生产线比没有剧本更危险。",
+            "en": "Why is a drilled fallback worth so much at the acceptance meeting? Because scores prove capability while plans prove character — what day 84 must answer is not 'how well did the new line score' but 'what happens when this line breaks': who sees it break (day 72's dry run), who covers when it's seen (today), and when hands retract (recovery criteria). All three point at the plan, not the score — the migration exam's essence is turning a promise of 'nothing goes wrong' into a script for 'when it goes wrong', and examiners — human or institutional — trust scripts. It also explains why the plan pins in the gatekeeper seat riding the prefix cache: the script must share the strategy's version and fingerprint — a production line with an expired script is more dangerous than one with none."
+          }
+        },
+        {
+          "h": {
+            "zh": "延伸：预案是并行期的最后一块拼图",
+            "en": "Extension: the plan completes the parallel puzzle"
+          },
+          "p": {
+            "zh": "并行期的机制件到此齐装：第 71 天考卷、第 72 天考官、第 73 天影子、今天预案——四件合起来才是「可切换」的完整定义。还剩 9 天，日程写死：今天（第 74 天）预案三行钉进守门席并过一次桌面演练（10 分钟，照第 69 天月度演练的走法）；第 75–76 天影子照跑，预案不触发即为最好的消息；第 77 天收官门同时审四件——考卷冻结、考官歧义归零、影子差值平稳、预案演练通过——四门全过，并行期才允许转入切换准备；任何一门不过，合同线退回纯影子，验收会顺延。第 78–82 天抽样加到 300 条，预案行二的触发线随样本量重标（300 条窗里 3σ 对应 9 条）。第 83 天停机检，第 84 天验收会按第 49 天格式宣读四件套的读数。再往前：第 85 天 RAG 建库，预案换个面貌回来——检索命中率跌破 SLO 即冻结索引切换（第 67 天预告过的手册行），同一张表，第三个考场。",
+            "en": "The parallel window's mechanism set is now complete: day 71's paper, day 72's examiner, day 73's shadow, and today's plan — four pieces make 'switchable' a complete definition. Nine days remain, and the schedule is fixed: today (day 74) the three rows pin into the gatekeeper seat and pass one tabletop drill (10 minutes, day 69's monthly-drill walk); days 75–76 the shadow runs on, and a silent pager is the best news; day 77's exit gate audits all four — paper frozen, examiner ambiguity at zero, shadow deltas steady, plan drilled — all four gates must clear before the window shifts to switch preparation; any gate down and the contract line returns to pure shadow, acceptance slips. Days 78–82 the sample grows to 300, and row two's trigger re-scales with the window (3σ at 300 cases = 9). Day 83 stop-check; day 84's acceptance reads all four readings in day 49's format. Further out: day 85 builds the RAG store and the plan returns in new clothes — hit rate under SLO freezes the index switch (the runbook row day 67 promised), same sheet, third exam."
+          },
+          "deep": {
+            "zh": "为什么收官门要审「四件」而不是只审分数？因为分数只回答「换线后的水平」，四件套回答「换线过程的可控性」——考卷防作弊（分数可信）、考官防漂移（分数稳定）、影子防分叉（过程可见）、预案防失控（过程可退）。缺任何一件，第 84 天的切换都建立在「这次运气好」上：第 53 天上线清单的本质就是拒绝运气作为发布依据——四门全过才放行，是同一纪律在迁移考的投影。预案行二的触发线随样本量重标也说明：预案不是一次写死的死文件，它跟着账本口径活——口径变一倍，判据跟着变一倍，这正是第 69 天「演练保鲜」的并行版本。",
+            "en": "Why does the exit gate audit four pieces rather than just the score? Because the score answers 'how good after the switch' while the four pieces answer 'how controllable the switch itself' — the paper guards against a cheating exam (trustworthy scores), the examiner against drift (stable scores), the shadow against forking (visible process), the plan against loss of control (retreatable process). Remove any one and day 84's switch rests on 'luck this time' — day 53's launch checklist is, at bottom, a refusal to accept luck as a release basis, projected onto the migration exam. Row two's trigger re-scaling with sample size also shows the plan is no dead document: it lives with the ledger's calibration — double the window, double the criterion, the parallel-window version of day 69's 'kept fresh by drills'."
+          }
+        }
+      ],
+      "action": {
+        "h": {
+          "zh": "动手（15 分钟）",
+          "en": "Hands-on (15 min)"
+        },
+        "p": {
+          "zh": "给你的系统写一行降级预案并桌面演练一遍：① 选一个真实出口（低置信、外部漂移、判分失灵任一），写三行：触发读数（速率型）、顶替动作（带分钟预算）、恢复判据（连续 N 天/条）。（提示：三个判据都要机器可判读——「看起来正常」不算判据，第 56 天的规矩。）② 算误动/漏动的两笔账再定动作重量。（提示：动作重量 = 漏动损失 ÷ 误动损失 × 假阳性率——比率悬殊才配重动作，3σ 外的信号才值得停发。）③ 找人当考官走一遍桌面演练：报读数、报动作、报恢复，全程不超过 10 分钟。（提示：没演练过的预案等于没写——第 66 天的教训原样适用于降级。）",
+          "en": "Write one fallback row for your system and tabletop it once: (1) pick a real exit (low confidence, external drift, or a broken grader) and write three lines: trigger reading (rate-shaped), cover action (with a minute budget), recovery criterion (N straight days/cases). (Hint: every criterion must be machine-checkable — 'looks normal' isn't one, day 56's rule.) (2) Price the false-fire and the miss before choosing the action's weight. (Hint: weight = miss cost ÷ false-fire cost × false-positive rate — only lopsided ratios earn heavy actions, and only past-3σ signals earn a full stop.) (3) Have someone play examiner and walk the tabletop: read the number, call the action, call the recovery, all inside 10 minutes. (Hint: an undrilled plan was never written — day 66's lesson applies to fallbacks verbatim.)"
+        }
+      },
+      "takeaway": {
+        "zh": "降级预案三行一出口：触发读数、顶替动作、恢复判据，全部预写在降级之前——灰带转人工 1.5 分钟/条买回 128 分钟返工，停发一天 150 分钟防 720 分钟起步；动作重量 = 漏动损失 ÷ 误动损失 × 假阳性率，3σ 外的信号才配重动作。预案钉守门席随缓存，零 token；没演练过的预案等于没写。",
+        "en": "Three lines per exit: trigger reading, cover action, recovery criterion — all pre-written before the fallback fires. Gray-band routing at 1.5 minutes/case buys back 128 minutes of rework; a one-day stop costs 150 minutes and guards 720 minimum. Action weight = miss cost ÷ false-fire cost × false-positive rate; only past-3σ signals earn heavy actions. The plan pins in the gatekeeper seat at zero tokens; an undrilled plan was never written."
+      },
+      "anim": {
+        "tpl": "chain",
+        "hook": {
+          "zh": "降级不是失败，硬扛才是——每个出口三行，恢复判据预写在降级之前。",
+          "en": "Fallback isn't failure; eating it is — three lines per exit, recovery pre-written before the fire."
+        },
+        "coverHook": {
+          "zh": "1.5 分钟/条，买回 128 分钟返工",
+          "en": "1.5 min/case buys back 128 minutes"
+        },
+        "question": {
+          "zh": "同一灰带告警：有预案和没预案的值班室差多少？",
+          "en": "Same gray-band alert: plan or no plan — how far apart?"
+        },
+        "steps": [
+          {
+            "k": "gather",
+            "tagZh": "行一 · 灰带转人工",
+            "tagEn": "Row 1 · gray band to humans",
+            "capZh": "judge 分 55–70 灰带 → 顶替动作（第 72 天判据区）",
+            "capEn": "judge scores 55–70 → cover action (day 72's criterion zone)",
+            "inZh": "灰带 8 条/天 · 8%",
+            "inEn": "8 gray-band cases/day · 8%",
+            "outZh": "转人工 · 12 分钟 · 零漏审",
+            "outEn": "to humans · 12 min · zero misses",
+            "tok": "预案行一"
+          },
+          {
+            "k": "defect",
+            "tagZh": "行二 · 漂移停发",
+            "tagEn": "Row 2 · drift stop",
+            "capZh": "影子差值单日跳 3 条 → 全部回分诊线（第 73 天检测器）",
+            "capEn": "shadow delta jumps 3+ in a day → all tickets reroute (day 73's detector)",
+            "inZh": "差值 1→2→4→9",
+            "inEn": "deltas 1→2→4→9",
+            "outZh": "停发 · 150 分钟兜底",
+            "outEn": "stop · 150 min of routing",
+            "tok": "预案行二"
+          },
+          {
+            "k": "doc",
+            "tagZh": "行三 · 判分尺回滚",
+            "tagEn": "Row 3 · grader rollback",
+            "capZh": "歧义单日新增 ≥2 → 回滚到冻结 hash（第 72 天曲线反向）",
+            "capEn": "ambiguity +2 in a day → roll back to frozen hash (day 72's curve reversed)",
+            "inZh": "衰减曲线抬头",
+            "inEn": "the decay curve turns up",
+            "outZh": "hash 回滚 · 0 token",
+            "outEn": "hash rollback · 0 tokens",
+            "tok": "预案行三"
+          }
+        ],
+        "retry": {
+          "failZh": "✗ 没有预案——硬扛灰带，128 分钟返工起步",
+          "failEn": "✗ no plan — eat the band, 128 minutes of rework minimum",
+          "okZh": "✓ 照表触发——12 分钟转人工，判据出处当天生长",
+          "okEn": "✓ fire by the sheet — 12 minutes of routing, provenance grows the same day"
+        },
+        "mergeZh": "触发读数、顶替动作、恢复判据——三行预写，演练保鲜",
+        "mergeEn": "Trigger, cover, recovery — three pre-written lines, kept fresh by drills",
+        "readoutZh": [
+          {
+            "num": "1.5 分钟",
+            "cap": "灰带转人工/条 · 10.7 倍收益"
+          },
+          {
+            "num": "150 分钟",
+            "cap": "停发一天的兜底 · 防 720 分钟起步"
+          },
+          {
+            "num": "0 token",
+            "cap": "预案钉守门席 · 随前缀吃缓存"
+          }
+        ],
+        "readoutEn": [
+          {
+            "num": "1.5 min",
+            "cap": "gray-band routing per case · 10.7× return"
+          },
+          {
+            "num": "150 min",
+            "cap": "one-day stop's cover · against 720 minimum"
+          },
+          {
+            "num": "0 tokens",
+            "cap": "plan in the gatekeeper seat · rides the prefix cache"
+          }
+        ],
+        "note": {
+          "zh": "示意：第 74 天的三行降级预案。行一灰带转人工：8 条/天 × 1.5 分钟＝12 分钟，对照硬扛 3.2 条错审 × 40 分钟＝128 分钟返工；行二漂移停发：差值跳 3 条（100 条窗 3σ 外）停发一天，150 分钟人工兜底防 720 分钟起步；行三判分尺回滚：歧义单日新增 2 条即回滚到冻结 hash。三行合计最大日成本 162 分钟，对照无预案 848 分钟起步——5.2:1。恢复判据三行全部速率型：灰带率 <5% 连续 50 条、差值回 ±1 连续 2 天、歧义归零且投喂案例全通过。",
+          "en": "Illustrative: day 74's three-row fallback plan. Row one routes gray bands to humans: 8/day × 1.5 min = 12 minutes, against eating 3.2 bad reviews × 40 min = 128 minutes of rework; row two stops shipping on drift: a 3-case delta jump (past 3σ in a 100-case window) stops the line for a day, 150 minutes of routing against 720 minimum; row three rolls the grader back on 2+ new ambiguities a day, to the frozen hash. The three rows' worst-day cost totals 162 minutes against 848 without a plan — 5.2:1. All three recovery criteria are rate-shaped: gray-band rate under 5% across 50 straight cases, delta back to ±1 for two straight days, ambiguity at zero with fed cases re-passing."
+        },
+        "viz": [
+          {
+            "chips": [
+              {
+                "tag": "灰带 8 条 · 8%"
+              },
+              {
+                "tag": "→",
+                "alt": true
+              },
+              {
+                "tag": "转人工 12 分钟"
+              },
+              {
+                "tag": "→",
+                "alt": true
+              },
+              {
+                "tag": "恢复：连续 50 条 <5%"
+              },
+              {
+                "tag": "零漏审",
+                "merged": true
+              }
+            ],
+            "label": "行一：1.5 分钟/条买路钱，人工席兼判据生长点",
+            "en": "Row one: 1.5 minutes/case of toll; the human seat doubles as the criterion's growth point"
+          },
+          {
+            "wide": true,
+            "bars": [
+              {
+                "tag": "有预案 · 最大日成本",
+                "val": 19,
+                "cls": " materin-learn-viz__bar--en",
+                "txt": "162 分钟 · 12＋150"
+              },
+              {
+                "tag": "无预案 · 硬扛起步",
+                "val": 100,
+                "cls": "",
+                "txt": "848 分钟 · 128＋720"
+              },
+              {
+                "tag": "预案本身 · token 成本",
+                "val": 2,
+                "cls": "",
+                "txt": "0 token · 守门席吃缓存"
+              }
+            ],
+            "label": "5.2:1：预案不是保险费，是折扣券",
+            "en": "5.2:1 — the plan isn't a premium, it's a discount coupon"
+          },
+          {
+            "routes": [
+              {
+                "tag": "「降级触发＝迁移失败」",
+                "cls": "",
+                "verdict": "✗ 保单生效不是事故",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "「恢复判据当天再补」",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "✗ 告警下写不出判据",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "「人工席能省则省」",
+                "cls": "",
+                "verdict": "✗ 那是判决的买路钱",
+                "vcls": " materin-learn-viz__route-word--bad"
+              }
+            ],
+            "label": "验收会考的是「出事时的剧本」，不是「永不触发」",
+            "en": "Acceptance grades the when-it-breaks script, not 'never fires'"
+          },
+          {
+            "routes": [
+              {
+                "tag": "第 77 天 · 收官门",
+                "cls": "",
+                "verdict": "四件套全过才切换",
+                "vcls": ""
+              },
+              {
+                "tag": "第 78–82 天 · 300 条窗",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "行二触发线重标为 9",
+                "vcls": ""
+              },
+              {
+                "tag": "第 85 天 · RAG 建库",
+                "cls": "",
+                "verdict": "命中率跌破 SLO 即冻结切换",
+                "vcls": ""
+              }
+            ],
+            "label": "四件套：考卷、考官、影子、预案——缺一靠运气",
+            "en": "Four pieces: paper, examiner, shadow, plan — miss one and you're on luck"
+          }
+        ]
+      }
     }
   ]
 }
