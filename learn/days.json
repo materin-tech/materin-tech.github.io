@@ -17835,6 +17835,276 @@
           }
         ]
       }
+    },
+    {
+      "n": 75,
+      "stage": 3,
+      "week": 11,
+      "tpl": "strform",
+      "date": "2026-12-08",
+      "title": {
+        "zh": "控制图：给差值装上下限",
+        "en": "Control chart: limits for the deltas"
+      },
+      "subtitle": {
+        "zh": "阶段三第二十六课。影子照跑的第二天，差值序列要有读法：5 天基线定中线，σ≈0.71 定出 3 条的上闸线，出界才停发——误报 0.3%/点，月约 1 次；闸线宽度是算出来的误报预算，不是拍的整数。",
+        "en": "Stage 3, lesson twenty-six. Day two of the shadow race, and the delta series needs a reading: five days of baseline set the center line, σ≈0.71 sets the upper gate at 3, and only a breach stops the line — false alarms run 0.3% per point, about one a month; the gate's width is a computed error budget, not a round number picked by feel."
+      },
+      "sections": [
+        {
+          "h": {
+            "zh": "机制：三条线画出一张控制图",
+            "en": "Mechanism: three lines draw one control chart"
+          },
+          "p": {
+            "zh": "第 65 天说过速率是唯一可判决的量，第 74 天的预案把这句话用成了触发线——今天补上中间那件工具：控制图，让「速率正常与否」变成一张图上的三步。步一画中线：影子赛前 5 天的差值序列 1/1/0/2/1 是基线，均值 1 条/天就是中线 CL——基线必须先锁、窗口滚动更新，没锁基线的读数永远只是心情。步二定闸线：逐日减中线得偏差 0/0/−1/1/0，方差 (0+0+1+1+0)÷4=0.5，σ≈0.71，3σ≈2.1，上闸线 UCL≈3.1——计数类读数到 0 就到底，下闸线退化，过静另判（见误区）。步三逐日打点：每天一条差值落图，出界即触发第 74 天行二的停发判决；连续 2 天出界比单点出界可信，连续 2 天收界内才谈恢复——判据全部速率型。整张图没有形容词：差值、均值、σ、闸线、出界次数，五个数说完全部状态。",
+            "en": "Day 65 said the rate is the only decidable quantity, and day 74's plan used it as a trigger line — today fills in the tool between them: the control chart, turning 'is the rate normal' into three steps on one sheet. Step one, the center line: the shadow race's first five days of deltas — 1/1/0/2/1 — are the baseline; the mean of 1 case/day is the center line CL. The baseline must be locked first and updated on a rolling window; readings without a locked baseline are just moods. Step two, the gates: subtracting the center line gives deviations 0/0/−1/1/0, variance (0+0+1+1+0)÷4 = 0.5, σ≈0.71, 3σ≈2.1, upper gate UCL≈3.1 — count readings bottom out at 0, so the lower gate degenerates and quiet days get judged separately (see misconceptions). Step three, daily points: one delta lands on the chart each day; a breach fires day 74's row-two stop; two straight days out beats a single point, and two straight days back inside opens recovery — every criterion rate-shaped. The chart holds no adjectives: deltas, mean, σ, gates, breach count — five numbers say everything."
+          },
+          "deep": {
+            "zh": "为什么是 3σ，不是 2σ，也不是拍的整数？因为闸线宽度本质是误报预算：正态近似下 3σ 双侧误报约 0.3%/点，每天打 1 个点，一个月期望误报约 1 次，恰好压在第 74 天「误停 150 分钟可承受」的预算里。2σ 是 4.6%/点，月误报约 6 次，停发判决开始贬值；闸线收紧不会更安全，只会把「报警」这个词用贱。这就是误报经济学：每次误报都在消耗下一次报警的可信度，闸线宽度要用误报账反推，不能用「感觉安全」正推。",
+            "en": "Why 3σ — not 2σ, not a picked round number? Because gate width is an error budget in disguise: under a normal approximation, 3σ gives about 0.3% two-sided false alarms per point; one point a day means roughly one false alarm a month, exactly inside day 74's budget where one false stop costs 150 minutes and is bearable. At 2σ it's 4.6% per point — about 6 a month — and the stop verdict starts to devalue; tightening the gate isn't safer, it just spends down the word 'alert'. That is the economics of false alarms: every false alarm erodes the credibility of the next one, so gate width must be back-solved from the alarm budget, never forward-derived from 'feels safe'."
+          }
+        },
+        {
+          "h": {
+            "zh": "算一笔账：误报成本定出 3σ",
+            "en": "The math: alarm cost sets 3σ"
+          },
+          "p": {
+            "zh": "先列分项再写总数。误报账：3σ 双侧 0.3%/点 × 每天 1 点 × 30 天 ≈ 0.9 次/月，一次误停按第 74 天口径 150 分钟（100 条回分诊线人工）——月期望成本 ≈135 分钟。2σ 的账：4.6%/点 × 30 天 ≈ 6 次/月 × 150 分钟 = 900 分钟，另有隐性贬值：报警频了，值班室开始「狼来了」，真漂移那天反而迟疑。漏报账：闸线放宽到 4σ，误报降到月 0.02 次，但缓漂（每天 +0.3 条的慢爬）要 7 天才出界，7 天 × 3.2 条错审/天 × 40 分钟 = 896 分钟——与第 74 天行二的敞口同口径。三项合计：3σ 的总敞口 ≈135 分钟/月，2σ ≈900，4σ ≈896——两头都贵，中间最便宜，这不是巧合，是检验功效曲线的 U 形底。300 条窗重标同一笔账：窗大 mean 变 3，σ≈1.73，UCL≈8.2，闸线取整保守到 9。",
+            "en": "Itemize first, total last. The false-alarm bill: 3σ two-sided 0.3%/point × 1 point/day × 30 days ≈ 0.9 stops/month; one false stop costs 150 minutes by day 74's basis (100 cases hand-routed) — expected ≈135 minutes a month. The 2σ bill: 4.6%/point × 30 ≈ 6 stops/month × 150 minutes = 900 minutes, plus a hidden devaluation — alarms fire so often the room starts crying wolf and hesitates on the day of real drift. The miss bill: widen to 4σ and false alarms drop to 0.02/month, but a slow creep (+0.3 cases/day) takes 7 days to breach, and 7 × 3.2 bad reviews/day × 40 minutes = 896 minutes — same basis as day 74's row-two exposure. Totals: 3σ's exposure ≈135 minutes/month, 2σ ≈900, 4σ ≈896 — expensive at both ends, cheapest in the middle. That's not a coincidence; it's the U-shaped bottom of the power curve. Re-scaling the 300-case window runs the same math: a bigger window moves the mean to 3, σ≈1.73, UCL≈8.2, gate rounded conservatively to 9."
+          },
+          "deep": {
+            "zh": "为什么 U 形底是普遍规律？因为任何判决系统都有两类错误，总成本 = 误报率 × 误报单价 + 漏报率 × 漏报单价；两类错误对阈值的响应方向相反，一升一降，总成本必然有最小值——阈值工程的一半工作就是把这个最小值从「大概在这」算成「就在这」。第 49 天卷 A/B 的灰带阈值、第 72 天判分的歧义线、今天的 3σ，是同一个公式在不同量纲上的三次出现；学会一次，后面每个新读数都只是代参数。",
+            "en": "Why is the U-shaped bottom a universal? Because every decision system has two error classes and total cost = false-alarm rate × alarm price + miss rate × miss price; the two respond to the threshold in opposite directions, one rising as the other falls, so total cost must have a minimum — half of threshold engineering is moving that minimum from 'somewhere around here' to 'exactly here'. Day 49's卷A/卷B gray-band threshold, day 72's ambiguity line, and today's 3σ are the same formula appearing three times in different units; learn it once and every future reading is just new parameters."
+          }
+        },
+        {
+          "h": {
+            "zh": "误区：全在界内不等于平稳",
+            "en": "Misconception: all-inside doesn't mean steady"
+          },
+          "p": {
+            "zh": "其一：「全在界内＝线很稳」。控制图的老规矩：连续 3 天贴着中线（偏差 <0.5σ）同样是信号——差值该有 1 条/天的自然抖动，抖动消失往往意味着两条线踩了同一个坑（比如供应商同一天把两边的批窗都改了），分叉检测器在这种天是瞎的；过静天要把两条线的输入各自拆包对一遍，而不是庆祝。其二：「出一次界就停发」。单点出界先重测：同一条工单重跑一遍、查当日输入有无脏数据，重测仍出界才触发行二——第 66 天的教训反过来用：判决要预写，预写的判决也要走核对步。其三：「闸线拍个整数好看」。3 不是拍的，是 0.3%/点误报预算算出来的；窗口从 100 改到 300，闸线必须重标，拿旧闸线看新窗，等于拿体温 37 度的标准量血压。其四：「图好看＝可以对外发」。控制图是内部判决工具，口径未裁前照第 73 天规矩只报读数与趋势。",
+            "en": "One: 'all inside the gates = the line is steady.' The chart's oldest rule says three straight days hugging the center line (deviation under 0.5σ) is also a signal — the deltas should jitter around 1 case/day, and vanished jitter usually means both lines stepped in the same pit (say, the vendor changed both lines' batch windows the same day); the fork detector is blind on such days. Unpack and compare each line's inputs separately instead of celebrating. Two: 'one breach stops the line.' Re-test a single breach first: rerun the same case, check that day's inputs for dirty data; only a confirmed re-breach fires row two — day 66's lesson in reverse: verdicts are pre-written, but pre-written verdicts still walk a check step. Three: 'the gate is a tidy round number.' The 3 isn't picked; it's computed from a 0.3%/point budget; move the window from 100 to 300 and the gate must be re-scaled — reading a new window with the old gate is measuring blood pressure with a body-temperature scale. Four: 'a pretty chart is safe to publish.' The chart is an internal decision tool; until the criterion is adjudicated, it reports readings and trends only, per day 73's rule."
+          },
+          "deep": {
+            "zh": "为什么过静也是信号？因为控制图的全部假设建立在「过程受控时读数服从某个已知分布」上——受控不等于零，等于按已知方差抖动；方差突然消失，要么是运气（概率小），要么是「两个读数不再独立」（同因共变）——后者恰恰是分叉检测最怕的盲区。这也是为什么影子抽样必须分层（第 73 天 62 逐字＋38 语义）：分层的窗里，单侧族的变化会先在自己那层露头，不会两条线同时被同一个输入盖住。读数纪律和抽样设计是一件事的两半。",
+            "en": "Why is too-quiet also a signal? Because the chart's whole premise is that a controlled process obeys a known distribution — controlled doesn't mean zero, it means jittering with known variance; when variance suddenly vanishes, either it's luck (improbable) or 'the two readings stopped being independent' (same-cause coupling) — precisely the blind spot fork detection fears most. It's also why the shadow sample must be stratified (day 73: 62 verbatim + 38 semantic): in a stratified window, a single-family shift shows up in its own stratum first instead of both lines being covered by the same input. Reading discipline and sampling design are two halves of one thing."
+          }
+        },
+        {
+          "h": {
+            "zh": "延伸：从差值图到第 77 天的门",
+            "en": "Extension: from the delta chart to day 77's gate"
+          },
+          "p": {
+            "zh": "今天的控制图是并行期剩余日程里反复出现的同一件工具。第 76 天影子照跑，图上多两个点，无事即最好的消息；第 77 天收官门，判据就是图上的读数：考官歧义 0、影子差值连续 2 天 ±1、预案演练通过、考卷 hash 冻结——前三门的判据全部从图上抄，不新造。第 78–82 天抽样加到 300 条，窗变 mean 变，闸线重标为 9，图照画；第 83 天停机检把 14 天的图装订成卷，第 84 天验收会宣读的卷面就是它。再往前：第 85 天 RAG 建库，「检索命中率跌破 SLO 即冻结索引切换」就是给命中率画控制图——SLO 线是闸线，上线前两周是基线期；后面阶段的燃烧率、通过率、错误率，各自挂一张同款图。工具只有一张，量纲换一换。",
+            "en": "Today's chart is the same tool that keeps reappearing across the parallel window's remaining schedule. Day 76: the shadow runs on, two more points land, and silence is the best news. Day 77's exit gate reads straight off the chart: examiner ambiguity at 0, shadow deltas at ±1 for two straight days, plan drilled, paper hash frozen — the first three gates copy their criteria from the chart, inventing none. Days 78–82 the sample grows to 300; window changes, mean changes, gate re-scales to 9, chart keeps drawing. Day 83's stop-check binds the 14 days of charts into one volume — the very paper read aloud at day 84's acceptance. Further out: day 85 builds the RAG store, and 'hit rate under SLO freezes the index switch' is a control chart for hit rate — the SLO line is the gate, the two weeks before launch the baseline. Later stages hang the same chart over burn rate, pass rate, error rate. One tool, changing only its units."
+          },
+          "deep": {
+            "zh": "为什么收官门判据要「从图上抄」？因为门的可信度来自判据的连续性：如果第 77 天临时换一套新判据，等于用考试当天才出的标准判卷——第 71 天考卷冻结防的正是这个；闸线在第 74 天预写、今天给出算法出处，门只是照图宣读。判据的生命周期是「预写→给出处→照抄→保鲜」，任何一步跳过，门就从判决降级成心情。",
+            "en": "Why must the gate's criteria be 'copied off the chart'? Because a gate's credibility comes from its criteria's continuity: switching to fresh criteria on day 77 means grading with a standard written on exam day — exactly what day 71's frozen paper guards against; the gate was pre-written on day 74, given its algorithmic provenance today, and all the gate does is read the chart aloud. A criterion's lifecycle runs pre-write → provenance → transcribe → keep fresh; skip any step and the gate demotes from a verdict into a mood."
+          }
+        }
+      ],
+      "action": {
+        "h": {
+          "zh": "动手（15 分钟）",
+          "en": "Hands-on (15 min)"
+        },
+        "p": {
+          "zh": "给你的一条速率读数画一张控制图：① 找最近 5–10 天的一条日读数（差值、失败数、燃烧率都行），算均值和 σ，写出中线与 3σ 闸线。（提示：σ 用逐日减均值的偏差平方和 ÷ (n−1)，别用极差凑数。）② 算两笔账：按 0.3%/点估月误报次数乘一次误动的单价；闸线放宽一档，算缓漂几天出界乘每天敞口。（提示：两头都贵的 U 形底就是你要的档位。）③ 把过静判据也写上：连续 3 天偏差 <0.5σ 要拆包对输入。（提示：抖动消失也是信号，庆祝之前先查两条线是不是踩了同一个坑。）",
+          "en": "Draw one control chart for a rate reading you own: (1) take the last 5–10 days of a daily reading (deltas, failures, burn rate), compute mean and σ, write down the center line and the 3σ gate. (Hint: σ = squared deviations from the mean over (n−1); don't fake it from the range.) (2) Run two bills: at 0.3%/point estimate monthly false stops × price per stop; then widen the gate one notch and price slow-creep days-to-breach × daily exposure. (Hint: the U's bottom, expensive at both ends, is your setting.) (3) Write the too-quiet criterion too: three straight days under 0.5σ deviation means unpack and compare inputs. (Hint: vanished jitter is a signal; check whether both lines stepped in the same pit before celebrating.)"
+        }
+      },
+      "takeaway": {
+        "zh": "控制图三步：5 天基线画中线（均值 1 条/天），σ≈0.71 定 3σ 闸线（报警线 3 条），逐日打点出界才判决——误报 0.3%/点、月约 1 次，300 条窗重标为 9；全在界内不等于平稳，过静也是信号；闸线宽度是误报预算，不是拍的整数。",
+        "en": "Control chart in three steps: five days of baseline set the center line (mean 1/day), σ≈0.71 sets the 3σ gate (alarm at 3), daily points and only a breach decides — false alarms 0.3%/point, about one a month; the 300-case window re-scales to 9. All-inside isn't steady: too-quiet is a signal too. Gate width is an alarm budget, not a picked number."
+      },
+      "anim": {
+        "tpl": "strform",
+        "hook": {
+          "zh": "差值不是看心情——中线、闸线、逐日打点，出界才判决。",
+          "en": "Deltas aren't moods — center line, gates, daily points; only a breach decides."
+        },
+        "coverHook": {
+          "zh": "差值跳到 3 条才报警：3σ 是算出来的",
+          "en": "Alarm only at delta 3 — the 3σ gate is computed"
+        },
+        "question": {
+          "zh": "同一串差值：拍闸线和算闸线差在哪？",
+          "en": "Same delta series: picked gate vs computed gate?"
+        },
+        "layers": [
+          {
+            "k": "spec",
+            "tagZh": "步一 · 画中线",
+            "tagEn": "Step 1 · center line",
+            "capZh": "基线 5 天：1/1/0/2/1 → 均值 1 条/天",
+            "capEn": "5-day baseline: 1/1/0/2/1 → mean 1/day",
+            "noteZh": "基线先锁 · 没锁基线的读数只是心情",
+            "noteEn": "lock the baseline first · unlocked readings are moods",
+            "acc": 30
+          },
+          {
+            "k": "example",
+            "tagZh": "步二 · 定闸线",
+            "tagEn": "Step 2 · set the gate",
+            "capZh": "σ≈0.71 → 3σ≈2.1 → 报警线 3 条",
+            "capEn": "σ≈0.71 → 3σ≈2.1 → alarm line at 3",
+            "noteZh": "0.3%/点误报预算 · 宽度是算出来的",
+            "noteEn": "0.3%/point alarm budget · width is computed",
+            "acc": 70
+          },
+          {
+            "k": "lock",
+            "tagZh": "步三 · 逐日打点",
+            "tagEn": "Step 3 · daily points",
+            "capZh": "出界即判决：停发接手 · 连续 2 天才谈恢复",
+            "capEn": "breach decides: stop and cover · recovery needs 2 straight days",
+            "noteZh": "过静另判 · 连续 3 天 <0.5σ 要拆包",
+            "noteEn": "too-quiet judged too · 3 days under 0.5σ means unpack",
+            "acc": 100
+          }
+        ],
+        "mergeZh": "中线、闸线、逐日打点——差值序列从数字变成判决",
+        "mergeEn": "Center line, gates, daily points — the delta series turns from numbers into verdicts",
+        "readoutZh": {
+          "spec": {
+            "num": "1 条/天",
+            "cap": "中线 · 5 天基线均值"
+          },
+          "example": {
+            "num": "3 条",
+            "cap": "上闸线 · 3σ≈2.1 取整报警"
+          },
+          "lock": {
+            "num": "0.3%/点",
+            "cap": "误报预算 · 月期望约 1 次"
+          }
+        },
+        "readoutEn": {
+          "spec": {
+            "num": "1/day",
+            "cap": "center line · 5-day baseline mean"
+          },
+          "example": {
+            "num": "3",
+            "cap": "upper gate · 3σ≈2.1 rounded to alarm"
+          },
+          "lock": {
+            "num": "0.3%/pt",
+            "cap": "alarm budget · about one a month"
+          }
+        },
+        "note": {
+          "zh": "示意：第 75 天的控制图。基线取影子赛前 5 天差值 1/1/0/2/1，中线＝均值 1 条/天；逐日偏差 0/0/−1/1/0，方差 0.5，σ≈0.71，3σ≈2.1，上闸线 ≈3.1、报警线取整为 3。误报账：0.3%/点 × 每天 1 点 ≈ 月 0.9 次 × 150 分钟 ≈135 分钟；2σ 报警月约 6 次 = 900 分钟且贬值；4σ 让缓漂 7 天才出界 = 896 分钟——两头贵中间便宜，3σ 落在 U 形底。300 条窗重标：mean 变 3、σ≈1.73、UCL≈8.2，闸线保守取 9。过静判据：连续 3 天偏差 <0.5σ 拆包对输入；出界先重测再触发停发。",
+          "en": "Illustrative: day 75's control chart. The baseline takes the shadow race's first five deltas 1/1/0/2/1; the center line is the mean of 1 case/day. Daily deviations 0/0/−1/1/0 give variance 0.5, σ≈0.71, 3σ≈2.1 — upper gate ≈3.1, alarm line rounded to 3. Alarm bill: 0.3%/point × 1 point/day ≈ 0.9 a month × 150 minutes ≈135 minutes; 2σ fires about 6 times a month = 900 minutes plus devaluation; 4σ lets a slow creep take 7 days to breach = 896 minutes — expensive at both ends, cheapest in the middle, and 3σ sits at the U's bottom. The 300-case window re-scales: mean 3, σ≈1.73, UCL≈8.2, gate conservatively 9. Too-quiet criterion: three straight days under 0.5σ deviation means unpacking inputs; a breach re-tests before the stop fires."
+        },
+        "viz": [
+          {
+            "chips": [
+              {
+                "tag": "5 天差值 1/1/0/2/1"
+              },
+              {
+                "tag": "→",
+                "alt": true
+              },
+              {
+                "tag": "均值 1 · σ0.71"
+              },
+              {
+                "tag": "→",
+                "alt": true
+              },
+              {
+                "tag": "3σ 闸线＝3"
+              },
+              {
+                "tag": "逐日打点判决",
+                "merged": true
+              }
+            ],
+            "label": "基线不锁，读数永远只是心情",
+            "en": "Without a locked baseline, readings stay moods"
+          },
+          {
+            "wide": true,
+            "bars": [
+              {
+                "tag": "闸线 3σ · 误报 0.3%/点",
+                "val": 30,
+                "cls": " materin-learn-viz__bar--en",
+                "txt": "月约 1 次 · 敞口 135 分钟"
+              },
+              {
+                "tag": "闸线 2σ · 快但吵",
+                "val": 60,
+                "cls": "",
+                "txt": "月约 6 次 · 900 分钟且贬值"
+              },
+              {
+                "tag": "闸线 4σ · 慢但漏",
+                "val": 100,
+                "cls": "",
+                "txt": "缓漂 7 天出界 · 896 分钟"
+              }
+            ],
+            "label": "闸线宽度是误报预算，不是安全垫",
+            "en": "Gate width is an alarm budget, not a safety cushion"
+          },
+          {
+            "routes": [
+              {
+                "tag": "「全在界内＝线很稳」",
+                "cls": "",
+                "verdict": "✗ 过静也是信号",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "「出一次界就该停」",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "✗ 单点先重测再判决",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "「闸线拍个整数」",
+                "cls": "",
+                "verdict": "✗ 宽度是算出来的",
+                "vcls": " materin-learn-viz__route-word--bad"
+              }
+            ],
+            "label": "控制图读的是趋势与成串，不是单点",
+            "en": "The chart reads trends and runs, not single points"
+          },
+          {
+            "routes": [
+              {
+                "tag": "第 77 天 · 收官门",
+                "cls": "",
+                "verdict": "前三门判据从图上抄",
+                "vcls": ""
+              },
+              {
+                "tag": "第 78–82 天 · 300 条窗",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "mean 变 3 · 闸线重标 9",
+                "vcls": ""
+              },
+              {
+                "tag": "第 85 天 · RAG 建库",
+                "cls": "",
+                "verdict": "SLO 线就是新闸线",
+                "vcls": ""
+              }
+            ],
+            "label": "今天的图，就是第 84 天宣读的卷面",
+            "en": "Today's chart is the volume day 84 reads aloud"
+          }
+        ]
+      }
     }
   ]
 }
