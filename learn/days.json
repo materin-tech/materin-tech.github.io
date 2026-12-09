@@ -18105,6 +18105,288 @@
           }
         ]
       }
+    },
+    {
+      "n": 76,
+      "stage": 3,
+      "week": 11,
+      "tpl": "chain",
+      "date": "2026-12-09",
+      "title": {
+        "zh": "影子日：无事即最好消息",
+        "en": "Shadow day: silence is the best news"
+      },
+      "subtitle": {
+        "zh": "阶段三第二十七课。第 76 天是并行期最空的空档：影子照跑、预案挂闲、控制图打点——今天练「不动作的纪律」：打点、扫表、抄日志三动作 12 分钟，读数不突变就一律不动。",
+        "en": "Stage 3, lesson twenty-seven. Day 76 is the parallel window's emptiest slot: shadow runs, plans idle, points land on the chart — today drills the discipline of no action: plot, sweep, log, twelve minutes total, and when no reading jumps, nothing moves."
+      },
+      "sections": [
+        {
+          "h": {
+            "zh": "机制：无事的一天读什么",
+            "en": "Mechanism: what an idle day reads"
+          },
+          "p": {
+            "zh": "并行期的日程表里，第 76 天是唯一没有新机制的空档——但空档不是空白，是三块已装机制的联调日。第一件事照常打点：影子赛基线 1/1/0/2/1 画定后，图上落了两个新点——昨天 1、今天 0，都落在第 75 天中线 1 的 ±1 带内、上闸线 3 未触，图上无事。第二件事照常扫表：第 72 天歧义登记连续第 3 天零新增；第 74 天三行预案没有一个触发读数越线——灰带 8 条/天持平、差值带内、歧义 0，三张表各扫一眼，五分钟。第三件事是今天唯一的主动作：把三张表的「今日读数」抄进守门席日志（第 56 天三栏口径），一行一条，不带形容词——「差值 0，带内；灰带 8，持平；歧义 0，连续 3 天」。空档日的全部产出就是这三行：它们是第 77 天收官门要宣读的原始记录，今天少抄一行，第 77 天就多一个靠回忆重建的悬案。",
+            "en": "In the parallel window's schedule, day 76 is the only slot with no new mechanism — but an empty slot isn't blank; it's the integration day for three installed mechanisms. First, plot as usual: after the shadow race's baseline 1/1/0/2/1 was drawn, two new points landed — yesterday 1, today 0, both inside day 75's ±1 band around the center line of 1, upper gate 3 untouched; nothing on the chart. Second, sweep as usual: day 72's ambiguity register runs its third straight day of zero new items; none of day 74's three plan rows has a trigger past its line — gray-band steady at 8/day, delta in band, ambiguity 0; a glance at each table, five minutes. Third, the day's only active move: copy the three tables' readings into the gatekeeper's log (day 56's three-field format), one line each, zero adjectives — 'delta 0, in band; gray-band 8, flat; ambiguity 0, three days straight.' The idle day's entire output is these three lines: they are the raw record day 77's exit gate will read aloud; skip one line today and day 77 gains one more case reconstructed from memory."
+          },
+          "deep": {
+            "zh": "为什么空档日还要走完全套流程？因为联调的价值恰在没有火警的日子显现：预案和检测器平时不动，唯一能证明「接线正确」的证据就是它们每天都在被读——打点读的是图（数据链通）、扫表读的是阈值（判据链通）、抄日志读的是出处（证据链通）。三条链任何一条断了，只有真漂移那天才会发现，而那时发现即损失。第 66 天练回滚、今天练「无事走表」，是同一课的两半：紧急动作要练，日常不动也要练。",
+            "en": "Why walk the full routine on an idle day? Because integration proves itself on the days with no fire: plans and detectors sit still, and the only evidence the wiring is right is that they get read every day — plotting reads the chart (data chain), sweeping reads the thresholds (criterion chain), logging reads the provenance (evidence chain). If any chain breaks, you find out on the day of real drift, when discovery is itself the loss. Day 66 drilled rollback, today drills 'walk the sheet when nothing happens' — two halves of one lesson: rehearse the emergency moves, and rehearse the daily stillness too."
+          }
+        },
+        {
+          "h": {
+            "zh": "算一笔账：无事值多少钱",
+            "en": "The math: what silence is worth"
+          },
+          "p": {
+            "zh": "先列分项再写总数。动作成本账：五闸扫描 5 分钟、三表联扫 5 分钟、日志三行 2 分钟——一天 12 分钟，是并行期一天的「治理开销」。误动作的对照账：假如今天手痒，凭「新点掉到 0」提前调整抽样配比——单点 0 在 ±1 带内是纯噪声（第 75 天误报账：月期望 0.9 次），但一次「看似无害」的调整会把基线窗污染 5 天（配比变了，后续差值的均值不再可比），等于把 7 美元买来的基线作废重买；更坏的是先例：第 78 天抽样加到 300 时，「上次单点也调过」会成为每次手痒的引证。日志隔天补的账：第 83 天要把 14 天图装订成卷，缺 1 天的日志行，卷面就有一个空洞，验收会的第一个问题就是「这天发生了什么」——答「没事，忘了抄」比答「有事，按表处理了」贵得多。合计：无事的一天值 12 分钟＋基线完整性＋卷面无洞，三项都是负成本——不动手就是当天最便宜的动作。",
+            "en": "Itemize first, total last. The action bill: five-gate scan 5 minutes, three-table sweep 5 minutes, three log lines 2 minutes — 12 minutes a day, the parallel window's daily governance overhead. The false-move bill: suppose an itchy hand re-weights the sample today because 'the new point fell to 0' — a single 0 inside the ±1 band is pure noise (day 75's alarm bill: about 0.9 a month), but one 'harmless' adjustment pollutes the baseline window for 5 days (the mix changed, so later deltas are no longer comparable to the mean), throwing away the $7 baseline and rebuying it; worse is the precedent: when day 78 grows the sample to 300, 'we tweaked last time on a single point' becomes the citation for every future itch. The late-log bill: day 83 binds 14 days of charts into one volume; one missing log line leaves a hole, and the acceptance's first question is 'what happened that day' — answering 'nothing, forgot to copy' costs far more than 'something, handled by the sheet.' Totals: the idle day is worth 12 minutes plus baseline integrity plus a hole-free volume — all three are negative costs. Not acting is the day's cheapest move."
+          },
+          "deep": {
+            "zh": "为什么「不动」需要账来支撑而不是靠意志？因为操作者的默认引力是行动：值班室里站着不动比动手更难，而系统对你的评价只看得见动作。控制图的过静判据（连续 3 天偏差 <0.5σ 才怀疑）就是把这个引力反过来的制度：没到判据线，动作的成本无穷大——账面上 12 分钟/天换基线完整性，月约 360 分钟，正好是第 74 天一次停发兜底 150 分钟的 2.4 倍。纪律不是性格，是定价：把「不动」的价格写清楚，「手痒」才有对手盘。",
+            "en": "Why does 'not acting' need a bill rather than willpower? Because the operator's default gravity is action: standing still in a watch room is harder than doing something, and the system only sees what you do. The control chart's too-quiet criterion (only suspect after 3 straight days under 0.5σ) is the institution that reverses that gravity: before the criterion line, the cost of acting is infinite — on paper, 12 minutes/day buys baseline integrity, about 360 minutes a month, exactly 2.4× the 150-minute cost of one stop under day 74's plan. Discipline isn't character; it's pricing: write down the price of 'not acting' and the itchy hand finally has an opponent."
+          }
+        },
+        {
+          "h": {
+            "zh": "误区：没事干＝可以提前干",
+            "en": "Misconception: idle means get ahead"
+          },
+          "p": {
+            "zh": "其一：「差值落 0，趁早把抽样往上加」。单点读数不做判决是第 65 天起的铁律——0 在带内是自然抖动，提前加抽样既污染基线又白付预算增量；加窗的时机写在第 78 天的日程里，日程本身就是判据。其二：「反正没事，日志明天补」。日志的价值在「当天写」：隔天的回忆会把「读数 0」写成「记得差不多是 0」，出处链从抄写那一刻开始保鲜——第 66 天的教训是练过的动作才可靠，同理，当天抄的日志才可信。其三：「预案挂着没用，删了省心」。预案的成本是 0 token（守门席随前缀吃缓存），它挂在闲处恰是保险单的形态——保险没出险就退保，出险那天才知道保费有多便宜。其四：「空档日正好把没做的活补上」。第 77 天之前的空档只有今天一天，日程写死的空档是用来联调与静置的，不是补作业的——把别的活挤进今天，三表联扫的 12 分钟就没了，空档日变成忙日，第 77 天的门就对着一张缺行的卷面开。",
+            "en": "One: 'the delta hit 0 — grow the sample early.' No verdict on a single point has been iron law since day 65 — a 0 inside the band is natural jitter; growing the sample early both pollutes the baseline and pays the budget increment for nothing; the window's timing is written into day 78's schedule, and the schedule itself is the criterion. Two: 'nothing happened, log it tomorrow.' The log's value lives in same-day writing: next-day memory turns 'the reading was 0' into 'I think it was about 0'; the provenance chain stays fresh only from the moment of copying — day 66's lesson that rehearsed moves are the reliable ones applies to logs too. Three: 'the plans just hang there idle — delete them for peace of mind.' A plan costs 0 tokens (it rides the gatekeeper's prefix cache); hanging idle is exactly the shape of an insurance policy — cancel the policy because nothing happened, and on the day something does you learn how cheap the premium was. Four: 'an idle day is a good day to catch up on other work.' Only one empty slot remains before day 77, and the schedule wrote it for integration and stillness, not homework — squeeze other work in and the 12-minute sweep disappears; the idle day turns busy, and day 77's gate opens onto a volume with a missing line."
+          },
+          "deep": {
+            "zh": "为什么日程敢把一天「浪费」掉？因为并行期的风险清单里排第一的不是进度，是「切换前夜才发现哪条链是断的」——空档日是唯一能在无压力条件下做全链体检的日子：图、表、日志三条链今天各验一遍，任何一条断线都有明天一整天窗口修。把这一天用来赶进度，等于把体检名额换成加班——第 53 天上线清单的门控逻辑在这里同样成立：门前的静置不是闲置，是验收的最后一道工序。",
+            "en": "Why does the schedule dare to 'waste' a day? Because the parallel window's risk list ranks 'discovering which chain was broken on the eve of switchover' above schedule pressure — the idle day is the only chance to run a full-chain physical under zero stress: chart, tables, log each verified today, and any broken chain gets all of tomorrow to fix. Spend the day catching up instead and you trade a physical for overtime — day 53's launch-checklist gating logic holds here too: stillness before a gate isn't idleness; it's acceptance's final process step."
+          }
+        },
+        {
+          "h": {
+            "zh": "延伸：明天，收官门",
+            "en": "Extension: tomorrow, the exit gate"
+          },
+          "p": {
+            "zh": "今天抄下的三行日志，就是明天收官门的第一份证据。第 77 天的四道门按预写判据逐门核对：门一考卷——hash 冻结无改动（第 71 天）；门二考官——歧义连续 2 天零新增（第 72 天判据），今天是第 3 天，早已过线；门三影子——差值连续 2 天落 ±1 带内（第 75 天图），昨天 1、今天 0，今天恰好踩满；门四预案——三行演练通过且当日零触发（第 74 天）。四门判据今天全部在线，明天只走核对程序——四门全过，并行期转入切换准备（第 78–82 天抽样加到 300 条，闸线重标为 9）；任何一门未过，合同线退回纯影子、验收会顺延——顺延不是惩罚，是门的定义。第 84 天验收会宣读的 14 天卷面，今天这一页已经写完；第 85 天 RAG 建库后，「命中率 SLO 控制图」的第一个基线点，也会在某个空档日以同样的三行日志开始积累。",
+            "en": "The three log lines copied today are tomorrow's exit gate's first exhibit. Day 77's four gates get checked against pre-written criteria, gate by gate: gate one, the paper — hash frozen, untouched (day 71); gate two, the examiner — ambiguity zero for 2 straight days (day 72's criterion), today is day 3, long since over the line; gate three, the shadow — deltas inside ±1 for 2 straight days (day 75's chart), yesterday 1 and today 0, the line fully met today; gate four, the plan — three rows drilled and zero triggers today (day 74). All four criteria sit online today; tomorrow only walks the check — all four pass, and the parallel window moves to switchover prep (days 78–82 grow the sample to 300, gate re-scaled to 9); any gate fails, the contract line returns to pure shadow and acceptance slips — slipping isn't punishment, it's the gate's definition. The 14-day volume day 84 reads aloud finishes today's page; after day 85 builds the RAG store, the hit-rate SLO chart's first baseline point will start the same way — three log lines on some idle day."
+          },
+          "deep": {
+            "zh": "为什么门要「预写判据＋当日核对」而不是「当天评审」？因为评审会天然偏向放行：人到齐了、汇报做完了、谁都希望切换如期进行——预写判据把「放行与否」从当天的会议动力变成图上的几何事实：点在带内就是带内，差一天就是差一天。第 71 天冻结考卷防改题，今天的三行日志防改记忆——收官门的两份防伪，一份防考卷被换，一份防读数被回忆。",
+            "en": "Why 'pre-written criteria plus same-day checking' instead of 'review on the day'? Because a review meeting naturally leans toward passing: everyone has gathered, the reports are done, everyone wants the switchover on schedule — pre-written criteria turn 'pass or not' from that day's meeting dynamics into geometry on a chart: in band is in band, one day short is one day short. Day 71 froze the paper against re-writes; today's three log lines freeze memory — the exit gate carries two anti-forgery devices, one against a swapped paper, one against remembered readings."
+          }
+        }
+      ],
+      "action": {
+        "h": {
+          "zh": "动手（15 分钟）",
+          "en": "Hands-on (15 min)"
+        },
+        "p": {
+          "zh": "给你的值守流程加一条「空档日协议」：① 写下无事日的三个动作——打点、扫表、抄三行日志，全部不超过 15 分钟。（提示：日志只抄读数不带形容词，「差不多是 0」不是读数。）② 写一条「禁止提前动作」清单：哪些读数没到判据线时明确禁止动手。（提示：单点在带内是最常见的手痒引信，先把它钉死。）③ 给每个禁止项写上「动作的正确时机」——日程或判据线，二选一。（提示：禁止不给出路，纪律撑不过一周。）",
+          "en": "Add an 'idle-day protocol' to your watch routine: (1) write the three no-news moves — plot, sweep, copy three log lines — all inside 15 minutes. (Hint: log readings only, zero adjectives; 'about 0' is not a reading.) (2) Write a 'no early moves' list: which readings, before their criterion line, explicitly forbid action. (Hint: a single in-band point is the most common itch trigger — nail it down first.) (3) Give every forbidden item its correct moment to act — a schedule date or a criterion line, one of the two. (Hint: a ban with no outlet never survives the week.)"
+        }
+      },
+      "takeaway": {
+        "zh": "空档日练不动作的纪律：打点（差值 0 落 ±1 带内）、扫表（歧义连续 3 天零新增、三行预案全闲）、抄日志（三行读数、零形容词）——12 分钟保住基线完整性和卷面无洞；无事不动手，单点带内是纯噪声，日程与判据线是动作的唯二时机。",
+        "en": "The idle day drills the discipline of no action: plot (delta 0 inside ±1), sweep (ambiguity zero three days straight, all three plan rows idle), log (three readings, zero adjectives) — 12 minutes that keep the baseline intact and the volume hole-free; when nothing jumps, nothing moves, and the schedule and criterion lines are the only two moments for action."
+      },
+      "anim": {
+        "tpl": "chain",
+        "hook": {
+          "zh": "空档日不是空白——三表联扫 12 分钟，无事即最好的消息。",
+          "en": "An idle day isn't blank — one 12-minute three-table sweep; silence is the best news."
+        },
+        "coverHook": {
+          "zh": "两个新点都带内：无事，不动",
+          "en": "Two new points, both in band: no move"
+        },
+        "question": {
+          "zh": "影子照跑、预案挂闲：空档日值班室做什么？",
+          "en": "Shadow runs, plans idle — what does the room do on an idle day?"
+        },
+        "steps": [
+          {
+            "k": "gather",
+            "tagZh": "表一 · 控制图打点",
+            "tagEn": "Chart 1 · plot the point",
+            "capZh": "昨日 1 · 今日 0 → 都落 ±1 带内（第 75 天闸线 3 未触）",
+            "capEn": "yesterday 1 · today 0 → both inside ±1 (day 75's gate 3 untouched)",
+            "inZh": "基线 1/1/0/2/1 ＋两新点",
+            "inEn": "baseline 1/1/0/2/1 + two new points",
+            "outZh": "带内 · 图上无事",
+            "outEn": "in band · nothing on the chart",
+            "tok": "5 分钟"
+          },
+          {
+            "k": "price",
+            "tagZh": "表二 · 歧义与预案扫表",
+            "tagEn": "Chart 2 · sweep ambiguity and plan",
+            "capZh": "歧义连续 3 天零新增 · 三行预案零触发",
+            "capEn": "ambiguity zero 3 days straight · zero plan triggers",
+            "inZh": "灰带 8 条/天 · 持平",
+            "inEn": "8 gray-band cases/day · flat",
+            "outZh": "三表全绿 · 保险未出险",
+            "outEn": "all green · no claim filed",
+            "tok": "5 分钟"
+          },
+          {
+            "k": "doc",
+            "tagZh": "表三 · 守门席日志三行",
+            "tagEn": "Chart 3 · three gatekeeper lines",
+            "capZh": "差值 0 带内；灰带 8 持平；歧义 0 连续 3 天",
+            "capEn": "delta 0 in band; gray-band 8 flat; ambiguity 0 for 3 days",
+            "inZh": "三表读数 · 当天抄",
+            "inEn": "today's readings · copied today",
+            "outZh": "三行 · 零形容词",
+            "outEn": "three lines · zero adjectives",
+            "tok": "2 分钟"
+          }
+        ],
+        "retry": {
+          "failZh": "✗ 手痒调抽样：基线污染 5 天，7 美元作废重买",
+          "failEn": "✗ an itchy hand re-samples: baseline polluted 5 days, the $7 rebought",
+          "okZh": "✓ 照表三动作：12 分钟，基线完整、卷面无洞",
+          "okEn": "✓ three moves by the sheet: 12 minutes, baseline intact, volume hole-free"
+        },
+        "mergeZh": "打点、扫表、抄日志——空档日的全部产出，第 77 天的第一份证据",
+        "mergeEn": "Plot, sweep, log — the idle day's whole output, day 77's first exhibit",
+        "readoutZh": [
+          {
+            "num": "12 分钟",
+            "cap": "空档日全部治理开销 · 5＋5＋2"
+          },
+          {
+            "num": "±1 带内",
+            "cap": "今日差值 0 · 单点不判决"
+          },
+          {
+            "num": "连续 3 天",
+            "cap": "歧义零新增 · 门二判据已过线"
+          }
+        ],
+        "readoutEn": [
+          {
+            "num": "12 min",
+            "cap": "the idle day's whole governance · 5+5+2"
+          },
+          {
+            "num": "inside ±1",
+            "cap": "today's delta 0 · no verdict on a single point"
+          },
+          {
+            "num": "3 days straight",
+            "cap": "zero new ambiguity · gate two already over the line"
+          }
+        ],
+        "note": {
+          "zh": "示意：第 76 天空档日的三表联扫。表一控制图：影子赛基线 1/1/0/2/1 之后落两个新点——昨日 1、今日 0，都在第 75 天中线 1 的 ±1 带内，上闸线 3 未触；单点带内是自然抖动，不判决、不动手。表二扫表：判分歧义连续第 3 天零新增（第 72 天判据区），第 74 天三行预案的触发读数全部平线——灰带 8 条/天持平、差值带内、歧义 0，保险单挂着没出险。表三日志：三行读数当天抄进守门席日志，零形容词——它们是第 77 天收官门的原始记录，缺一行就是卷面上的一个洞。动作成本账：5＋5＋2＝12 分钟/天；误动作对照账：单点手痒调抽样污染基线窗 5 天、7 美元影子账作废重买，并留下「上次也调过」的引证；日志隔天补，第 83 天的卷面出洞、验收会第一个问题就是它。明天第 77 天四道门按预写判据核对：考卷 hash 冻结、歧义过线（连续 2 天判据已满 3 天）、影子差值连续 2 天带内恰好踩满、预案演练通过——四门全过才转入切换准备，任何一门未过退回纯影子、验收会顺延。",
+          "en": "Illustrative: day 76's idle-day three-table sweep. Chart one, the control chart: after the shadow baseline 1/1/0/2/1, two new points land — yesterday 1, today 0, both inside day 75's ±1 band around the center of 1, upper gate 3 untouched; a single in-band point is natural jitter — no verdict, no move. Chart two, the sweep: grading ambiguity runs its third straight day of zero new items (day 72's criterion zone), and all three of day 74's plan triggers sit flat — gray-band steady at 8/day, delta in band, ambiguity 0; the policy hangs with no claim filed. Chart three, the log: three lines copied same-day into the gatekeeper's log, zero adjectives — the raw record day 77's exit gate reads; one missing line is one hole in the volume. The action bill: 5+5+2 = 12 minutes a day; the false-move bill: an itchy single-point re-sample pollutes the baseline window 5 days and rebuys the $7 shadow account, leaving 'we tweaked last time' as precedent; a late log leaves day 83's volume with a hole and the acceptance's first question. Tomorrow, day 77's four gates check against pre-written criteria: paper hash frozen, ambiguity over the line (the 2-day criterion now at 3 days), shadow deltas in band 2 straight days — met exactly today — and the plan drilled; all four pass, switchover prep begins; any gate fails, back to pure shadow and acceptance slips."
+        },
+        "viz": [
+          {
+            "chips": [
+              {
+                "tag": "打点 · 差值 0"
+              },
+              {
+                "tag": "→",
+                "alt": true
+              },
+              {
+                "tag": "扫表 · 三表全绿"
+              },
+              {
+                "tag": "→",
+                "alt": true
+              },
+              {
+                "tag": "抄日志 · 三行"
+              },
+              {
+                "tag": "12 分钟收工",
+                "merged": true
+              }
+            ],
+            "label": "空档日三动作：全走表，零即兴",
+            "en": "The idle day's three moves: all by the sheet, zero improvising"
+          },
+          {
+            "wide": true,
+            "bars": [
+              {
+                "tag": "照表不动 · 当天账",
+                "val": 8,
+                "cls": " materin-learn-viz__bar--en",
+                "txt": "12 分钟 · 基线完整"
+              },
+              {
+                "tag": "单点手痒 · 调抽样",
+                "val": 100,
+                "cls": "",
+                "txt": "基线污染 5 天 · 7 美元重买"
+              },
+              {
+                "tag": "日志隔天补 · 卷面",
+                "val": 62,
+                "cls": "",
+                "txt": "回忆重建 · 第 83 天成悬案"
+              }
+            ],
+            "label": "无事的一天：不动手是最便宜的动作",
+            "en": "On the idle day, not acting is the cheapest move"
+          },
+          {
+            "routes": [
+              {
+                "tag": "「差值 0，趁早加抽样」",
+                "cls": "",
+                "verdict": "✗ 单点带内是噪声",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "「没事，日志明天补」",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "✗ 当天抄的才可信",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "「预案闲着，删了省心」",
+                "cls": "",
+                "verdict": "✗ 保险没出险不退保",
+                "vcls": " materin-learn-viz__route-word--bad"
+              }
+            ],
+            "label": "纪律不是性格，是定价：不动有账",
+            "en": "Discipline isn't character, it's pricing: no-action has a bill"
+          },
+          {
+            "routes": [
+              {
+                "tag": "第 77 天 · 收官门",
+                "cls": "",
+                "verdict": "三行日志就是第一份证据",
+                "vcls": ""
+              },
+              {
+                "tag": "第 78–82 天 · 300 条窗",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "闸线重标 9",
+                "vcls": ""
+              },
+              {
+                "tag": "第 85 天 · RAG 建库",
+                "cls": "",
+                "verdict": "SLO 基线点同款三行起步",
+                "vcls": ""
+              }
+            ],
+            "label": "今天的静置，是验收的最后一道工序",
+            "en": "Today's stillness is acceptance's final step"
+          }
+        ]
+      }
     }
   ]
 }
