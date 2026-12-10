@@ -18387,6 +18387,298 @@
           }
         ]
       }
+    },
+    {
+      "n": 77,
+      "stage": 3,
+      "week": 11,
+      "tpl": "bench",
+      "date": "2026-12-10",
+      "title": {
+        "zh": "收官门：四门一次过",
+        "en": "Exit gate: four doors, one pass"
+      },
+      "subtitle": {
+        "zh": "阶段三第二十八课。试跑六天今天到期，第 77 天收官门开门核对：考卷 hash 冻结、考官歧义连续 3 天零新增、影子差值连续 2 天落带、预案演练通过——四门判据全部预写，核对只做记录不做评审；四门全过，判分脚本 hash 重冻，并行期转入切换准备。",
+        "en": "Stage 3, lesson twenty-eight. The six-day dry run ends today, and day 77's exit gate opens for the check: paper hash frozen, examiner ambiguity zero three days straight, shadow deltas in band two days running, plan drilled and idle — every criterion pre-written, the check only records and never reviews; all four pass, the grading hash re-freezes, and the parallel window moves to switchover prep."
+      },
+      "sections": [
+        {
+          "h": {
+            "zh": "机制：门是核对，不是评审",
+            "en": "Mechanism: a gate checks, it doesn't review"
+          },
+          "p": {
+            "zh": "试跑第 6 天，收官门今天开。门和会的区别在动力结构：评审会人到齐、汇报做完、人人都盼切换如期——放行偏向写在会议的空气里；核对是把「放行与否」变成图上的几何事实，点在带内就是带内，差一天就是差一天。四道门按预写判据逐门走：门一考卷——判分脚本 hash 与第 71 天冻结值比对，逐字节一致，6 天试跑白名单改动只落在数据与问句出处、框架一行未动（第 57 天变更账本 5 条留痕可查）；门二考官——歧义登记连续第 3 天零新增，2/1/1/1/0/0/0 的衰减曲线在门线（连续 2 天）之下又走了一天，判据过线；门三影子——差值序列 1/1/0/2/1/0/1，昨天 0、前天 1，连续 2 天落在第 75 天中线 1 的 ±1 带内，上闸线 3 未触；门四预案——三行桌面演练 10 分钟走完（第 69 天月度演练的走法），当日零触发。核对员只做一件事：把每门的读数、判据原文、通过与否抄进守门席日志三栏——门纪就是第 56 天账本纪律的门面版。",
+            "en": "Dry-run day six, and the exit gate opens today. The difference between a gate and a meeting is the incentive structure: at a review everyone has gathered, the reports are done, everyone wants the switchover on schedule — the pass bias is in the room's air; a check turns 'go or no-go' into geometry on a chart — in band is in band, one day short is one day short. Four doors walk pre-written criteria one by one: door one, the paper — the grading script's hash byte-compares against day 71's frozen value, the six-day whitelist touched only data and prompt provenance, not one frame line (day 57's change ledger holds all 5 entries); door two, the examiner — ambiguity zero for its third straight day, the decay curve 2/1/1/1/0/0/0 walks one more day below the gate line (2 straight), criterion met; door three, the shadow — the delta sequence 1/1/0/2/1/0/1, yesterday 0 and the day before 1, two straight days inside day 75's ±1 band around the center of 1, upper gate 3 untouched; door four, the plan — three rows tabletop-drilled in 10 minutes (day 69's monthly drill walk), zero triggers today. The checker does one thing: copy each door's reading, criterion text, and pass/fail into the gatekeeper log's three fields — gate discipline is day 56's ledger discipline wearing a gate's face."
+          },
+          "deep": {
+            "zh": "为什么核对员不能由想上线的人兼任？因为门的价值不在流程，在利益隔离：申请人既当运动员又当裁判，核对就会从「比对读数」滑成「解释读数」——「差值 1 算不算平稳」这类问题一旦允许解释，预写判据就退化为参考意见。第 71 天冻结考卷防改题、第 76 天当天抄日志防改记忆，今天补齐第三件防伪：核对人独立——读数抄进日志的那一刻起，第 84 天验收会看到的是几何，不是回忆。这也是为什么四门判据全部在第 72–75 天预写、今天一个字不改：判据改在门日，等于考题改在考场。",
+            "en": "Why can't the person who wants the launch also be the checker? Because a gate's value lies in separated interests, not in procedure: when the applicant grades their own exam, 'compare the readings' slides into 'interpret the readings' — once a question like 'is a delta of 1 steady' admits interpretation, the pre-written criterion degrades into an opinion. Day 71 froze the paper against re-writes and day 76 copied the log same-day against re-memory; today adds the third anti-forgery device: an independent checker — from the moment readings land in the log, day 84's acceptance sees geometry, not recollection. That is also why all four criteria were pre-written on days 72–75 and not one word changes today: rewriting a criterion on gate day is rewriting the exam in the exam room."
+          }
+        },
+        {
+          "h": {
+            "zh": "算一笔账：四门全过的账",
+            "en": "The math: what four green doors cost"
+          },
+          "p": {
+            "zh": "先列分项再写总数。试跑总账（第 72–77 天）：判分现金 0.06 美元/天 × 6 ＝ 0.36 美元，人工核歧义 15 分钟/天 × 6 ＝ 1.5 小时；影子账 1.4 美元/天 × 5 ＝ 7 美元（第 73 天口径，判分侧已含不重复计）；出卷 1.32 美元＋人工 2 小时（第 71 天）；预案桌面演练 10 分钟（第 74 天）。并行期四件套合计：现金 8.68 美元（核对：1.32＋0.36＋7.00＝8.68），人工约 3.8 小时——对照第 49 天裸迁移的 15.5 小时重标与验收日 1.31 美元全集重判加延误一周，四件套买的是「第 84 天只宣读、不返工」。今天门核本身的新增成本：0 美元——四门读数全部来自已装机制的日常输出，核对员 20 分钟抄表。过门之后的账也先算清：第 78–82 天抽样 100→300，影子现金 1.4→4.2 美元/天，闸线重标 9；若任何一门未过，退回纯影子的代价是并行期延长一天约 5.6 美元——顺延便宜，跳门贵。",
+            "en": "Itemize first, total last. The dry-run ledger (days 72–77): grading cash $0.06/day × 6 = $0.36, ambiguity checking 15 min/day × 6 = 1.5 hours; the shadow ledger $1.4/day × 5 = $7 (day 73's basis, grading already counted, not doubled); the paper $1.32 + 2 hours (day 71); the tabletop drill 10 minutes (day 74). The parallel window's four pieces total: $8.68 cash (check: 1.32 + 0.36 + 7.00 = 8.68) and about 3.8 human hours — against day 49's bare migration (15.5 hours of relabeling, plus $1.31 full-set re-grading and a lost week at acceptance), the four pieces buy 'day 84 reads aloud, no rework'. Today's gate itself adds $0 — all four readings come from installed mechanisms' daily output; the checker spends 20 minutes copying. The after-gate bill is priced too: days 78–82 grow the sample 100→300, shadow cash $1.4→$4.2/day, gate re-scaled to 9; any failed door costs about $5.6/day to extend pure shadow — slipping is cheap, skipping a gate is not."
+          },
+          "deep": {
+            "zh": "为什么过门的账要连「过门之后」一起算？因为门的判决改变的是后续 7 天的支出结构：四门全过，第 78 天起影子抽样从 100 加到 300，是「证据足够、加窗加速」；任何一门未过，加窗就变成「用更多数据掩盖判据未过」——同一笔 4.2 美元/天，在过门与未过门两种状态下的语义完全不同。把两条分支的账都写在门前排好，核对员才不会被「加窗的钱都花了、不如过吧」这类沉没成本话术推过门：钱是第 72 天就该花的，门是今天按判据走的，两件事不能互相抵账。",
+            "en": "Why does the pass bill include what happens after the gate? Because the gate's verdict changes the spending structure of the next seven days: all four green and day 78 grows the shadow sample 100→300 — 'evidence sufficient, widen and accelerate'; any door red and the same growth becomes 'using more data to bury an unmet criterion' — the same $4.2/day means opposite things on either side of the gate. Pricing both branches before the gate is what arms the checker against sunk-cost rhetoric ('we've already paid for the bigger window, might as well pass'): the money was day 72's to spend, the gate is today's to walk by criterion, and the two cannot offset each other."
+          }
+        },
+        {
+          "h": {
+            "zh": "误区：门没过可以当场再考一次",
+            "en": "Misconception: a failed door can retake on the spot"
+          },
+          "p": {
+            "zh": "其一：「差一门，现场补测一下就过」。门日重测是给舞弊开门——重测跑几遍、挑哪一遍，选择权在操作者手里；第 75 天的判据写的是「连续 2 天」，今天不满就是不满，第 78 天起点重算，判据的整数天数不找零。其二：「四门里三门很漂亮，差的一门口头说明即可」。门纪是全有或全无：任何一门未过，合同线退回纯影子、验收会顺延——第 53 天清单的语法（缺项按未配置计）在门上同样成立，「三门很漂亮」不是第四门的抵押物。其三：「过门＝迁移成功，可以放松了」。过门只回答「可以进入切换准备」：第 78–82 天抽样加到 300 条是新的观测期，闸线重标 9 之后曲线要从新基线重新长起——过门是拿到下一段路，不是终点；第 84 天验收会宣读的卷面里，今天只是其中一页。其四：「门核日志随便记记，反正验收会看我汇报」。第 84 天宣读的每一栏都溯到这三栏日志——「差值 0，带内」和「差不多带内」在卷面上是两种证据等级，前者是读数，后者是回忆。",
+            "en": "One: 'one door short — retest on the spot and pass.' A gate-day retest opens the door to gaming: who chooses how many reruns and which run to count? The criterion says 'two straight days'; short today is short, day 78 restarts the count, and a criterion's whole days make no change. Two: 'three doors look great — the fourth can pass on a verbal note.' Gate discipline is all-or-nothing: any failed door sends the contract line back to pure shadow and slips acceptance — day 53's grammar (a missing item counts as unconfigured) holds at the gate, and 'three pretty doors' is not collateral for the fourth. Three: 'passing the gate means the migration worked — relax.' Passing answers only 'cleared for switchover prep': days 78–82 grow the sample to 300, a new observation window where the curve regrows from a re-scaled gate of 9 — the gate buys the next stretch of road, not the destination; today is one page of the volume day 84 reads aloud. Four: 'the gate log is a formality — the acceptance meeting hears my report.' Every column day 84 reads traces back to these three log fields — 'delta 0, in band' and 'about in band' are two grades of evidence on paper: the first is a reading, the second a memory."
+          },
+          "deep": {
+            "zh": "为什么门必须「全有或全无」而不是加权平均？因为四门守的是四种独立的失效方式：考卷被换、考官漂移、影子分叉、预案失灵——任何一种失效都足以让第 84 天的判决作废，它们之间不可互相补偿。加权平均把「系统可用」误当成「系统无短板」：93 分的门群里藏着的那扇红门，恰恰是切换后第一个出事的出口。第 66 天判决预写的逻辑在这里收口：过门判决也是判决，判决的完整性要求每扇门单独陈述、单独通过——这就是「四门一次过」四个字的全部含义。",
+            "en": "Why is a gate all-or-nothing rather than a weighted average? Because the four doors guard four independent failure modes: a swapped paper, a drifting examiner, a forked shadow, a dead plan — any single failure is enough to void day 84's verdict, and they cannot compensate for one another. Weighted averages confuse 'the system works' with 'the system has no weak door': the red door hiding in a 93-point gate group is precisely the exit that breaks first after switchover. Day 66's pre-written-verdict logic closes here: a gate pass is also a verdict, and a verdict's integrity demands each door stated and passed on its own — that is the entire meaning of 'four doors, one pass'."
+          }
+        },
+        {
+          "h": {
+            "zh": "延伸：过门之后，切换准备七天",
+            "en": "Extension: after the gate, seven days of switchover prep"
+          },
+          "p": {
+            "zh": "四门全过，今天下午判分脚本 hash 重冻——此后到第 84 天一个字节不动（第 72 天预告的条款今天兑现）。并行期转入切换准备，日程写死：第 78–82 天影子抽样 100→300 条，覆盖第 68 天投喂的边界案例族，影子现金升到 4.2 美元/天，第 75 天的控制图换新窗重画（mean 3、σ≈1.73、闸线 9）；预案行二触发线随窗重标，行一灰带判据不动。第 83 天停机检：第 53 天上线清单过一遍，第 71 天考卷、今天重冻的 hash、14 天影子卷面、三行预案四件套逐项对号。第 84 天验收会：按第 49 天格式分项宣读，判决栏三问（第 66 天）预写在案——过线切换，不过线退回分诊线并写明哪项没过。再往前：第 85 天阶段四开讲 RAG，今天这套「预写判据＋独立核对＋全有全无」换个面貌回来——知识库换版本前的评测门，四扇门变成：检索命中、答案忠实、引用可溯、延迟达标，同一张门表，第四个考场。",
+            "en": "All four green, and this afternoon the grading script's hash re-freezes — not a byte moves until day 84 (day 72's clause, honored today). The parallel window moves to switchover prep, schedule written: days 78–82 grow the shadow sample 100→300, covering day 68's fed edge-case family, shadow cash rises to $4.2/day, and day 75's control chart redraws on the new window (mean 3, σ≈1.73, gate 9); plan row two's trigger re-scales with the window, row one's gray-band criterion untouched. Day 83's stop-check walks day 53's launch checklist, matching the four pieces one by one: day 71's paper, today's re-frozen hash, the 14-day shadow volume, and the three plan rows. Day 84's acceptance reads per-category in day 49's format, the verdict's three questions (day 66) pre-written — pass and switch, fail and back to the triage line with the failed item named. Further out: day 85 opens stage four on RAG, and today's 'pre-written criteria + independent check + all-or-nothing' returns in new clothes — the evaluation gate before a knowledge-base version swap, four doors renamed: retrieval hit, answer faithfulness, citation traceability, latency budget. Same gate sheet, fourth exam room."
+          },
+          "deep": {
+            "zh": "为什么收官门之后还要七天切换准备，而不是过门即切换？因为门证明的是「按 100 条窗的观测，两条线分不出高下」——300 条窗是切换前的最后一轮加压：窗大 3 倍，低频边界（第 68 天投喂族）的命中概率才从「碰运气」变成「必然覆盖」。过门是资格，加压是验证资格的强度；跳过加压直接切换，等于用试跑卷代替正式考。第 84 天验收会宣读的 14 天卷面里，第 78–82 天这五页新窗数据占的分量最重——它们是四门结论在大样本下的复检。",
+            "en": "Why seven days of prep after the gate instead of switching on the pass? Because the gate proves 'on a 100-case window, the two lines are indistinguishable' — the 300-case window is the last stress round before switchover: three times the window turns low-frequency edges (day 68's fed family) from 'luck' into 'guaranteed coverage'. The gate grants eligibility; the stress round tests the eligibility's strength. Skipping it and switching directly is sitting the real exam with the dry-run paper. In the 14-day volume day 84 reads aloud, the five new-window pages of days 78–82 carry the most weight — they are the four gates' conclusion re-checked at scale."
+          }
+        }
+      ],
+      "action": {
+        "h": {
+          "zh": "动手（15 分钟）",
+          "en": "Hands-on (15 min)"
+        },
+        "p": {
+          "zh": "给你的下一个上线写一张四门门表：① 把验收拆成四扇门，每扇预写一行速率型判据——读数、阈值、窗口天数。（提示：判据是门日之前写死的数字，「看起来稳了」是评审语言。）② 指定与上线无利益关系的人当核对员，门核只抄三栏：读数、判据原文、通过与否。（提示：申请人兼裁判，判据第一次不满就会被「解释」。）③ 给每扇红门预写去向：退回哪个状态、顺延几天、谁付成本。（提示：没有去向的红门会被现场谈判。）",
+          "en": "Write a four-door gate sheet for your next launch: (1) split acceptance into four doors, one pre-written rate-shaped criterion each — reading, threshold, window length. (Hint: a criterion is a number fixed before gate day; 'it looks steady' is review language.) (2) Appoint a checker with no stake in the launch; the check copies three fields only: reading, criterion text, pass/fail. (Hint: when the applicant grades their own exam, criteria start getting 'interpreted'.) (3) Pre-write every red door's destination: which state to return to, how many days to slip, who pays. (Hint: a red door with no destination gets negotiated on the spot.)"
+        }
+      },
+      "takeaway": {
+        "zh": "收官门是核对不是评审：判据预写在门日之前，四门全有或全无——hash 比对、歧义归零、差值落带、预案演练，一门未过退回纯影子。8.68 美元买「只宣读、不返工」。",
+        "en": "The exit gate checks, it doesn't review: criteria pre-written, four doors all-or-nothing — hash, ambiguity, deltas, drill; one red door returns pure shadow. $8.68 buys 'reads aloud, no rework'."
+      },
+      "anim": {
+        "tpl": "bench",
+        "hook": {
+          "zh": "门是核对不是评审——四门判据预写在门日之前，全有或全无。",
+          "en": "A gate checks, it doesn't review — four pre-written criteria, all-or-nothing."
+        },
+        "coverHook": {
+          "zh": "8.68 美元买四门全绿",
+          "en": "$8.68 buys four green doors"
+        },
+        "models": [
+          {
+            "k": "paper",
+            "name": {
+              "zh": "考卷（hash 冻结）",
+              "en": "Paper (hash frozen)"
+            }
+          },
+          {
+            "k": "examiner",
+            "name": {
+              "zh": "考官（歧义归零）",
+              "en": "Examiner (ambiguity zero)"
+            }
+          },
+          {
+            "k": "shadow",
+            "name": {
+              "zh": "影子（差值落带）",
+              "en": "Shadow (deltas in band)"
+            }
+          },
+          {
+            "k": "plan",
+            "name": {
+              "zh": "预案（演练通过）",
+              "en": "Plan (drilled)"
+            }
+          }
+        ],
+        "recipes": [
+          {
+            "k": "bare",
+            "tag": {
+              "zh": "配方 A · 跳门切换：凭感觉宣布成功",
+              "en": "Recipe A · skip the gate: declare success on vibes"
+            },
+            "scores": [
+              45,
+              38,
+              42,
+              35
+            ]
+          },
+          {
+            "k": "gate",
+            "tag": {
+              "zh": "配方 B · 四门核对：判据说话",
+              "en": "Recipe B · four-door check: criteria speak"
+            },
+            "scores": [
+              98,
+              96,
+              97,
+              95
+            ]
+          }
+        ],
+        "readoutZh": {
+          "recipe": {
+            "num": "4 门",
+            "cap": "预写判据 · 门日一字不改"
+          },
+          "flip": {
+            "num": "0.36＋7 美元",
+            "cap": "试跑＋影子 · 全程观测现金"
+          },
+          "noise": {
+            "num": "8.68 美元",
+            "cap": "四件套合计 · 对照裸迁 15.5 小时"
+          }
+        },
+        "readoutEn": {
+          "recipe": {
+            "num": "4 doors",
+            "cap": "pre-written criteria · not a word changed on gate day"
+          },
+          "flip": {
+            "num": "$0.36 + 7",
+            "cap": "dry run + shadow · the whole observation's cash"
+          },
+          "noise": {
+            "num": "$8.68",
+            "cap": "four pieces total · against 15.5 hours bare"
+          }
+        },
+        "verdictZh": "同一个系统：跳门靠汇报，过门靠几何——四门全有或全无，判据写死才敢放行。",
+        "verdictEn": "Same system: skipping the gate leans on reports, passing it leans on geometry — four doors all-or-nothing, only frozen criteria dare release.",
+        "note": {
+          "zh": "示意：第 77 天收官门的四道门读数（0–100，越高越接近判据原文）。跳门切换（配方 A）：考卷 hash 口头确认、变更账没对过（45）；歧义衰减刚见好就宣布归零（38）；差值「差不多平稳」靠汇报不靠图（42）；预案演练「来不及、上线前补」（35）——四门全凭记忆与意愿，验收会每一栏都要返工查证。四门核对（配方 B）：hash 逐字节比对一致、第 57 天 5 条变更全在白名单（98）；歧义连续 3 天零新增、判据过线（96）；差值 0/1 连续 2 天落 ±1 带、闸线 3 未触（97）；三行桌面演练 10 分钟走完、当日零触发（95）。四门判据全部预写在第 72–75 天，核对员独立抄三栏：读数、判据原文、通过与否；一门未过即退回纯影子、验收顺延——顺延约 5.6 美元/天，比跳门后返工便宜得多。",
+          "en": "Illustrative: day 77's exit-gate door readings (0–100, higher means closer to the criterion's own text). Skipping the gate (Recipe A): the paper's hash confirmed verbally, the change ledger never reconciled (45); ambiguity declared zero the moment the decay looks good (38); deltas 'about steady' by report, not by chart (42); the drill 'no time, will do before launch' (35) — all four doors rest on memory and intent, and every acceptance column needs rework to verify. Four-door check (Recipe B): hash byte-compared equal, all 5 day-57 changes inside the whitelist (98); ambiguity zero three straight days, criterion over the line (96); deltas 0/1 inside ±1 two straight days, gate 3 untouched (97); three rows tabletop-drilled in 10 minutes, zero triggers today (95). All four criteria were pre-written on days 72–75, and the independent checker copies three fields: reading, criterion text, pass/fail; one red door returns pure shadow and slips acceptance — about $5.6/day, far cheaper than post-gate rework."
+        },
+        "viz": [
+          {
+            "chips": [
+              {
+                "tag": "门一 hash 一致"
+              },
+              {
+                "tag": "→",
+                "alt": true
+              },
+              {
+                "tag": "门二歧义 0×3 天"
+              },
+              {
+                "tag": "→",
+                "alt": true
+              },
+              {
+                "tag": "门三带内×2 天"
+              },
+              {
+                "tag": "门四演练通过",
+                "merged": true
+              }
+            ],
+            "label": "核对只抄三栏：读数、判据原文、通过与否",
+            "en": "The check copies three fields: reading, criterion text, pass/fail"
+          },
+          {
+            "wide": true,
+            "bars": [
+              {
+                "tag": "四件套现金 · 8.68 美元",
+                "val": 12,
+                "cls": " materin-learn-viz__bar--en",
+                "txt": "1.32＋0.36＋7.00 · 人工 3.8 小时"
+              },
+              {
+                "tag": "裸迁移重标 · 对照",
+                "val": 62,
+                "cls": "",
+                "txt": "15.5 小时 · 全是重新发明判据"
+              },
+              {
+                "tag": "跳门返工 · 验收日",
+                "val": 100,
+                "cls": "",
+                "txt": "全集重判 1.31 美元 · 延误一周"
+              }
+            ],
+            "label": "8.68 美元买的是「第 84 天只宣读、不返工」",
+            "en": "$8.68 buys 'day 84 reads aloud, no rework'"
+          },
+          {
+            "routes": [
+              {
+                "tag": "「差一门，现场补测」",
+                "cls": "",
+                "verdict": "✗ 门日重测＝给舞弊开门",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "「三门漂亮，口头说明」",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "✗ 全有或全无",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "「过门＝成功，放松」",
+                "cls": "",
+                "verdict": "✗ 300 条窗才是加压轮",
+                "vcls": " materin-learn-viz__route-word--bad"
+              }
+            ],
+            "label": "门是几何不是会议：点在带内就是带内",
+            "en": "A gate is geometry, not a meeting: in band is in band"
+          },
+          {
+            "routes": [
+              {
+                "tag": "第 78–82 天 · 300 条窗",
+                "cls": "",
+                "verdict": "闸线重标 9 · 4.2 美元/天",
+                "vcls": ""
+              },
+              {
+                "tag": "第 83 天 · 停机检",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "四件套逐项对号",
+                "vcls": ""
+              },
+              {
+                "tag": "第 85 天 · RAG 评测门",
+                "cls": "",
+                "verdict": "同一张门表 · 第四个考场",
+                "vcls": ""
+              }
+            ],
+            "label": "过门是资格，加压验证资格的强度",
+            "en": "The gate grants eligibility; the stress round tests its strength"
+          }
+        ]
+      }
     }
   ]
 }
