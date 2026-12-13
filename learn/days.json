@@ -19197,7 +19197,7 @@
                 "vcls": " materin-learn-viz__route-word--bad"
               },
               {
-                "tag": "「等老坑自己回来才真实」",
+                "tag": "「等老坑自己回来？」",
                 "cls": "",
                 "verdict": "✗ 44% 的窗它不回来",
                 "vcls": " materin-learn-viz__route-word--bad"
@@ -19467,7 +19467,7 @@
           {
             "routes": [
               {
-                "tag": "「三天带内就提前验收」",
+                "tag": "「三天就提前验收？」",
                 "cls": "",
                 "verdict": "✗ 样本 15 点砍成 3",
                 "vcls": " materin-learn-viz__route-word--bad"
