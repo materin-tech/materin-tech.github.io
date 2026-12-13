@@ -19467,7 +19467,7 @@
           {
             "routes": [
               {
-                "tag": "「三天带内，提前验收」",
+                "tag": "「三天带内就提前验收」",
                 "cls": "",
                 "verdict": "✗ 样本 15 点砍成 3",
                 "vcls": " materin-learn-viz__route-word--bad"
