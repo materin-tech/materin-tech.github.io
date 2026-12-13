@@ -18679,6 +18679,276 @@
           }
         ]
       }
+    },
+    {
+      "n": 78,
+      "stage": 3,
+      "week": 12,
+      "tpl": "strform",
+      "date": "2026-12-11",
+      "title": {
+        "zh": "新窗开张：三倍抽样",
+        "en": "New window: threefold sampling"
+      },
+      "subtitle": {
+        "zh": "阶段三第二十九课。过门不是放松：今天起影子抽样 100→300 条分层扩容——286 随机、8 灰带全量、6 边界定额；中线重定 3、闸线重算 9，影子现金升到 4.2 美元/天。",
+        "en": "Stage 3, lesson twenty-nine. Passing the gate is not relaxing: shadow sampling grows 100→300 today, stratified — 286 random, 8 gray-band in full, 6 edge-case quota; the center line re-sets to 3, the gate re-computes to 9, shadow cash rises to $4.2/day."
+      },
+      "sections": [
+        {
+          "h": {
+            "zh": "机制：加窗是分层，不是多抽",
+            "en": "Mechanism: widening is stratifying, not just sampling more"
+          },
+          "p": {
+            "zh": "过门第二天，新窗开张。加窗不是把抽样从 100 改成 300 这一个数字，是把观测窗重装一遍：分诊线 2,000 条/天照跑，合同线影子从里面抽 300 条——286 条主干随机（保持对日常流量的代表性）、8 条灰带全量（行一灰带判据不动，第 74 天预案的触发读数继续平线可查）、6 条边界定额（第 79 天展开）。三股流各走各的名额，互不挤占：随机管「不知道哪里会错」，全量管「已知灰区天天盯」，定额管「老坑点名回访」。抽样比例从 5% 升到 15%，判分与影子推理跟着走满 300 条——证据的原料变了，读数的刻度也要跟着换。",
+            "en": "Dry-run passed, day two after the gate: the new window opens. Widening is not changing one number from 100 to 300 — it is re-fitting the observation window: the triage line keeps running 2,000 cases a day, and the contract line's shadow samples 300 of them — 286 mainline random (keeps everyday traffic's representation), 8 gray-band in full (row one's gray-band criterion untouched, day 74's trigger readings stay checkably flat), 6 edge-case quota (day 79 unpacks this). Three streams take their own slots and never crowd each other: random covers 'we don't know where it errs', full coverage watches the known gray zone daily, quota makes named callbacks to old bugs. The sampling rate rises 5%→15%, grading and shadow inference run the full 300 — the raw material of evidence changed, so the reading scale must change with it."
+          },
+          "deep": {
+            "zh": "为什么随机、全量、定额三种抽法要并用？因为三种流量的「错法」不一样：主干错法未知，靠随机撒网才有代表性；灰带是已知但未过线的灰区，少盯一天就多一天敞口；边界族是修过的老坑，不主动点名就靠自然流量碰运气。单一抽法各自失明——只随机，老坑可能五天零命中；只盯已知，新错法永远进不了窗。300 条的意义不是「更多」，是「三股流都能被看见」。",
+            "en": "Why run random, full, and quota side by side? Because the three streams fail differently: mainline errors are unknown — only a random net represents them; the gray band is a known, unpassed zone — every unwatched day is exposure; the edge family is fixed old bugs — without named callbacks you depend on natural traffic's luck. Any single method blinds you one way: random-only may give an old bug zero hits in five days; known-only and new error modes never enter the window. 300 does not mean 'more' — it means all three streams get seen."
+          }
+        },
+        {
+          "h": {
+            "zh": "算一笔账：加窗五天 14 美元增量",
+            "en": "The math: widening costs $14 more over five days"
+          },
+          "p": {
+            "zh": "先列分项再写总数。旧窗五天（对照）：影子现金 1.4 美元/天 × 5 ＝ 7 美元。新窗五天（今天起）：4.2 美元/天 × 5 ＝ 21 美元，增量 14 美元——其中判分随样本量走（0.06→0.18 美元/天），其余是合同线推理 token（2,000 条/天里多喂 200 条）。人工增量：定额核对 5 分钟/天，五天 25 分钟。买到了什么：低频错法的命中从「期望 6 条/天、方差看运气」变成「定额 6 条/天、必达」；新窗五天读数 5 个点，第 84 天卷面从「100 条窗的推断」升级成「300 条窗的计数」。对照第 49 天裸迁移的 15.5 小时重标：14 美元买的是证据密度，不是保险费翻倍。",
+            "en": "Itemize first, total last. The old window's five days (for comparison): shadow cash $1.4/day × 5 = $7. The new window's five days (from today): $4.2/day × 5 = $21, a $14 increment — grading scales with sample size ($0.06→$0.18/day), the rest is contract-line inference tokens (200 more of the 2,000 fed a day). Labor increment: quota checking 5 min/day, 25 minutes over five days. What it buys: low-frequency error modes go from 'expected 6 hits/day, variance decides' to 'quota 6/day, guaranteed'; the new window lays 5 readings over five days, upgrading day 84's volume from 'inference on a 100-case window' to 'counts on a 300-case window'. Against day 49's bare migration (15.5 hours of relabeling): $14 buys evidence density, not doubled insurance."
+          },
+          "deep": {
+            "zh": "为什么窗大 3 倍、现金跟着走就要心安？因为这笔账要对齐的对手是「验收日返工」：第 49 天裸迁移在验收日出 1.31 美元全集重判加延误一周。加窗不是消费，是复检成本：300 条窗里每个读数的置信区间收窄 √3 倍，第 84 天宣读时「差不多」这个词就少一次出场机会——钱花在让判决没有形容词。",
+            "en": "Why be at peace with cash scaling 3× with the window? Because this bill is priced against 'rework at acceptance': day 49's bare migration paid $1.31 for a full-set re-grade plus a lost week. Widening is not consumption, it is a re-check cost: in a 300-case window every reading's confidence interval tightens by √3, and at day 84's reading the word 'about' gets one fewer stage appearance — the money buys verdicts without adjectives."
+          }
+        },
+        {
+          "h": {
+            "zh": "误区：闸线照比例乘个 3",
+            "en": "Misconception: multiply the gate by 3"
+          },
+          "p": {
+            "zh": "其一：「窗大 3 倍，闸线也从 3 改成 9，乘一下就行」。这次 9 凑巧对，理由全错：闸线是 mean＋3σ 重算出来的——新窗 mean 3，计数型差值方差等于均值，σ≈√3≈1.73，3＋3×1.73≈8.2，向上取整到 9 留误报余量。若 mean 是 5，照乘得 15，重算只有 5＋3×2.24≈11.7——比例乘法在中线更高处会越错越宽。其二：「旧闸线 3 先用着」。新窗读数预期就在 3 附近，闸线 3 天天出界、停发天天触发——闸线不改等于天天假警报。其三：「中线也照旧抄 1」。旧基线 1 是 100 条窗的均值，新窗 300 条的均值是 3——拿旧刻度读新窗，读数会全部看错。",
+            "en": "One: 'window 3×, so gate 3→9, just multiply.' Nine happens to be right this time; the reasoning is entirely wrong: the gate is recomputed as mean＋3σ — the new window's mean is 3, count-type deltas have variance equal to their mean, σ≈√3≈1.73, so 3＋3×1.73≈8.2, rounded up to 9 for false-alarm headroom. If the mean were 5, multiplication gives 15 while recomputation gives 5＋3×2.24≈11.7 — proportional scaling errs wider the higher the center. Two: 'keep the old gate of 3.' The new window's readings are expected near 3 — a gate of 3 breaches daily and fires the stop daily; an unchanged gate is a daily false alarm. Three: 'copy the old center of 1.' The old baseline 1 belongs to the 100-case window; the 300-case window centers on 3 — reading a new window on the old scale misreads every point."
+          },
+          "deep": {
+            "zh": "为什么 σ 按 √λ 长而不是按 λ？因为差值是计数型数据：一天 300 条里的错配数近似泊松，方差等于均值——mean 从 1 到 3，方差 0.5→3，σ 是方差的平方根 1.73。这也解释了加窗真正买到的统计力：σ/mean 从 0.71 降到 0.58——每个读数的噪声占比在降，窗大 3 倍买的是「相对精度」，不是「更大的数字」。",
+            "en": "Why does σ grow as √λ and not as λ? Because deltas are count data: mismatches among 300 cases a day are near-Poisson, variance equals the mean — mean 1→3 moves variance 0.5→3, and σ is the square root, 1.73. This also names the statistical power widening actually buys: σ/mean falls from 0.71 to 0.58 — each reading carries less noise proportionally. Three times the window buys relative precision, not bigger numbers."
+          }
+        },
+        {
+          "h": {
+            "zh": "延伸：新窗五天，读什么",
+            "en": "Extension: five new-window days, what to read"
+          },
+          "p": {
+            "zh": "加窗之后五天的日程写死：第 78–82 天逐日打点，第 75 天控制图的读法全部换新刻度——中线 3、σ≈1.73、闸线 9；预案行二触发线随窗重标（差值闸线 3→9），行一灰带判据不动（灰带 8 条/天全量在窗，判据原样）。第 79 天展开 6 条定额怎么点、为什么随机抽不到老坑；第 80 天前三点读数怎么按 z 刻度判带；第 81–82 天连续五点齐后看趋势还是看抖动。第 83 天停机检把新窗五页逐项对号，第 84 天验收会宣读——新窗卷面占的分量最重。再往前：第 85 天 RAG 建库，分层抽样换个面貌回来——检索评测集同样分「主干 query＋已知坏例＋长尾定额」三层。",
+            "en": "The five days after widening are scheduled: days 78–82 plot daily, and day 75's control chart re-reads on the new scale — center 3, σ≈1.73, gate 9; plan row two's trigger re-scales with the window (delta gate 3→9), row one's gray-band criterion untouched (the 8 gray-band cases/day stay in-window in full, criterion as-is). Day 79 unpacks how the 6-case quota is called and why random misses old bugs; day 80 reads the first three points in z; days 81–82 read trend versus jitter once five points stand. Day 83's stop-check matches the five new-window pages item by item, and day 84's acceptance reads them aloud — the new window carries the most weight. Further out: day 85 opens RAG, and stratified sampling returns in new clothes — a retrieval eval set layers the same three ways: mainline queries, known bad cases, long-tail quota."
+          },
+          "deep": {
+            "zh": "为什么预案行二要随窗重标而行一不动？因为两条行守的是不同的量：行二触发线挂在影子差值上，窗变了量的刻度就变了——不重标，预案要么天天误触发、要么永远触发不了；行一的灰带计数是全量口径，窗的大小只影响影子抽样侧，灰带 8 条/天照旧全量入窗，判据动不动它都不变。预案跟刻度，不跟窗口。",
+            "en": "Why does plan row two re-scale while row one stays? Because the rows guard different quantities: row two's trigger hangs on the shadow delta, whose scale changes with the window — unrescaled, the plan either false-fires daily or never fires; row one counts the gray band in full, and window size only affects the shadow sampling side — 8 gray-band cases a day still enter whole, so the criterion is indifferent to the window. Plans follow scales, not windows."
+          }
+        }
+      ],
+      "action": {
+        "h": {
+          "zh": "动手（15 分钟）",
+          "en": "Hands-on (15 min)"
+        },
+        "p": {
+          "zh": "给你的评测抽样写一张分层名额表：① 把被测流量拆成三股——未知主干、已知灰区、修过的老坑，各配抽法：随机、全量、定额。（提示：单一抽法各自失明——只随机，老坑靠运气；只盯已知，新错法进不了窗。）② 加窗后闸线重算不重乘：写出新中线、新 σ、取整规则和每个数的来源。（提示：闸线是 mean＋3σ 算出来的，比例乘法在中线更高处越错越宽。）③ 给每层写一行判据挂到预案：刻度变了的行随窗重标，全量口径的行不动。（提示：预案跟刻度，不跟窗口。）",
+          "en": "Write a stratified slot sheet for your eval sampling: (1) split the traffic into three streams — unknown mainline, known gray zone, fixed old bugs — and assign a method to each: random, full, quota. (Hint: any single method blinds you one way — random-only leaves old bugs to luck; known-only keeps new error modes out.) (2) After widening, recompute the gate, don't multiply: write the new center, new σ, rounding rule, and where each number came from. (Hint: a gate is computed as mean＋3σ; proportional scaling errs wider the higher the center.) (3) Attach one criterion line per stream to your plan: scale-bound rows re-scale with the window, full-count rows stay. (Hint: plans follow scales, not windows.)"
+        }
+      },
+      "takeaway": {
+        "zh": "加窗是分层不是多抽：286 随机＋8 灰带全量＋6 边界定额；中线重定 3、闸线重算 9（mean＋3σ≈8.2 取整），14 美元增量买三股流都能被看见。",
+        "en": "Widening stratifies, it doesn't just add: 286 random＋8 gray-band full＋6 edge quota; center re-set to 3, gate recomputed to 9 (mean＋3σ≈8.2 rounded), $14 buys visibility for all three streams."
+      },
+      "anim": {
+        "tpl": "strform",
+        "hook": {
+          "zh": "加窗不是把 100 改成 300——分层、重定基线、重算闸线，三步开张。",
+          "en": "Widening isn't 100→300 — stratify, re-set the baseline, recompute the gate: three moves."
+        },
+        "coverHook": {
+          "zh": "多花 14 美元，观测窗翻三倍",
+          "en": "$14 more triples the window"
+        },
+        "question": {
+          "zh": "同一个影子：窗从 100 换到 300，哪些数字要跟着换？",
+          "en": "Same shadow: window 100→300 — which numbers must move?"
+        },
+        "layers": [
+          {
+            "k": "spec",
+            "tagZh": "步一 · 分层扩样",
+            "tagEn": "Step 1 · stratify",
+            "capZh": "100→300：286 随机＋8 灰带全量＋6 边界定额",
+            "capEn": "100→300: 286 random＋8 gray full＋6 edge quota",
+            "noteZh": "分层不挤占 · 三股流各走各的名额",
+            "noteEn": "strata don't crowd · each stream keeps its own slots",
+            "acc": 33
+          },
+          {
+            "k": "example",
+            "tagZh": "步二 · 基线重定",
+            "tagEn": "Step 2 · re-set baseline",
+            "capZh": "新窗中线＝3 条/天（计数差值随流量正比）",
+            "capEn": "new center = 3/day (count deltas scale with traffic)",
+            "noteZh": "旧基线 1 作废 · 刻度跟着窗走",
+            "noteEn": "old baseline 1 retired · the scale follows the window",
+            "acc": 66
+          },
+          {
+            "k": "lock",
+            "tagZh": "步三 · 闸线重算",
+            "tagEn": "Step 3 · recompute gate",
+            "capZh": "mean＋3σ＝3＋5.2≈8.2 → 闸线取 9",
+            "capEn": "mean＋3σ = 3＋5.2≈8.2 → gate 9",
+            "noteZh": "向上取整留余量 · 误报预算 0.3%/点",
+            "noteEn": "round up for headroom · 0.3%/point alarm budget",
+            "acc": 100
+          }
+        ],
+        "mergeZh": "扩样、重定基线、重算闸线——新窗三步开张",
+        "mergeEn": "Stratify, re-set the baseline, recompute the gate — the new window opens in three moves",
+        "readoutZh": {
+          "spec": {
+            "num": "300 条/天",
+            "cap": "新窗抽样 · 286＋8＋6 分层"
+          },
+          "example": {
+            "num": "3 条/天",
+            "cap": "新中线 · 旧基线作废"
+          },
+          "lock": {
+            "num": "9",
+            "cap": "新上闸线 · mean＋3σ≈8.2 取整"
+          }
+        },
+        "readoutEn": {
+          "spec": {
+            "num": "300/day",
+            "cap": "new window sample · 286＋8＋6 stratified"
+          },
+          "example": {
+            "num": "3/day",
+            "cap": "new center line · old baseline retired"
+          },
+          "lock": {
+            "num": "9",
+            "cap": "new upper gate · mean＋3σ≈8.2 rounded"
+          }
+        },
+        "note": {
+          "zh": "示意：第 78 天新窗开张的三个动作。旧窗（100 条/天）基线 1/1/0/2/1、中线 1、σ≈0.71、闸线 3——第 77 天四门全过后作废。新窗（300 条/天）三步：步一分层扩样——286 主干随机＋8 灰带全量＋6 边界定额＝300，三股流不挤占；步二基线重定——计数型差值方差等于均值，mean 1→3；步三闸线重算——σ≈√3≈1.73，mean＋3σ≈8.2，向上取整 9 留 0.3%/点误报余量。成本账：影子现金 1.4→4.2 美元/天，五天 21 对 7、增量 14；人工增量定额核对 5 分钟/天。反例账：闸线照旧用 3，新窗读数预期就在 3 附近，停发天天触发；mean 若是 5，比例乘法得 15 而重算 11.7——闸线永远是算出来的，不是乘出来的。第 79 天展开定额怎么点：纯随机下单个老坑五天零命中的概率约 51%。",
+          "en": "Illustrative: day 78's three moves opening the new window. The old window (100 cases/day) had baseline 1/1/0/2/1, center 1, σ≈0.71, gate 3 — retired after day 77's four green doors. The new window (300/day) takes three steps: step one, stratified sampling — 286 mainline random＋8 gray-band full＋6 edge quota = 300, no crowding; step two, baseline re-set — count-type deltas have variance equal to their mean, so mean 1→3; step three, gate recomputed — σ≈√3≈1.73, mean＋3σ≈8.2, rounded up to 9 keeping a 0.3%/point alarm budget. The cost bill: shadow cash $1.4→$4.2/day, five days $21 vs $7, increment $14; labor adds quota checking 5 min/day. The counter-bill: keep gate 3 and the new window's readings (expected near 3) breach daily — a false stop every day; at mean 5, multiplication gives 15 while recomputation gives 11.7 — gates are always computed, never multiplied. Day 79 unpacks the quota: under pure random, a single old bug has about 51% odds of zero hits in five days."
+        },
+        "viz": [
+          {
+            "chips": [
+              {
+                "tag": "286 随机"
+              },
+              {
+                "tag": "→",
+                "alt": true
+              },
+              {
+                "tag": "8 灰带全量"
+              },
+              {
+                "tag": "→",
+                "alt": true
+              },
+              {
+                "tag": "6 边界定额"
+              },
+              {
+                "tag": "300 条/天",
+                "merged": true
+              }
+            ],
+            "label": "分层不挤占：三股流各走各的名额",
+            "en": "Strata don't crowd: each stream keeps its slots"
+          },
+          {
+            "wide": true,
+            "bars": [
+              {
+                "tag": "新窗五天 · 21 美元",
+                "val": 30,
+                "cls": " materin-learn-viz__bar--en",
+                "txt": "4.2×5 · 判分 0.18＋推理"
+              },
+              {
+                "tag": "旧窗五天对照 · 7 美元",
+                "val": 10,
+                "cls": "",
+                "txt": "1.4×5 · 100 条窗"
+              },
+              {
+                "tag": "验收日返工 · 对照",
+                "val": 100,
+                "cls": "",
+                "txt": "全集重判 1.31 美元＋延误一周"
+              }
+            ],
+            "label": "14 美元增量买的是证据密度",
+            "en": "The $14 increment buys evidence density"
+          },
+          {
+            "routes": [
+              {
+                "tag": "「闸线 3×＝9，乘一下」",
+                "cls": "",
+                "verdict": "✗ mean 5 时差 3 条",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "「旧闸线 3 先用着」",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "✗ 天天假警报",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "「中线照旧抄 1」",
+                "cls": "",
+                "verdict": "✗ 旧刻度读新窗",
+                "vcls": " materin-learn-viz__route-word--bad"
+              }
+            ],
+            "label": "闸线是算出来的，不是乘出来的",
+            "en": "Gates are computed, never multiplied"
+          },
+          {
+            "routes": [
+              {
+                "tag": "第 79 天 · 定额点名",
+                "cls": "",
+                "verdict": "老坑零命中 51%→0",
+                "vcls": ""
+              },
+              {
+                "tag": "第 80 天 · 前三点判带",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "换 z 刻度：±0.6σ",
+                "vcls": ""
+              },
+              {
+                "tag": "第 85 天 · RAG 评测集",
+                "cls": "",
+                "verdict": "三层抽法同款回收",
+                "vcls": ""
+              }
+            ],
+            "label": "新窗五天：天天打点，一天一页卷面",
+            "en": "Five new-window days: plot daily, one volume page a day"
+          }
+        ]
+      }
     }
   ]
 }
