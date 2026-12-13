@@ -19232,6 +19232,288 @@
           }
         ]
       }
+    },
+    {
+      "n": 80,
+      "stage": 3,
+      "week": 12,
+      "tpl": "chain",
+      "date": "2026-12-13",
+      "title": {
+        "zh": "新窗判读：换刻度打点",
+        "en": "Reading the new window: plot on the new scale"
+      },
+      "subtitle": {
+        "zh": "阶段三第三十一课。新窗第三天：三个新点落在第 78 天重算的刻度上——定额条不进控制图、随机主干逐日打点、z＝(x−3)/1.73 判带；打点、分账、抄日志三环一天走完。",
+        "en": "Stage 3, lesson thirty-one. Day three of the new window: three fresh points land on day 78's recomputed scale — quota cases stay out of the chart, the random mainline plots daily, and z=(x−3)/1.73 judges the band; plot, split the books, copy the log — three links a day."
+      },
+      "sections": [
+        {
+          "h": {
+            "zh": "机制：z 刻度怎么判带",
+            "en": "Mechanism: how the z scale judges a band"
+          },
+          "p": {
+            "zh": "新窗第三天，控制图上已有三个新点。读法换刻度：中线 3、σ≈1.73，每个读数先化成 z＝(x−3)/1.73 再判带——前三天随机主干的错配数 2/4/3，z 分别为 −0.58、＋0.58、0：三点全落在 ±1σ 带内（z≤1），第 78 天的上闸线 9（z≈3.47）远未触及。这和第 75 天的判读几何同构，只是刻度换了：带内不判决、不动手；单点出界先重测再触发；连续 2 天出界才停发。定额条 6 条/天不计入打点——它们是点名进场的，命中数是排班表的输出，不是流量的读数；控制图只对 286 条随机主干打点。",
+            "en": "Day three of the new window: three fresh points on the chart. The reading changes scale — center 3, σ≈1.73; each reading converts to z=(x−3)/1.73 before judging the band — the mainline's mismatch counts 2/4/3 give z of −0.58, ＋0.58, 0: all three inside the ±1σ band (z≤1), day 78's upper gate of 9 (z≈3.47) far untouched. Same geometry as day 75's reading, new scale: in band, no verdict, no move; a single breach re-tests before triggering; two straight breaches fire the stop. Quota cases (6/day) never enter the plot — they attend by name; their hit count is the roster's output, not a traffic reading. The chart plots only the 286 random mainline cases."
+          },
+          "deep": {
+            "zh": "为什么要先化 z 再判带，而不是直接用条数比？因为刻度换窗就换：旧窗 ±1 带是「1±1 条」，新窗 ±1σ 带是「3±1.73 条」——直接拿条数比会把「4 条」误读成出界（旧窗的闸线才 3）。z 是无量纲数：不管窗多大、σ 多少，「z≤1 带内、z≥3 出界」的判读规则永远成立。把判读规则钉在 z 上，换窗、换线、换供应商都不用重学——只有中线 σ 两个数要重算。",
+            "en": "Why convert to z before judging the band instead of comparing raw counts? Because the scale moves with the window: the old ±1 band was '1±1 cases', the new ±1σ band is '3±1.73 cases' — comparing raw counts misreads a 4 as a breach (the old gate sat at 3). z is dimensionless: whatever the window or σ, 'z≤1 in band, z≥3 out' always holds. Pin the reading rule to z and swapping windows, lines, or vendors needs no relearning — only the two numbers, center and σ, get recomputed."
+          }
+        },
+        {
+          "h": {
+            "zh": "算一笔账：一天三环 14 分钟",
+            "en": "The math: three links, 14 minutes a day"
+          },
+          "p": {
+            "zh": "先列分项再写总数。今日三环账：环一打点——286 条随机主干的错配数抄进控制图（判分已在 0.18 美元/天内，无新增现金），5 分钟；环二分账——定额 6 条的「出现＋判分」两栏记入定额账，核对轮值表当天 6 族轮到哪 2 族，4 分钟；环三抄日志——差值读数、定额账两栏、灰带计数三行进守门席日志，5 分钟；合计 14 分钟/天。五天窗累计：70 分钟人工、现金 0.18×5＝0.9 美元新增判分（影子推理 4.2 美元/天另计）。对照：漏掉环二，第 83 天停机检的定额卷缺页，验收会当场追问；漏掉环三，三行日志隔天补写——第 76 天的教训（回忆重建不可信）在新窗同样成立。",
+            "en": "Itemize first, total last. Today's three-link bill: link one, plot — the 286-case mainline's mismatch count copies into the chart (grading already inside $0.18/day, no new cash), 5 minutes; link two, split the books — the 6 quota cases' two fields (presence＋grade) enter the quota ledger, cross-checking which 2 of the 6 families the roster called today, 4 minutes; link three, copy the log — three lines (delta reading, quota ledger, gray-band count) into the gatekeeper's log, 5 minutes; 14 minutes a day total. Over the five-day window: 70 minutes of labor and $0.9 of new grading cash (0.18×5; shadow inference's $4.2/day billed separately). The comparison: skip link two and day 83's stop-check finds the quota volume missing pages, with acceptance asking on the spot; skip link three and the three log lines get written next day — day 76's lesson (rebuilt recollection can't be trusted) holds in the new window too."
+          },
+          "deep": {
+            "zh": "为什么三个环要一天走完而不是周末一起补？因为三环互相校验：打点的数和定额账的数来自同一天的同一条流水，隔天补写时「昨天错配 4 条」和「昨天定额 6 条全对」就可能抄串——两个数一旦在补写时对齐过一次，后面所有核对都建立在抄串的账上。第 76 天空档日的 12 分钟和今天的 14 分钟是同一笔治理开销的两个报价：当天付，便宜；隔天付，卷面带洞。",
+            "en": "Why must the three links close same-day rather than batch on the weekend? Because the links cross-check each other: the plotted number and the quota ledger's number come from the same day's same stream — writing them next day risks copying 'yesterday: 4 mismatches' against 'yesterday: all 6 quota correct' out of alignment; once two numbers are transcribed mismatched, every later check stands on the skewed books. Day 76's 12 minutes and today's 14 are two quotes for the same governance spend: pay same-day, cheap; pay next-day, the volume carries holes."
+          }
+        },
+        {
+          "h": {
+            "zh": "误区：新点好看就提前宣读",
+            "en": "Misconception: three pretty points mean read the verdict early"
+          },
+          "p": {
+            "zh": "其一：「三天全带内，第 84 天提前验收吧」。控制图的判据是速率型：窗只开了三天，读数 3 个点——第 78 天定下的「五天窗＋第 83 天停机检」日程不动，提前宣读等于把样本量从 15 个点砍到 3 个。其二：「z＝0.58 离 0 很近，基本完美」。带内只回答「未见异常」，不回答「质量高」——z 是和「预期错配率」比，不是和 0 比；预期就是每天错配 3 条上下，z＝0 恰恰说明系统还在按预期出错的水平运行。其三：「定额 6 条全对，说明合同线很好」。定额条判分全对只证明「修过的坑没复发」，主干新错法要靠随机条和控制图说话——两本账各回答一个问题，互相替代不了。其四：「打点太麻烦，周五把五天的数一起算」。打点读的是「序列」不是「存量」——连续 2 天出界才停发的判据要求每天都留痕；周五补算的五天数，中间任何一天出界都无法追认。",
+            "en": "One: 'three days in band — move acceptance up to today.' The chart's criteria are rate-shaped: the window is three days old with 3 readings; day 78's 'five-day window＋day 83 stop-check' schedule holds — reading early cuts the sample from 15 points to 3. Two: 'z＝0.58 is near zero — basically perfect.' In band answers 'nothing unusual seen', not 'quality is high' — z compares against the expected mismatch rate, not 0; expectation is about 3 mismatches a day, and z＝0 means the system runs exactly at its expected error level. Three: 'all 6 quota cases pass — the contract line must be great.' Quota grades passing prove only 'fixed bugs haven't recurred'; new mainline error modes speak through the random stream and the chart — each book answers one question and neither substitutes for the other. Four: 'plotting is a chore — compute all five days on Friday.' The chart reads a sequence, not a stock — the 'two straight breaches then stop' criterion requires every day to leave a mark; Friday's back-computed five days can never retroactively confirm a mid-week breach."
+          },
+          "deep": {
+            "zh": "为什么「未见异常」不等于「质量高」？因为控制图是一台「差异探测器」，不是「质量评分器」：它只回答「今天的错配率有没有偏离预期」，预期本身是第 72–77 天试跑定下来的水平——合同线「和分诊线差不多好」，不等于「够好」。够不够好是第 66 天判决三问的领地，出界与否是控制图的领地。验收会宣读的是两份不同的证据：控制图证明「没有变化」，门表证明「水平可接受」——把前者当成后者，是最常见也最危险的偷换。",
+            "en": "Why is 'nothing unusual seen' not 'quality is high'? Because a control chart is a difference detector, not a quality scorer: it answers only 'has today's mismatch rate drifted from expectation', and the expectation itself is the level set by days 72–77 — 'the contract line is about as good as the triage line', which is not 'good enough'. Good-enough lives in day 66's three verdict questions; breach-or-not lives in the chart. Acceptance reads two different exhibits: the chart proves 'no change', the gate sheet proves 'an acceptable level' — mistaking one for the other is the most common and most dangerous substitution."
+          }
+        },
+        {
+          "h": {
+            "zh": "延伸：五点齐后，看趋势",
+            "en": "Extension: five points in, read the trend"
+          },
+          "p": {
+            "zh": "新窗五天打点齐（第 78–82 天）后读法升级一档：单点带内之外，开始看序列形态——连续 5 点同侧中线＝漂移信号（第 65 天燃烧率双窗的读法），连续 6 点单调升降＝趋势警报；两类形态信号都不等出界，先查输入侧（第 81–82 天的读法）。第 83 天停机检四件套逐项对号：第 71 天考卷 hash、今天起累计的 15 个点、30 条定额卷、三行预案；第 84 天验收会按第 49 天格式分项宣读，新窗卷面占最重分量。第 85 天阶段四开讲 RAG，控制图的 z 刻度跟着走——检索延迟、答案忠实度的 SLO 线就是新的中线与闸线，判读规则一字不变。",
+            "en": "Once the new window's five days plot (days 78–82), the reading upgrades a gear: beyond single points in band, read the sequence's shape — five consecutive points on one side of center = drift signal (day 65's burn-rate twin-window reading), six consecutive monotonic = trend alarm; both shape signals fire before any breach, and the first look goes to the input side (days 81–82's readings). Day 83's stop-check matches the four pieces: day 71's paper hash, the 15 points accumulated from today, the 30 quota grades, the three plan rows; day 84's acceptance reads per category in day 49's format, the new window's volume heaviest. Day 85 opens stage four on RAG, and the chart's z scale walks in with it — retrieval latency and answer faithfulness SLOs become the new center and gate, the reading rule unchanged by a word."
+          },
+          "deep": {
+            "zh": "为什么序列形态信号比单点出界更早、也更难看懂？因为漂移是渐进的：每天偏 0.3σ，单点永远在带内，五天累计 1.5σ 还在 ±2 带里——只有「同侧计数」能把它抓出来；代价是形态信号会误报（随机也会连出 5 个同侧点，概率约 3%），所以形态信号触发的是「查输入」，不是「停发」。探测器有灵敏度档位：单点闸线灵敏于突变，形态信号灵敏于缓变，两档一起开，第 84 天的卷面才没有盲区。",
+            "en": "Why do sequence-shape signals fire earlier yet read harder than a single breach? Because drift is gradual: 0.3σ a day keeps every point in band while five days stack 1.5σ, still inside ±2 — only a same-side count catches it; the price is false alarms (random also yields 5 same-side points about 3% of the time), so a shape signal triggers 'check the inputs', never 'stop the line'. A detector has sensitivity gears: the single-point gate catches jumps, shape signals catch creeps, and both gears on is what leaves day 84's volume no blind spot."
+          }
+        }
+      ],
+      "action": {
+        "h": {
+          "zh": "动手（15 分钟）",
+          "en": "Hands-on (15 min)"
+        },
+        "p": {
+          "zh": "给你的监控指标做一次「z 刻度改造」：① 把一条裸读数指标换算成 z：写出中线、σ、z＝(x−中线)/σ，和「带内/出界」的 z 阈值。（提示：z 是无量纲数——规则钉在 z 上，换窗换线不用重学。）② 把「点名进场的量」从监控图里拆出去单独记账：写出谁点名、记哪两栏、进不进图。（提示：排班表的输出不是流量读数——混进图里，闸线失去刻度。）③ 给序列形态写两条触发词：连续几点同侧、连续几点单调，触发动作写「查输入」还是「停发」。（提示：形态信号灵敏于缓变但会误报——触发查输入，不直接停线。）",
+          "en": "Run a 'z-scale retrofit' on one of your monitors: (1) convert a raw metric to z — write the center, σ, z=(x−center)/σ, and the z thresholds for in-band/breach. (Hint: z is dimensionless — pin the rule to z and swapping windows or lines needs no relearning.) (2) Split 'named-attendance quantities' out of the monitor into their own ledger: who calls them, which two fields are logged, whether they enter the chart. (Hint: a roster's output is not a traffic reading — mixed in, the gate loses its scale.) (3) Write two shape triggers for the sequence: how many consecutive same-side points, how many consecutive monotonic — and whether the action is 'check inputs' or 'stop the line'. (Hint: shape signals catch creeps but false-alarm — trigger input checks, never a direct stop.)"
+        }
+      },
+      "takeaway": {
+        "zh": "新窗判读钉在 z 上：z＝(x−3)/1.73，前三天 2/4/3 全落 ±1σ 带内、闸线 9 未触；定额条不进图、只记账；「未见异常」≠「质量高」——控制图管变化，门表管水平。",
+        "en": "The new window reads on z: z=(x−3)/1.73 — three days of 2/4/3 all inside ±1σ, gate 9 untouched; quota cases stay out of the chart, in their own ledger; 'nothing unusual' ≠ 'high quality' — the chart watches change, the gate sheet watches level."
+      },
+      "anim": {
+        "tpl": "chain",
+        "hook": {
+          "zh": "换窗先换刻度：先化 z 再判带，定额条不进图。",
+          "en": "New window, new scale: convert to z before judging; quota stays out of the chart."
+        },
+        "coverHook": {
+          "zh": "三点全带内：z 刻度下的新窗",
+          "en": "Three points, all in band: the new window in z"
+        },
+        "question": {
+          "zh": "同一条控制图：换窗之后，打点、判带、记账各换什么？",
+          "en": "Same control chart: after the window swap, what changes in plotting, banding, and booking?"
+        },
+        "steps": [
+          {
+            "k": "gather",
+            "tagZh": "环一 · 打点",
+            "tagEn": "Link 1 · plot",
+            "capZh": "随机主干 2/4/3 → z −0.58/+0.58/0，全带内",
+            "capEn": "mainline 2/4/3 → z −0.58/+0.58/0, all in band",
+            "inZh": "286 条错配数",
+            "inEn": "mismatch count of 286",
+            "outZh": "z 点落 ±1σ 带",
+            "outEn": "z points inside ±1σ",
+            "tok": "5 分钟"
+          },
+          {
+            "k": "price",
+            "tagZh": "环二 · 分账",
+            "tagEn": "Link 2 · split books",
+            "capZh": "定额 6 条记「出现＋判分」，轮值 6 族点到 2 族",
+            "capEn": "6 quota cases log presence＋grade; roster calls 2 of 6 families",
+            "inZh": "定额条判分卷",
+            "inEn": "quota grading slips",
+            "outZh": "定额账两栏齐",
+            "outEn": "quota ledger, both fields",
+            "tok": "4 分钟"
+          },
+          {
+            "k": "write",
+            "tagZh": "环三 · 抄日志",
+            "tagEn": "Link 3 · copy the log",
+            "capZh": "差值读数＋定额两栏＋灰带计数，三行当天抄",
+            "capEn": "delta reading＋quota fields＋gray-band count, three lines same-day",
+            "inZh": "三环产出",
+            "inEn": "the three links' output",
+            "outZh": "守门席日志三行",
+            "outEn": "three gatekeeper log lines",
+            "tok": "5 分钟"
+          }
+        ],
+        "retry": {
+          "failZh": "✗ 定额条混进控制图：命中是排班输出，闸线刻度全乱",
+          "failEn": "✗ quota mixed into the chart: hits are roster output — the gate's scale breaks",
+          "okZh": "✓ 两本账分记：控制图只读流量，定额账只管覆盖",
+          "okEn": "✓ two books: the chart reads traffic, the quota ledger owns coverage"
+        },
+        "mergeZh": "打点、分账、抄日志——新窗一天的读数闭环，14 分钟",
+        "mergeEn": "Plot, split the books, copy the log — the new window's daily closed loop, 14 minutes",
+        "readoutZh": [
+          {
+            "num": "±1σ 带",
+            "cap": "z −0.58/+0.58/0 · 三点全带内"
+          },
+          {
+            "num": "9 未触",
+            "cap": "上闸线 z≈3.47 · 距离远"
+          },
+          {
+            "num": "14 分钟",
+            "cap": "三环合计 · 5＋4＋5"
+          }
+        ],
+        "readoutEn": [
+          {
+            "num": "±1σ band",
+            "cap": "z −0.58/+0.58/0 · three points in band"
+          },
+          {
+            "num": "9 untouched",
+            "cap": "upper gate z≈3.47 · far away"
+          },
+          {
+            "num": "14 min",
+            "cap": "three links total · 5＋4＋5"
+          }
+        ],
+        "note": {
+          "zh": "示意：第 80 天新窗判读的三环流水。环一打点：第 78–80 天随机主干错配数 2/4/3（300 条窗、286 条随机），逐个化 z＝(x−3)/1.73——−0.58、＋0.58、0，全落 ±1σ 带内；上闸线 9 折 z≈3.47，远未触及；带内不判决，单点出界先重测，连续 2 天出界才停发。环二分账：定额 6 条/天不进控制图——第 68 天投喂的 6 族老坑按修后风险轮值，今天点到 2 族、判分卷记「出现＋判分」两栏；混进图里，闸线刻度就失去「同一抽样规则」的前提。环三抄日志：差值读数、定额账两栏、灰带计数三行当天抄进守门席日志——第 84 天宣读的每一栏都溯到这里。成本账：三环 5＋4＋5＝14 分钟/天，五天窗累计 70 分钟＋0.9 美元新增判分；隔天补写的对照账：定额卷缺页，验收会当场追问。误读账：z＝0 不是「完美」，是「按预期水平出错」——预期错配 3 条/天本身就是第 72–77 天试跑定下来的可接受水平；「未见异常」与「够好」分属控制图与门表两份证据。",
+          "en": "Illustrative: day 80's three-link reading pipeline for the new window. Link one, plot: the mainline's mismatch counts 2/4/3 over days 78–80 (300-case window, 286 random) each convert to z=(x−3)/1.73 — −0.58, ＋0.58, 0, all inside ±1σ; the upper gate of 9 is z≈3.47, far untouched; in band means no verdict, a single breach re-tests first, two straight breaches fire the stop. Link two, split books: the 6 quota cases a day never enter the chart — day 68's six old-bug families rotate by post-fix risk, 2 called today, grading slips logging 'presence＋grade'; mixed into the chart, the gate loses its 'same sampling rule' premise. Link three, copy the log: delta reading, quota fields, gray-band count — three lines into the gatekeeper's log same-day; every column day 84 reads traces here. The cost bill: 5＋4＋5 = 14 minutes/day, 70 minutes＋$0.9 new grading over the five-day window; the late-write counter-bill: missing quota pages, acceptance asking on the spot. The misreading bill: z＝0 is not 'perfect' but 'erring exactly at the expected level' — the expected 3 mismatches/day is the acceptable level set by days 72–77; 'nothing unusual' and 'good enough' belong to the chart and the gate sheet, two different exhibits."
+        },
+        "viz": [
+          {
+            "chips": [
+              {
+                "tag": "打点 z 三点"
+              },
+              {
+                "tag": "→",
+                "alt": true
+              },
+              {
+                "tag": "分账定额两栏"
+              },
+              {
+                "tag": "→",
+                "alt": true
+              },
+              {
+                "tag": "抄日志三行"
+              },
+              {
+                "tag": "14 分钟闭环",
+                "merged": true
+              }
+            ],
+            "label": "三环互相校验：同一天的流水，当天对齐",
+            "en": "The links cross-check: one day's stream, aligned same-day"
+          },
+          {
+            "wide": true,
+            "bars": [
+              {
+                "tag": "当天三环 · 14 分钟",
+                "val": 9,
+                "cls": " materin-learn-viz__bar--en",
+                "txt": "5＋4＋5 · 卷面无洞"
+              },
+              {
+                "tag": "隔天补写 · 定额卷",
+                "val": 58,
+                "cls": "",
+                "txt": "抄串风险 · 验收当场追问"
+              },
+              {
+                "tag": "周五补算 · 五天数",
+                "val": 100,
+                "cls": "",
+                "txt": "中间出界无法追认 · 判据作废"
+              }
+            ],
+            "label": "治理开销当天付最便宜",
+            "en": "Governance is cheapest paid same-day"
+          },
+          {
+            "routes": [
+              {
+                "tag": "「三天带内，提前验收」",
+                "cls": "",
+                "verdict": "✗ 样本 15 点砍成 3",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "「z＝0，基本完美」",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "✗ 是按预期出错",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "「定额全对＝线很好」",
+                "cls": "",
+                "verdict": "✗ 只证明坑没复发",
+                "vcls": " materin-learn-viz__route-word--bad"
+              }
+            ],
+            "label": "控制图管变化，门表管水平——两份证据别偷换",
+            "en": "The chart watches change, the gate sheet watches level — never swap the exhibits"
+          },
+          {
+            "routes": [
+              {
+                "tag": "第 81–82 天 · 序列形态",
+                "cls": "",
+                "verdict": "5 点同侧＝查输入",
+                "vcls": ""
+              },
+              {
+                "tag": "第 83 天 · 停机检",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "15 点＋30 条定额对号",
+                "vcls": ""
+              },
+              {
+                "tag": "第 85 天 · RAG SLO",
+                "cls": "",
+                "verdict": "z 刻度原样带走",
+                "vcls": ""
+              }
+            ],
+            "label": "五点齐后看趋势：漂移不出界也能被抓",
+            "en": "Five points in, read the trend: drift gets caught without a breach"
+          }
+        ]
+      }
     }
   ]
 }
