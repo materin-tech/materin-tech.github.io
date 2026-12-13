@@ -18902,7 +18902,7 @@
           {
             "routes": [
               {
-                "tag": "「闸线 3×＝9，乘一下」",
+                "tag": "「闸线 3× 乘一下」",
                 "cls": "",
                 "verdict": "✗ mean 5 时差 3 条",
                 "vcls": " materin-learn-viz__route-word--bad"
@@ -19185,7 +19185,7 @@
           {
             "routes": [
               {
-                "tag": "「定额全是老坑＝自己出题」",
+                "tag": "「定额＝自己出题？」",
                 "cls": "",
                 "verdict": "✗ 尺子第 71 天已冻",
                 "vcls": " materin-learn-viz__route-word--bad"
