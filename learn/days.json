@@ -18949,6 +18949,289 @@
           }
         ]
       }
+    },
+    {
+      "n": 79,
+      "stage": 3,
+      "week": 12,
+      "tpl": "bench",
+      "date": "2026-12-12",
+      "title": {
+        "zh": "边界定额：老坑点名回访",
+        "en": "Edge quota: calling old bugs back"
+      },
+      "subtitle": {
+        "zh": "阶段三第三十课。纯随机下单个老坑五天零命中的概率约 51%——6 条定额把「等它自然出现」变成「每天必到」：三层名额怎么分、定额条怎么选、命中怎么记账。",
+        "en": "Stage 3, lesson thirty. Under pure random a single old bug has about 51% odds of zero hits in five days — the 6-case quota turns 'wait for it to show up' into 'it shows up daily': how the three slots split, how quota cases are picked, how hits are logged."
+      },
+      "sections": [
+        {
+          "h": {
+            "zh": "机制：为什么随机抽不到老坑",
+            "en": "Mechanism: why random misses old bugs"
+          },
+          "p": {
+            "zh": "定额的意思是「指定必到」，先算清楚没有它会怎样：分诊线 2,000 条里，修过的某类老坑自然占比约 0.3%——每天 6 条上下。纯随机抽 300 条，某条具体老坑被抽中的期望是 300×0.3%＝0.9 条，五天累计命中次数近似泊松 λ＝0.9×5＝4.5 的分布吗？不是——要按「该坑的单日命中数」算：日均 0.9 条时，单日零命中概率 e^−0.9≈0.41，连续五天全零＝0.41⁵≈0.011？错在这里：抽样的分母是「被抽中的 300 条里含该坑的数量」，日抽中率是 0.9/300×300？逐条摆清：该坑日出现 6 条，从 2,000 条随机抽 300 条，抽中率 15%，日均抽中 0.9 条，单日零命中概率 (1−0.15)^6≈0.38，连续五天全零＝0.38⁵≈0.008。还有一层更狠的：如果坑更窄、日现仅 1 条，抽中率还是 15%，单日零命中 0.85，五天全零＝0.85⁵≈0.44——近一半的五天窗里这个坑一次都不出现。定额 6 条把它变成必然：每天 6 条必进窗，零命中概率归零。",
+            "en": "A quota means 'named, guaranteed attendance' — first price what happens without it: among the triage line's 2,000 cases, a fixed old-bug family occurs naturally at about 0.3% — roughly 6 cases a day. Pure random draws 300 of 2,000 (15%): the family yields 0.9 expected hits a day, and the probability of zero hits on a single day is (1−0.15)^6≈0.38 — five straight empty days 0.38⁵≈0.008. But narrow the family to 1 case a day and the same 15% rate leaves a single-day zero at 0.85 — five days all-zero 0.85⁵≈0.44: in nearly half of five-day windows the bug never appears at all. A quota of 6 makes it certain: 6 named cases enter the window daily, and the zero-hit probability drops to 0."
+          },
+          "deep": {
+            "zh": "为什么「期望命中 0.9 条/天」听起来够用、实际上不够？因为期望是长跑平均，验收窗只有五天：0.9 条/天的期望背后是 38% 的单日空窗概率，五天窗的读数会在「0 条」和「4 条」之间大幅跳动——第 84 天宣读时你只能举着一个方差很大的数。定额把方差直接打到零：不是让它更可能出现，是让它必然出现。评测的纪律和值班一样：凡是「必须知道它今天怎样」的量，都不许交给运气。",
+            "en": "Why isn't '0.9 expected hits a day' enough when it sounds fine? Because expectation is a long-run average and the acceptance window is five days: behind the 0.9/day sits a 38% daily empty-window chance, and a five-day reading jumps wildly between 0 and 4 — at day 84 you'd be holding a number with huge variance. The quota drives variance to zero: it doesn't make the bug likelier, it makes it certain. Eval discipline matches on-call duty: anything you must know the state of today is never left to luck."
+          }
+        },
+        {
+          "h": {
+            "zh": "算一笔账：定额五天 30 条的账",
+            "en": "The math: 30 quota cases over five days"
+          },
+          "p": {
+            "zh": "先列分项再写总数。定额账（第 78–82 天）：6 条/天 × 5 天 ＝ 30 条，判分现金含在 0.18 美元/天里（300 条全量判分），人工核对 5 分钟/天 × 5 ＝ 25 分钟。命中读数：第 68 天投喂的边界族分 6 个坑位——回归集 203 条里属「已知修过」的 14 条族，按修后风险排 6 条/天轮值（每坑 2–3 天轮一次），五天覆盖全部 6 族至少 2 遍。对照账：纯随机五天里 6 族全被看见的概率＝每族五天全零概率的补——窄族（日现 1 条）单族 44% 全零，六族全被命中概率≈0.56⁶≈3%。也就是说不设定额，「五天窗看清老坑」这件事的把握只有 3%；30 条定额把把握买到 100%，代价 14 美元里的 2.1 美元（定额条判分占比）加 25 分钟人工。",
+            "en": "Itemize first, total last. The quota bill (days 78–82): 6 cases/day × 5 = 30 cases, grading cash inside $0.18/day (all 300 graded), quota checking 5 min/day × 5 = 25 minutes. The hit reading: day 68's fed edge family splits into 6 bug slots — of the regression set's 203 cases, 14 belong to 'known, fixed' families, ranked by post-fix risk into a 6/day rotation (each slot hits every 2–3 days), covering all 6 families at least twice in five days. The comparison bill: under pure random, the probability all 6 families get seen in five days is the complement of each family's five-day zero — narrow families (1 case/day) sit at 44% all-zero each, so ≈0.56⁶≈3%. Without a quota, 'see the old bugs clearly in five days' carries only 3% confidence; 30 quota cases buy it to 100% for $2.1 of the $14 (quota grading share) plus 25 minutes."
+          },
+          "deep": {
+            "zh": "为什么「3% 把握」这个数比 14 美元的增量更该写在预算里？因为不加定额的方案不是「省钱」，是把风险换了个科目：表面上五天只花 21−2.1＝18.9 美元，实际是把「第 84 天老坑复发没被看见」的概率从 0 抬回 97% 的补数之外——验收会一旦追问「边界族复检了吗」，没有定额记录的卷面当场缺页。把把握当预算写，才知道定额买的是哪一页卷面。",
+            "en": "Why does the '3% confidence' figure belong in the budget more than the $14 increment? Because skipping the quota doesn't save money — it moves the risk to another account: on paper five days cost 21−2.1 = $18.9, but the odds that 'old-bug recurrence goes unseen' rise accordingly — and when acceptance asks 'were edge families rechecked?', a volume without quota records is missing a page on the spot. Budget the confidence itself, and you know exactly which volume page the quota buys."
+          }
+        },
+        {
+          "h": {
+            "zh": "误区：定额是给好成绩开后门",
+            "en": "Misconception: a quota is a backdoor to good grades"
+          },
+          "p": {
+            "zh": "其一：「定额条都是修过的老坑，判分肯定好看——这不是自己出题自己考？」定额条进场时的身份是「监督对象」不是「送分题」：判分用第 71 天冻结的同一把尺，定额只保证「被看见」，不保证「被判对」。其二：「随机条被定额挤掉了 6 条，主干代表性受损」。300 条里 6 条占 2%——286 随机条对主干流量的估计误差变化小于抽样噪声本身；而换来的是窄族零命中概率从 44% 归零，这笔交换在两边都算得清。其三：「命中一次就万事大吉」。定额的读数记的是「出现＋判分」两栏，不是打卡：第 68 天修过的 C 族五天里两次命中、两次判分都在带内，才构成「修后稳定」的证据；只记「出现了」不记「判几分」，定额就退化成考勤表。其四：「等老坑自己回来比点名真实」。自然复现是真，但验收窗只有五天——44% 的窗里它根本不回来；「真实」但「看不到」的证据，等于没有。",
+            "en": "One: 'quota cases are fixed old bugs — grades will look good; isn't that writing your own exam?' A quota case enters as a supervised object, not a gift: grading uses day 71's frozen ruler, and the quota only guarantees being seen, never being judged right. Two: 'random loses 6 slots — mainline representation suffers.' 6 of 300 is 2% — the mainline estimate's error changes less than the sampling noise itself, and what it buys is a narrow family's zero-hit odds falling from 44% to 0; the trade prices clearly on both sides. Three: 'one hit and we're done.' The quota logs two fields — presence and grade — not attendance: family C fixed on day 68 must hit twice in five days and grade in band twice to count as 'stable after fix'; log only 'it showed up' and the quota degrades to a sign-in sheet. Four: 'letting the bug come back naturally is more authentic.' Natural recurrence is real, but the window is five days — in 44% of windows it never returns; evidence that is 'authentic but unseen' is no evidence."
+          },
+          "deep": {
+            "zh": "为什么「自己出题」的指控对定额不成立、对判分尺才成立？因为偏差的入口从来不在「谁进了考场」，在「谁改了尺子」：第 71 天冻结的判分脚本 hash 连定额条也一起锁——定额可以安排谁被测，安排不了测出多少分。反过来，如果有人以「定额都是老坑」为由给定额条单独换尺，那才是开后门。监督思路是把「选择权」和「度量权」拆给两套冻结机制，而不是怀疑任何一份名单。",
+            "en": "Why does 'writing your own exam' fail against the quota but hold against the ruler? Because bias never enters through who sits the exam — it enters through who changes the ruler: day 71's frozen grading hash locks quota cases too — a quota can schedule who gets tested, not what score comes out. Conversely, giving quota cases their own softer ruler 'because they're old bugs' — that is the real backdoor. The governance move is splitting 'selection' and 'measurement' between two frozen mechanisms, not suspecting any名单 of names."
+          }
+        },
+        {
+          "h": {
+            "zh": "延伸：三层抽法是通用形状",
+            "en": "Extension: three-layer sampling is a reusable shape"
+          },
+          "p": {
+            "zh": "定额不是这次迁移的特例，是一层通用形状：任何「低频但重要」的量都不该交给随机。第 80 天前三点判带读数会把定额条和随机条分开记——定额条命中数是确定的（6 条/天），控制图的打点只对随机主干打点（286 条的错配数），两本账不许混：混了闸线就失去刻度。第 83 天停机检对号时，30 条定额的判分卷单独成页。第 85 天 RAG 建库，三层抽法原样回收：评测集＝主干 query 随机＋已知坏例全量＋长尾领域定额——同一个名额表，第五个考场。再远一步：第 113 天阶段五讲认知，「确定性观测」是它的第一块积木——凡是重要的，必到；凡是必到的，必有账。",
+            "en": "The quota is not a one-off for this migration — it is a general shape: any 'low-frequency but important' quantity is never left to random. Day 80's first-three-point reading logs quota and random separately — quota hits are certain (6/day), and the control chart plots only the random mainline (mismatches among 286); the two books never mix or the gate loses its scale. Day 83's stop-check files the 30 quota grades as their own page. Day 85's RAG build recycles the shape verbatim: eval set = mainline queries random＋known bad cases full＋long-tail domain quota — the same slot sheet, fifth exam room. Further: day 113's stage five on cognition builds on 'deterministic observation' as its first block — what matters, attends; what attends, has a ledger."
+          },
+          "deep": {
+            "zh": "为什么定额条不计入控制图打点？因为控制图监控的是「日常流量的错配率」——它的刻度建立在「每个点都是同一抽样规则的产物」上；定额条是点名进场的，命中与否不反映流量健康，混进去等于往血压计里掺运动后的心率。观测工具的刻度纯净性和覆盖的完整性是两件事：定额管覆盖，控制图管刻度，各管各的账。",
+            "en": "Why don't quota cases enter the control chart? Because the chart monitors 'the daily traffic's mismatch rate' — its scale assumes every point is the product of the same sampling rule; quota cases enter by name, so their hits say nothing about traffic health — mixing them in is like adding post-exercise heart rate into a resting BP cuff. A measuring tool's scale purity and coverage completeness are two different jobs: the quota owns coverage, the chart owns scale, and each keeps its own ledger."
+          }
+        }
+      ],
+      "action": {
+        "h": {
+          "zh": "动手（15 分钟）",
+          "en": "Hands-on (15 min)"
+        },
+        "p": {
+          "zh": "给你的评测集做一次「低频清点」：① 列出三类低频但重要的量——修过的老坑、已知灰区、长尾场景，各算一遍「纯随机五天全零概率」。（提示：日现 1 条的族，15% 抽样率下五天全零＝0.85⁵≈44%。）② 给每类设一个定额名额并写明轮值：几条/天、每坑几天轮一次、五天覆盖几遍。（提示：名额表是排班表——「必到」要落到天。）③ 把定额账和随机账拆成两本：定额记「出现＋判分」两栏，随机条进控制图。（提示：混账等于往血压计里掺运动心率——刻度和覆盖各管各的。）",
+          "en": "Run a 'low-frequency census' on your eval set: (1) list three kinds of low-frequency-but-important quantities — fixed old bugs, known gray zones, long-tail scenes — and compute each's 'pure-random five-day all-zero probability'. (Hint: a family appearing once a day sits at 0.85⁵≈44% under a 15% sampling rate.) (2) Set a quota slot per class and write the rotation: how many a day, how often each slot turns, how many full passes in five days. (Hint: a slot sheet is a duty roster — 'guaranteed attendance' must land on days.) (3) Split quota and random into two books: quota logs 'presence＋grade', random feeds the control chart. (Hint: mixing books is post-exercise heart rate in a BP cuff — scale and coverage keep separate ledgers.)"
+        }
+      },
+      "takeaway": {
+        "zh": "低频但重要的量不交给随机：日现 1 条的族在 15% 抽样下五天全零概率 44%，六族全被看见只有 3%——6 条/天定额把把握买到 100%，代价 2.1 美元＋25 分钟；定额管覆盖，控制图管刻度，两本账。",
+        "en": "Never leave low-frequency-but-important quantities to random: a once-a-day family sits at 44% five-day all-zero under 15% sampling, all 6 families seen only ≈3% — a 6/day quota buys 100% confidence for $2.1＋25 minutes; the quota owns coverage, the chart owns scale."
+      },
+      "anim": {
+        "tpl": "bench",
+        "hook": {
+          "zh": "期望 0.9 条/天不等于看得见——44% 的五天窗里，老坑一次都不出现。",
+          "en": "0.9 expected hits a day isn't seeing it — in 44% of five-day windows, the old bug never shows."
+        },
+        "coverHook": {
+          "zh": "44% 的五天窗：老坑零出现",
+          "en": "44% of five-day windows: zero old bugs"
+        },
+        "models": [
+          {
+            "k": "random",
+            "name": {
+              "zh": "纯随机抽 300",
+              "en": "Pure random, 300"
+            }
+          },
+          {
+            "k": "quota",
+            "name": {
+              "zh": "分层＋6 条定额",
+              "en": "Stratified＋6 quota"
+            }
+          },
+          {
+            "k": "full",
+            "name": {
+              "zh": "全量 2,000（对照）",
+              "en": "All 2,000 (reference)"
+            }
+          }
+        ],
+        "recipes": [
+          {
+            "k": "bare",
+            "tag": {
+              "zh": "配方 A · 纯随机：交给运气",
+              "en": "Recipe A · pure random: leave it to luck"
+            },
+            "scores": [
+              62,
+              71,
+              55
+            ]
+          },
+          {
+            "k": "gate",
+            "tag": {
+              "zh": "配方 B · 分层定额：必到必记",
+              "en": "Recipe B · stratified quota: certain and logged"
+            },
+            "scores": [
+              88,
+              97,
+              96
+            ]
+          }
+        ],
+        "readoutZh": {
+          "recipe": {
+            "num": "44%",
+            "cap": "窄族五天全零 · 15% 抽样率"
+          },
+          "flip": {
+            "num": "3%",
+            "cap": "纯随机六族全被看见的概率"
+          },
+          "noise": {
+            "num": "2.1 美元",
+            "cap": "定额条判分占比 ＋ 25 分钟人工"
+          }
+        },
+        "readoutEn": {
+          "recipe": {
+            "num": "44%",
+            "cap": "narrow family five-day all-zero · 15% sampling"
+          },
+          "flip": {
+            "num": "3%",
+            "cap": "pure random's odds of seeing all six families"
+          },
+          "noise": {
+            "num": "$2.1",
+            "cap": "quota grading share ＋ 25 min labor"
+          }
+        },
+        "verdictZh": "同一张抽样单：随机看运气，定额看排班——低频但重要的量，必到；必到的，必有账。",
+        "verdictEn": "Same sampling sheet: random leans on luck, quota leans on the roster — what's low-frequency but important attends; what attends, has a ledger.",
+        "note": {
+          "zh": "示意：第 79 天三种抽样法对「看清老坑」这门考试的成绩（0–100，越高代表五天窗里的证据越完整）。纯随机抽 300（配方 A）：主干错法有代表性（62）；窄族老坑单日零命中 0.85、五天全零 0.85⁵≈44%（71，平均分尚可但方差极大）；六族全被看见概率仅 ≈3%（55）——「平均能看见」和「必然看见」差一个数量级。分层＋6 条定额（配方 B）：主干 286 条代表性几乎无损（88）；6 族轮值五天全覆盖至少 2 遍、零命中归零（97）；定额判分记「出现＋判分」两栏、命中账完整（96）。全量 2,000 作对照：证据最全（配方 B 的 96 上限就是它定标的），但现金 1.4→9.3 美元/天——对照的意义是标出「300 条＋定额」离全量有多近、比全量省多少。判分尺全场统一：第 71 天冻结的判分脚本 hash 连定额条一起锁——定额安排谁被测，安排不了测出多少分。",
+          "en": "Illustrative: day 79's three sampling methods graded on the 'see the old bugs clearly' exam (0–100, higher = more complete evidence in the five-day window). Pure random 300 (Recipe A): mainline error modes well represented (62); narrow-family old bugs sit at 0.85 daily zero-hit, 0.85⁵≈44% five-day all-zero (71 — a decent average with enormous variance); all six families seen ≈3% (55) — 'usually seen' and 'certainly seen' are an order of magnitude apart. Stratified＋6 quota (Recipe B): mainline 286 loses almost no representation (88); six families rotate, fully covered at least twice in five days, zero-hits driven to 0 (97); quota grades log 'presence＋grade', the hit ledger complete (96). All 2,000 as reference: the most complete evidence (Recipe B's 96 is calibrated to it), but cash runs $1.4→$9.3/day — the reference marks how close '300＋quota' lands to full coverage, and how much cheaper it stays. One ruler throughout: day 71's frozen grading hash locks quota cases too — a quota schedules who gets tested, never the score."
+        },
+        "viz": [
+          {
+            "chips": [
+              {
+                "tag": "日现 1 条族"
+              },
+              {
+                "tag": "→",
+                "alt": true
+              },
+              {
+                "tag": "抽中率 15%"
+              },
+              {
+                "tag": "→",
+                "alt": true
+              },
+              {
+                "tag": "单日零命中 0.85"
+              },
+              {
+                "tag": "五天全零 44%",
+                "merged": true
+              }
+            ],
+            "label": "期望 0.9 条/天是长跑平均，五天窗只认方差",
+            "en": "0.9 expected hits/day is a long-run mean; a five-day window only knows variance"
+          },
+          {
+            "wide": true,
+            "bars": [
+              {
+                "tag": "定额五天 · 30 条",
+                "val": 14,
+                "cls": " materin-learn-viz__bar--en",
+                "txt": "判分 2.1 美元 · 人工 25 分钟"
+              },
+              {
+                "tag": "全量对照 · 2,000 条/天",
+                "val": 100,
+                "cls": "",
+                "txt": "9.3 美元/天 · 证据最全最贵"
+              },
+              {
+                "tag": "纯随机 · 六族把握",
+                "val": 3,
+                "cls": "",
+                "txt": "≈3% 全被看见 · 近乎开盲盒"
+              }
+            ],
+            "label": "2.1 美元把「看清老坑」的把握买到 100%",
+            "en": "$2.1 buys 'see the old bugs clearly' up to 100%"
+          },
+          {
+            "routes": [
+              {
+                "tag": "「定额全是老坑＝自己出题」",
+                "cls": "",
+                "verdict": "✗ 尺子第 71 天已冻",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "「挤掉 6 条随机伤了主干」",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "✗ 2% 换零命中",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "「等老坑自己回来才真实」",
+                "cls": "",
+                "verdict": "✗ 44% 的窗它不回来",
+                "vcls": " materin-learn-viz__route-word--bad"
+              }
+            ],
+            "label": "偏差的入口在尺子，不在名单",
+            "en": "Bias enters through the ruler, not the roster"
+          },
+          {
+            "routes": [
+              {
+                "tag": "第 80 天 · 前三点判带",
+                "cls": "",
+                "verdict": "定额条不进控制图",
+                "vcls": ""
+              },
+              {
+                "tag": "第 83 天 · 停机检",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "30 条定额卷单独成页",
+                "vcls": ""
+              },
+              {
+                "tag": "第 85 天 · RAG 评测集",
+                "cls": "",
+                "verdict": "三层名额表原样回收",
+                "vcls": ""
+              }
+            ],
+            "label": "定额管覆盖，控制图管刻度",
+            "en": "The quota owns coverage, the chart owns scale"
+          }
+        ]
+      }
     }
   ]
 }
