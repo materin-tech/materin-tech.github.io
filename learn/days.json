@@ -19514,6 +19514,288 @@
           }
         ]
       }
+    },
+    {
+      "n": 81,
+      "stage": 3,
+      "week": 12,
+      "tpl": "bench",
+      "date": "2026-12-14",
+      "title": {
+        "zh": "形态信号：同侧计数查输入",
+        "en": "Shape signals: three same-side points check inputs first"
+      },
+      "subtitle": {
+        "zh": "阶段三第三十二课。新窗第四天：主干错配 2 条、z＝−0.58——三个读数全在中线同一侧，连续 3 点同侧触发「查输入」，第一嫌疑是灰带条组成变化；漂移不出界也能被抓。",
+        "en": "Stage 3, lesson thirty-two. Day four of the new window: mainline mismatch 2, z=−0.58 — all three readings sit on one side of center, and three consecutive same-side points trigger 'check the inputs', prime suspect a changed gray-band mix; drift gets caught without a breach."
+      },
+      "sections": [
+        {
+          "h": {
+            "zh": "机制：同侧计数怎么数",
+            "en": "Mechanism: how same-side counting works"
+          },
+          "p": {
+            "zh": "新窗第四天，控制图第四个点落下：今天主干错配 2 条，z＝(2−3)/1.73＝−0.58。四个点排开——78 天 2 条、79 天 4 条、80 天 3 条、81 天 2 条，z 为 −0.58、＋0.58、0、−0.58，全部带内。但多了一层读法：连续计数——78、80、81 三点都在中线同侧（≤3），79 天被 +0.58 打断后重新起数，今天又是第 2 连同侧。第 80 天定下的形态判据：连续 5 点同侧＝漂移信号，连续 6 点单调＝趋势警报；信号不判判决、触发的是「查输入」——今天 3 连还没到线，正好用来把「怎么数」练熟：同侧是相对中线 3 比，不是相对带边比；断点（跨中线）重置计数；数的是随机主干，定额条与灰带条都不进这个计数。",
+            "en": "Day four of the new window, the fourth point lands: today's mainline mismatch is 2, z=(2−3)/1.73=−0.58. The four points line up — days 78–81: 2/4/3/2 mismatches, z of −0.58, ＋0.58, 0, −0.58, all in band. But there's a second layer of reading: consecutive counting — days 78, 80, 81 sit on one side of center (≤3); day 79 broke the run, the count restarted, and today makes 2 in a row again. Day 80's shape criteria: 5 consecutive same-side points = drift signal, 6 monotonic = trend alarm; a shape signal never issues a verdict — it triggers 'check the inputs'. Three isn't at the line yet, which makes today the day to drill the counting: same-side compares against the center (3), not the band edge; a cross-center point resets the count; only the random mainline counts — quota and gray-band cases stay out."
+          },
+          "deep": {
+            "zh": "为什么同侧计数比单点闸线更早报警？因为漂移的形状是「整体重心挪了，单点还在带内」：如果真实错配率从 3 缓爬到 3.5，z 每天只有 +0.29——单点读数 z≤1 永远「未见异常」，但 8 天里有 7 天在中线上方，「连续 5 点同侧」在第 5 天就举牌。数学上这不是拍脑袋：过程真的没变时，单点落在中线一侧的概率是 50%，连 5 个同侧的概率约 3%（0.5⁵≈3.1%）——按 0.3% 的单点误报预算，3% 有点贵，所以形态信号配的动作是「查输入」（便宜），不是「停发」（贵）；真正的停发仍留给单点出界和连续 2 天出界。",
+            "en": "Why does same-side counting fire earlier than the single-point gate? Because drift's shape is 'the whole center of gravity moved while every point stays in band': if the true mismatch rate creeps from 3 to 3.5, each day's z is only +0.29 — single-point readings stay 'nothing unusual' at z≤1 forever, yet 7 of 8 days sit above center, and '5 consecutive same-side' raises a flag on day 5. The math isn't hand-waving: for an unchanged process, a single point lands on either side with probability 50%, so 5 straight same-side points happen about 3% of the time (0.5⁵≈3.1%) — against a 0.3% single-point false-alarm budget, 3% is pricey, which is why the shape signal's action is 'check inputs' (cheap), not 'stop the line' (expensive); stopping stays reserved for a single breach and two straight breaches."
+          }
+        },
+        {
+          "h": {
+            "zh": "算一笔账：三档占比谁先响",
+            "en": "The math: when gray-band mismatches start adding up"
+          },
+          "p": {
+            "zh": "先列分项再写总数。今天 z＝−0.58 本身无事，但「查输入」要练在没触发时——拿灰带条当第一嫌疑做一次桌面演练：灰带 8 条/天按第 73 天口径来自第 74 天预案行一的判分灰区，8 条里若新错法占了 2 条（边界措辞类），主干随机抽到这类条的概率随其占比线性走——若这类条从全流的 1% 涨到 3%，主干期望错配从 3 条/天爬到约 3＋286×0.02≈8.7 条/天？不——错配率 8% 只对灰带成立，主干错配基线 3 条/天对应全流 1%；占比涨到 3% 时主干期望约 286×3%×(3/100×8/8)——正确算法：主干错配率＝全体错配率×抽样占比，3% 占比下期望 286×0.03×1≈8.6 条？此路不通，老老实实按条件概率算：主干样本 286 条，错配期望＝286×P(错配|随机条)。P 目前＝3/286≈1.05%；若边界措辞类把 P 抬到 2.1%，期望错配翻倍到 6 条/天，z＝(6−3)/1.73≈＋1.73，带内但贴上带边；再抬到 3%，期望 8.6 条，z≈＋3.2 出界。三档账：1%→3 条（今天）、2.1%→6 条（5 点同侧先响）、3%→8.6 条（闸线后响）——形态信号比闸线早 1–2 天抓到同一个漂移。",
+            "en": "Itemize first, total last. Today's z=−0.58 is fine on its own, but 'check the inputs' drills best before it fires — take the gray band as prime suspect in a desk exercise: the 8 gray cases/day come from plan row one's grading gray zone (day 73's sampling, day 74's plan). If 2 of the 8 are a new error mode (boundary-wording class), the mainline's chance of drawing such a case scales with its share — walk the share in three steps, honestly, by conditional probability: the mainline sample is 286 cases with expected mismatch = 286×P(mismatch|random case). P today is 3/286≈1.05%; if the new class lifts P to 2.1%, expected mismatch doubles to 6/day, z=(6−3)/1.73≈＋1.73 — in band but hugging the upper edge; at 3%, expected 8.6/day, z≈＋3.2 — out. Three tiers: 1%→3 cases (today), 2.1%→6 (same-side signal fires first), 3%→8.6 (the gate fires later). The shape signal catches the same drift 1–2 days before the gate does."
+          },
+          "deep": {
+            "zh": "为什么「查输入」先查灰带而不是先查模型？因为漂移传播有方向：模型权重当天不变（冻结 hash，第 71 天考卷），会动的只有进窗的东西——流量构成、灰带占比、判分尺歧义登记。第 79 天定额回访已经证明「老坑不复发」，今天的嫌疑清单排序就是：① 灰带 8 条的新错法占比（判分日志逐条看）② 流量构成突变（分诊线分类计数对照昨天）③ 判分歧义单日新增（第 72 天登记表）。三处都是当天可查、零判分成本的输入侧读数——先查输入不是保守，是把 1.05%→3% 这类占比变化在它变成 z＝＋3.2 之前截住。",
+            "en": "Why does 'check inputs' start at the gray band, not the model? Because drift propagates in a direction: the model's weights don't move day to day (hash frozen, day 71's exam), so only what enters the window can move — traffic mix, gray-band share, grader ambiguity. Day 79's quota visits already proved the old bugs aren't recurring, so today's suspect list ranks: (1) the gray band's new-error-class share (read the grading log case by case), (2) a sudden traffic-mix shift (compare triage class counts with yesterday), (3) single-day new grader ambiguity (day 72's register). All three are same-day, zero-grading-cost input readings — checking inputs isn't conservatism, it's intercepting a 1.05%→3% share drift before it becomes z=＋3.2."
+          }
+        },
+        {
+          "h": {
+            "zh": "误区：形态信号一响就停线",
+            "en": "Misconception: a shape signal means stop the line"
+          },
+          "p": {
+            "zh": "其一：「都 3 连同侧了，先停发一天保险」。停发是第 74 天预案行二的动作，触发线写的是差值闸线（新窗 9），形态信号不在预案里——把「查输入」擅自升级成「停发」，一次误报的成本是 150 分钟人工兜底（行二口径），而形态信号本身有约 3% 的随机误报率，停线停三次就有一次是白停。其二：「5 点同侧＝质量在变差」。同侧只说「重心偏了」，不指方向——灰带占比涨会让点往上偏，流量构成里易错类占比跌会让点往下偏（今天 z＝−0.58 的向下连侧就可能只是易错流量变少）；漂移要先定方向再定嫌疑。其三：「计数被 79 天的 +0.58 打断了，所以这周永远数不到 5」。打断正是计数的正确行为：79 天那点在中线上方，说明那天的读数被另一股力拉过——计数重置不是丢信息，是承认「这段序列不是一段漂移」。其四：「同侧计数不用管样本量」。286 条的窗里错配期望 3 条，读数本身就是小样本——连侧信号只能当「去查」的哨，不能当「确证」的证据；确证靠输入侧三处的直接读数。",
+            "en": "One: 'three same-side in a row — pause dispatching to be safe.' Stopping is plan row two's action with its trigger written as the delta gate (9 in the new window); shape signals aren't in the plan — upgrading 'check inputs' to 'stop' on your own costs 150 minutes of fallback labor per false alarm (row two's rate), and shape signals false-alarm about 3% of the time: stop three times, one is wasted. Two: '5 same-side = quality is getting worse.' Same-side says only 'the center moved', not the direction — a rising gray-band share pushes points up, a shrinking error-prone share in traffic pulls them down (today's z=−0.58 downward run might just be fewer error-prone cases); name the direction before naming the suspect. Three: 'day 79's +0.58 broke the count, so we can never reach 5 this week.' The break is the counting working correctly: day 79 sat above center because another force pulled that day — resetting isn't losing information, it's admitting 'this stretch isn't one drift'. Four: 'same-side counting ignores sample size.' With an expected 3 mismatches in a 286-case window, the reading itself is small-sample — a same-side run is a whistle that says 'go look', never confirmation; confirmation comes from direct readings at the three input points."
+          },
+          "deep": {
+            "zh": "为什么形态信号和单点闸线的误报预算差 10 倍还敢用？因为两级的「后续动作成本」也差一个量级：单点出界后的动作是重测＋可能停发（贵，所以 0.3% 预算），形态信号后的动作是翻三份输入侧日志（几乎免费，3% 预算可以接受）。告警系统的设计规律是「预算随动作成本走」：动作越贵，触发线越保守。把这套两级探测器搬回自己的监控——便宜的动作用灵敏的哨，贵的动作用保守的闸——而不是拿同一个阈值同时当哨和闸。",
+            "en": "Why run a shape signal with a 10× larger false-alarm budget than the gate? Because the follow-up costs also differ by an order of magnitude: a single breach leads to re-testing and possibly stopping (expensive — hence the 0.3% budget), while a shape signal leads to skimming three input logs (nearly free — 3% is fine). The design rule for alarm systems: budgets follow action costs — the costlier the action, the more conservative the trigger. Carry the two-gear detector back to your own monitoring: sensitive whistles for cheap actions, conservative gates for expensive ones — never one threshold serving as both."
+          }
+        },
+        {
+          "h": {
+            "zh": "延伸：明天第五点定生死，后天停机检",
+            "en": "Extension: tomorrow's fifth point decides, then the stop-check"
+          },
+          "p": {
+            "zh": "明天（第 82 天）是新窗打点的最后一天：若明天读数仍在同侧，5 点凑齐＝漂移信号正式成立，第 82 天的功课从「打点」变「查输入＋把三处读数写进日志」；若明天跨中线（读数 ≥3.5），序列清零，五天窗以「全带内、无形态信号」收卷——两种结局都是合格卷面，区别只在于第 83 天停机检多带不带一份输入侧排查记录。第 83 天停机检四件套照第 80 天清单对号：考卷 hash、15 个点、30 条定额卷、三行预案。第 84 天验收会按第 49 天格式分项宣读，控制图卷要回答三句：单点有无出界、形态信号有无成立、成立的话输入侧查了什么改了什么。第 85 天阶段四开讲 RAG，控制图跟过去——检索延迟、答案忠实度同样有「缓漂移不触闸」的形态问题，同侧计数原样带走。",
+            "en": "Tomorrow (day 82) is the new window's last plotting day: if tomorrow's reading stays same-side, 5 points complete = the drift signal formally fires, and day 82's homework turns from 'plot' to 'check inputs＋write the three readings into the log'; if tomorrow crosses center (≥3.5), the count resets and the five-day window closes as 'all in band, no shape signal' — both endings are passing volumes, differing only in whether day 83's stop-check carries an extra input-side sweep record. Day 83's stop-check matches the four pieces from day 80's list: exam hash, 15 points, 30 quota grades, three plan rows. Day 84's acceptance reads per category in day 49's format, and the chart's volume must answer three sentences: any single breach, did a shape signal fire, and if so what did the input sweep find and change. Day 85 opens stage four on RAG, and the chart walks in — retrieval latency and answer faithfulness have the same 'slow drift never touches the gate' problem, same-side counting carried over unchanged."
+          },
+          "deep": {
+            "zh": "为什么验收会要问「查了什么、改了什么」而不只要信号记录？因为形态信号的完整闭环是「哨响→排查→处置→留痕」四步，缺最后一步，信号就退化成噪音发生器：每次响都查、查完不记，下次同侧信号响起时没有基线可比（上次查过什么？占比后来降没降？）。第 84 天宣读的卷面价值不在「我们装了探测器」，在「探测器响过、我们按动作清单走过、占比读数落回了 1% 附近」——可复算的处置记录才是形态信号和「看着有点不对劲」的区别。",
+            "en": "Why must acceptance ask 'what did you check and change', not just see the signal record? Because a shape signal's full loop is whistle→sweep→disposition→record — drop the last step and the signal degrades into a noise generator: every run gets skimmed, nothing gets written, and the next same-side run has no baseline to compare against (what did we check last time? did the share come back down?). Day 84's volume earns its value not from 'we installed a detector' but from 'the detector fired, we walked the action list, and the share reading settled back near 1%' — a re-computable disposition record is what separates a shape signal from 'something felt off'."
+          }
+        }
+      ],
+      "action": {
+        "h": {
+          "zh": "动手（15 分钟）",
+          "en": "Hands-on (15 min)"
+        },
+        "p": {
+          "zh": "给你的监控指标装一台「两级探测器」：① 给已有阈值的指标补一层形态哨：写出「连续几点同侧」的计数规则和跨中线重置条件。（提示：同侧相对中线数，不相对阈值线数；跨线即重置。）② 给哨配一个便宜动作：哨响后先翻哪三份日志、各回答什么问题。（提示：哨误报约 3%——动作要便宜到可以每天白翻。）③ 演练条件概率账：把你怀疑的输入占比抬 1 倍和 2 倍，算期望与 z，标出哨先响还是闸先响。（提示：期望＝样本量×P(命中|单条)，z＝(期望−中线)/σ。）",
+          "en": "Fit a 'two-gear detector' onto one of your monitors: (1) add a shape whistle over an existing threshold — write the same-side/monotonic counting rule and the cross-center reset condition. (Hint: count against the center, not the threshold line; crossing resets.) (2) Give the whistle a cheap action: which three logs do you skim first and what question does each answer. (Hint: the whistle false-alarms ~3% — the action must be cheap enough to skim daily for nothing.) (3) Drill one conditional-probability bill: double and triple a suspect input's share, compute the metric's expectation and z at each step, and mark whether the whistle or the gate fires first. (Hint: expectation = sample size × P(hit|one case), z = (expectation − center)/σ; when the share doubles, the whistle usually raises its flag first.)"
+        }
+      },
+      "takeaway": {
+        "zh": "第四点 z＝−0.58，全带内但 3 连同侧——形态信号数的是「重心偏没偏」：连续 5 点同侧＝查输入，方向先定嫌疑（灰带占比涨向上、易错流量减向下）；哨便宜闸贵，动作成本定误报预算。",
+        "en": "The fourth point reads z=−0.58 — in band but 3 same-side in a row: a shape signal counts whether the center of gravity moved; 5 consecutive same-side = check inputs, direction names the suspect (gray-band share up, error-prone traffic down); whistles are cheap, gates are dear — action cost sets the false-alarm budget."
+      },
+      "anim": {
+        "tpl": "bench",
+        "hook": {
+          "zh": "带内之外多一层读法：数同侧——漂移不出界也能被抓。",
+          "en": "One reading beyond the band: count same-side runs — drift gets caught without a breach."
+        },
+        "coverHook": {
+          "zh": "全带内，但这周已 3 连同侧",
+          "en": "All in band — yet 3 same-side this week"
+        },
+        "models": [
+          {
+            "k": "gate",
+            "name": {
+              "zh": "单点闸线：灵敏于突变",
+              "en": "Single-point gate: catches jumps"
+            }
+          },
+          {
+            "k": "shape",
+            "name": {
+              "zh": "形态哨：灵敏于缓变",
+              "en": "Shape whistle: catches creeps"
+            }
+          },
+          {
+            "k": "book",
+            "name": {
+              "zh": "输入侧三处：确证在哪",
+              "en": "Input trio: where it's confirmed"
+            }
+          }
+        ],
+        "recipes": [
+          {
+            "k": "today",
+            "tag": {
+              "zh": "配方 A · 第 81 天读数：2 条 → z＝−0.58",
+              "en": "Recipe A · day 81 reading: 2 cases → z=−0.58"
+            },
+            "scores": [
+              31,
+              35,
+              21
+            ]
+          },
+          {
+            "k": "drift",
+            "tag": {
+              "zh": "配方 B · 占比抬到 2.1%：期望 6 条 → z≈＋1.7",
+              "en": "Recipe B · share to 2.1%: expected 6 → z≈＋1.7"
+            },
+            "scores": [
+              97,
+              71,
+              58
+            ]
+          }
+        ],
+        "readoutZh": {
+          "recipe": {
+            "num": "z＝−0.58",
+            "cap": "第 4 点 · 带内且同侧第 3 连中第 2"
+          },
+          "flip": {
+            "num": "3%",
+            "cap": "纯过程下 5 点同侧的概率"
+          },
+          "noise": {
+            "num": "＋1.7 天",
+            "cap": "形态哨早于闸线的预警期"
+          }
+        },
+        "readoutEn": {
+          "recipe": {
+            "num": "z=−0.58",
+            "cap": "4th point · in band, 2nd of a fresh same-side run"
+          },
+          "flip": {
+            "num": "3%",
+            "cap": "odds of 5 same-side under an unchanged process"
+          },
+          "noise": {
+            "num": "＋1.7 days",
+            "cap": "whistle's head start over the gate"
+          }
+        },
+        "verdictZh": "同一份漂移，两级探测器各管一段：闸线抓单点突变，形态哨抓重心缓移——哨响查输入，闸响才停发。",
+        "verdictEn": "One drift, two gears: the gate catches single-point jumps, the whistle catches a moving center — whistle means check inputs, gate means stop.",
+        "note": {
+          "zh": "示意：第 81 天形态信号桌演。配方 A（今天的真实读数）：主干错配 2 条，z＝(2−3)/1.73＝−0.58，带内；同侧计数——78、80、81 三点在 ⩽3 一侧，79 天跨中线重置，今天是新一连的第 2 点；按 0.5⁵≈3.1% 的随机连侧率，3 连还不到举牌线（5 连才响）。配方 B（桌面演练）：若灰带里边界措辞类新错法把 P(错配|随机条) 从 1.05% 抬到 2.1%，主干期望错配 3→6 条/天，z≈＋1.73 带内贴上沿——闸线（9，z≈3.47）未响，但 5 点同侧的形态哨已举牌：漂移平均早 1.7 天被哨抓到。占比再抬到 3% 时期望 8.6 条、z≈＋3.2，闸线才接管。哨的动作是查输入三处（灰带新错法占比→流量构成→判分歧义），闸的动作才是停发（150 分钟兜底）。误报账：形态哨约 3%、单点闸 0.3%——预算差 10 倍，因为后续动作成本差一个量级（翻日志几乎免费，停发 150 分钟）。两本账都写在守门席日志同一页。",
+          "en": "Illustrative: day 81's shape-signal desk drill. Recipe A (today's real reading): mainline mismatch 2, z=(2−3)/1.73=−0.58, in band; same-side counting — days 78, 80, 81 sit on the ⩽3 side, day 79 crossed center and reset the run, today is point 2 of the fresh run; at a 0.5⁵≈3.1% random same-side rate, 3 in a row stays below the flag line (5 fires). Recipe B (desk drill): if the gray band's boundary-wording class lifts P(mismatch|random case) from 1.05% to 2.1%, expected mainline mismatch goes 3→6/day, z≈＋1.73 — in band, hugging the upper edge; the gate (9, z≈3.47) stays silent while the 5-same-side whistle raises its flag: drift is caught ~1.7 days earlier by the whistle. At a 3% share the expectation hits 8.6/day, z≈＋3.2, and the gate takes over. The whistle's action is the input sweep (gray-band new-class share→traffic mix→grader ambiguity); only the gate's action is stopping (150 minutes of fallback). False-alarm bill: whistle ~3%, single-point gate 0.3% — a 10× budget gap because follow-up costs differ by an order of magnitude (skimming logs is nearly free; stopping costs 150 minutes). Both bills live on the same gatekeeper log page."
+        },
+        "viz": [
+          {
+            "chips": [
+              {
+                "tag": "D78 z−0.58 ↓",
+                "alt": false
+              },
+              {
+                "tag": "D79 +0.58 ↑",
+                "alt": true
+              },
+              {
+                "tag": "D80 0 中线",
+                "alt": false
+              },
+              {
+                "tag": "D81 −0.58 ↓",
+                "alt": false
+              },
+              {
+                "tag": "同侧 3 连（5 连才响）",
+                "merged": true
+              }
+            ],
+            "label": "同侧相对中线数：跨线即重置，断连不算丢",
+            "en": "Same-side counts against center: crossing resets — day 79's break loses nothing"
+          },
+          {
+            "wide": true,
+            "bars": [
+              {
+                "tag": "1% · 今天",
+                "val": 35,
+                "cls": " materin-learn-viz__bar--en",
+                "txt": "期望 3 条 · z＝−0.58 带内"
+              },
+              {
+                "tag": "2.1% · 哨先响",
+                "val": 67,
+                "cls": "",
+                "txt": "期望 6 条 · z≈＋1.7 带内贴沿"
+              },
+              {
+                "tag": "3% · 闸才响",
+                "val": 93,
+                "cls": "",
+                "txt": "期望 8.6 条 · z≈＋3.2 出界"
+              }
+            ],
+            "label": "占比三档：形态哨比闸线早 1–2 天举牌",
+            "en": "One drift: the whistle flags it 1–2 days before the gate"
+          },
+          {
+            "routes": [
+              {
+                "tag": "「3 连同侧先停发」",
+                "cls": "",
+                "verdict": "✗ 白停 150 分钟",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "「5 点同侧＝在变差」",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "✗ 只说重心偏了",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "「哨响先查输入」",
+                "cls": "",
+                "verdict": "✓ 三处日志当天可翻",
+                "vcls": " materin-learn-viz__route-word--ok"
+              }
+            ],
+            "label": "哨响查输入，闸响才停发——动作跟着预算走",
+            "en": "Whistle: check inputs. Gate: stop. Actions follow budgets"
+          },
+          {
+            "routes": [
+              {
+                "tag": "第 82 天 · 第五点",
+                "cls": "",
+                "verdict": "同侧则哨正式成立",
+                "vcls": ""
+              },
+              {
+                "tag": "第 83 天 · 停机检",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "多带排查记录",
+                "vcls": ""
+              },
+              {
+                "tag": "第 85 天 · RAG SLO",
+                "cls": "",
+                "verdict": "同侧计数带走",
+                "vcls": " materin-learn-viz__route-word--ok"
+              }
+            ],
+            "label": "明天第五点定剧本：成立查输入，跨线清零收卷",
+            "en": "Tomorrow's fifth point picks the script: fire the sweep, or reset and close clean"
+          }
+        ]
+      }
     }
   ]
 }
