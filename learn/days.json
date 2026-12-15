@@ -19796,6 +19796,317 @@
           }
         ]
       }
-    }
+    },
+    {
+      "n": 82,
+      "stage": 3,
+      "week": 12,
+      "tpl": "think",
+      "date": "2026-12-15",
+      "title": {
+        "zh": "漂移抓到了：五点同侧成立",
+        "en": "Drift caught: the five-point run fires"
+      },
+      "subtitle": {
+        "zh": "阶段三第三十三课。新窗第五天：今天错配 2 条、z＝−0.58，五个点凑齐连续同侧——漂移信号正式成立，启动输入侧排查；灰带占比读数 2.4%，怀疑坐实，漂移在出界前被截住。",
+        "en": "Stage 3, lesson thirty-three. Day five of the new window: 2 mismatches, z=−0.58 — five consecutive same-side points complete, the drift signal formally fires, and the input sweep starts; the gray-band share reads 2.4%, the suspicion lands, and drift is intercepted before any breach."
+      },
+      "sections": [
+        {
+          "h": {
+            "zh": "机制：哨响之后查什么",
+            "en": "Mechanism: what the sweep checks after the whistle"
+          },
+          "p": {
+            "zh": "新窗第五天，最后一点落定：主干错配 2 条，z＝(2−3)/1.73＝−0.58。五天读数 2/4/3/2/2，z 为 −0.58、＋0.58、0、−0.58、−0.58——78、80、81、82 四点在中线下侧连续，加上昨天同侧第 2 连，同侧计数到 5，第 80 天写下的形态判据正式触发：漂移信号成立。注意判决逻辑的分工：信号不判「质量变差」，只判「重心挪了」——z 全带内、且方向向下（错配变少），说明是易错流量在退潮而不是模型变坏。哨响后的动作按第 81 天排好的清单走「查输入」：① 灰带 8 条逐条翻判分日志，数边界措辞类占几条；② 分诊线分类计数对照昨天，看易错类占比动没动；③ 第 72 天歧义登记表查单日新增。三处都是输入侧读数——今天实测：灰带占比 2.4%（从 1% 爬上来）、流量构成没变、歧义零新增，第一嫌疑坐实。",
+            "en": "Day five of the new window, the last point lands: mainline mismatch 2, z=(2−3)/1.73=−0.58. The five days read 2/4/3/2/2, z of −0.58, ＋0.58, 0, −0.58, −0.58 — days 78, 80, 81, 82 run same-side below center, and with yesterday's second consecutive point the count reaches 5: day 80's shape criterion formally fires, drift signal confirmed. Mind the division of labor in the verdict: the signal never says 'quality got worse', only 'the center moved' — z stayed in band and the direction is downward (fewer mismatches), which reads as error-prone traffic ebbing, not a model decaying. The whistle's action follows day 81's list, 'check inputs': (1) skim all 8 gray-band grading logs, count the boundary-wording class; (2) compare triage class counts with yesterday — did the error-prone share move; (3) check day 72's ambiguity register for new entries. All three are input-side readings — today's actual sweep: gray-band share 2.4% (up from 1%), traffic mix unchanged, zero new ambiguities — the prime suspect lands."
+          },
+          "deep": {
+            "zh": "为什么信号成立后第一动作是「抄读数」而不是「改东西」？因为形态信号只有 3% 精度的形状语言：它说「重心挪了」，但挪多少、往哪挪、是不是两个力互相抵消的净值，都要靠输入侧的直接读数回答。今天的过程正好演示了这个次序：哨响 → 排查三处 → 灰带占比 2.4% 这个数落地 → 才轮到「改」。跳过排查直接调判分尺，等于拿着一张模糊的地图修路——如果 2.4% 其实是歧义登记漏记造成的假象，改判分尺就是把对的工具拆了。告警系统的纪律是：哨只授权「去读」，读完的直接读数才授权「去改」。",
+            "en": "Why is the first action after the signal 'copy the readings', not 'change something'? Because a shape signal speaks shape at only 3% resolution: it says 'the center moved', but how far, which way, and whether it's the net of two opposing forces — those are questions for direct input-side readings. Today's sequence demonstrates the order exactly: whistle → sweep three places → the 2.4% gray-band share lands → only then 'change'. Skipping the sweep and re-tuning the grader means repairing a road with a blurry map — if 2.4% were an artifact of a missed ambiguity entry, retuning would dismantle a correct tool. The discipline: a whistle authorizes 'go read'; only the readings authorize 'go change'."
+          }
+        },
+        {
+          "h": {
+            "zh": "为什么这样设计：闹了白闹",
+            "en": "Why design it this way: no wasted alarms"
+          },
+          "p": {
+            "zh": "第 81 天的桌面演练已经算过账：边界措辞类占比从 1% 抬到 2.1% 时主干期望错配 6 条/天、z≈＋1.73——带内，闸线不响。今天的实测恰好是那个剧本的低配版：占比 2.4%、方向向下（易错流量退潮），单点读数五天里最高 z 只有 ±0.58，离上闸线 9 折 z≈3.47 差整整 3 个 σ。如果只装单点闸线，这场漂移从头到尾无声——五天全是「未见异常」，而灰带占比已经翻倍还多。形态哨的价值就在这里被坐实：它不依赖「单点出界」这种显性事故，它盯着序列的形状，占比从 1% 到 2.4% 的缓爬在第 5 天就被举牌。这就是为什么监控要两级：闸线抓突变，哨抓缓变；今天哨响了、闸线全程沉默，正是教科书场景。",
+            "en": "Day 81's desk exercise already priced the script: at a 2.1% boundary-wording share, mainline expected mismatch is 6/day, z≈＋1.73 — in band, the gate stays silent. Today's actual reading is that script's low-drama version: share 2.4%, direction downward (error-prone traffic ebbing), the highest single-point z across five days only ±0.58 — a full 3σ from the upper gate's z≈3.47. Running only the single-point gate, this drift passes in total silence — five days of 'nothing unusual' while the gray-band share more than doubles. The shape whistle's value lands exactly here: it doesn't wait for an overt breach, it watches the sequence's shape, and a 1%→2.4% creep gets flagged on day 5. This is why monitors run two gears: gates catch jumps, whistles catch creeps; today the whistle fired while the gate stayed silent the whole time — the textbook scenario."
+          },
+          "deep": {
+            "zh": "为什么占比翻倍却不该立刻panic？因为要分清「变化的两端」：输入端的占比变化（灰带条变多了）和输出端的质量变化（模型错得更多了）是两回事。今天 2.4% 是输入端变化——灰带条占全流比例涨了，主干随机抽到难条的配额自然水涨船高；模型本身第 71 天考卷 hash 没变、输出分布没证据变坏。如果看到「错配占比」四个字就当成质量事故去回滚模型，代价是 150 分钟人工兜底加一次无意义的风险暴露。排查清单的排序（灰带→流量→歧义）本质上是把「变化发生在哪一端」从猜测变成读数：三处读数齐了，变化的位置、大小、方向全部有数，处置才有靶子。",
+            "en": "Why not panic at a doubled share? Because the two ends of a change must be told apart: an input-end shift (more gray-band cases entering) and an output-end shift (the model erring more) are different animals. Today's 2.4% is input-end — the gray band's share of total flow rose, so the mainline's random draw of hard cases rises with it; the model's day-71 exam hash is unchanged and its output distribution shows no evidence of decay. Reading 'mismatch share' as a quality incident and rolling back the model costs 150 minutes of fallback plus a pointless risk exposure. The sweep's ordering (gray band → traffic → ambiguity) turns 'where did the change happen' from a guess into readings: with all three in hand, position, size, and direction of the change are all known, and the fix has a target."
+          }
+        },
+        {
+          "h": {
+            "zh": "算一笔账：哨响前后成本对照",
+            "en": "The math: costs with and without the whistle"
+          },
+          "p": {
+            "zh": "先列分项再写总数。有哨的场景（今天实际走的）：形态哨误报预算 3%，本次是真信号不计误报；排查成本＝翻 8 条灰带判分日志约 10 分钟＋对照分诊计数 5 分钟＋查歧义登记 2 分钟≈17 分钟人工；处置＝把灰带抽样从每天 8 条抬到 12 条，新增判分 4 条×0.03 美元≈0.12 美元/天，判分尺暂不动；合计当天 17 分钟＋0.12 美元，五天窗额外合计约 0.6 美元。没哨的场景（反事实）：占比 2.4% 静默爬两周，第 93 天附近按 3% 档期望错配 8.6 条、z≈＋3.2 出界——触发单点停发，预案行二 150 分钟人工兜底＋停发当天积压回流；更贵的隐性账：出界后排查还是同一个三处清单，只是晚了两周、带着 12 天的坏数据。两本账一比：哨＋17 分钟换「提前 11 天知道」，停发晚到省下的就是 150 分钟＋积压。",
+            "en": "Itemize first, total last. With the whistle (today's actual path): false-alarm budget 3%, this one's a true signal so no waste; sweep cost = skim 8 gray-band logs ≈10 min＋compare triage counts 5 min＋check the register 2 min ≈17 minutes of labor; disposition = raise gray-band sampling from 8 to 12 cases/day, +4×$0.03≈$0.12/day of new grading, grader untouched; day total 17 minutes＋$0.12, about $0.6 extra across the five-day window. Without the whistle (counterfactual): the 2.4% share creeps silently for two weeks; near day 93 the 3% tier's expected 8.6 mismatches puts z≈＋3.2 — out of band, single-point stop fires, plan row two's 150 minutes of fallback＋a backlog surge on the paused day; the hidden bill: the sweep runs over the same three places, just two weeks late and dragging 12 days of bad data. Compare the books: whistle＋17 minutes buys 'know 11 days earlier'; the late stop costs 150 minutes＋backlog."
+          },
+          "deep": {
+            "zh": "为什么「处置」选加抽样而不是调判分尺？因为处置要打到变化的根源端：2.4% 的占比是「进窗的东西变了」，判分尺本身没被证伪（歧义登记零新增）。加抽样是把探测器的采样率对准嫌疑源头——灰带条从 8 条到 12 条，边界措辞类的样本量涨 50%，下周的同侧/出界读数对它的覆盖就密 50%；调判分尺则是在没定位歧义的情况下改工具，改完连「有没有效」都量不出来。处置的对账原则：每一分钱花在「让下周五天的读数更可判」上——抽样加密度直接服务这个目标，改尺子服务的是想象中的问题。",
+            "en": "Why does the disposition raise sampling instead of retuning the grader? Because the fix must land at the root end of the change: the 2.4% share means 'what enters the window changed', and the grader itself stands un-falsified (zero new ambiguity entries). Raising sampling points the detector at the suspect source — 8 to 12 gray-band cases lifts the boundary-wording class's sample size 50%, so next week's same-side and breach readings cover it 50% denser; retuning the grader modifies a tool whose fault was never located, and afterwards you can't even measure whether the change worked. The accounting rule for dispositions: every cent buys 'next week's five days become more judgeable' — denser sampling serves that directly; retuning serves an imagined problem."
+          }
+        },
+        {
+          "h": {
+            "zh": "误区：哨响等于质量事故",
+            "en": "Misconception: a fired whistle means a quality incident"
+          },
+          "p": {
+            "zh": "其一：「信号成立了，先回滚上一版模型」。今天方向向下（错配变少）、模型 hash 冻结、歧义零新增——三处读数没有一个指向模型；「重心挪了」的正确处置是把探测对准挪动的那一端（灰带抽样加倍），不是推倒重来。其二：「2.4% 比 1% 翻倍还多，必须今天修到位」。占比翻倍的真实语义是「易错类变多了」，不是「模型变差了」——加抽样是为下周把数看清楚，不是修任何东西；把「看清楚」和「修到位」混成一步，是排查阶段最常见的过度反应。其三：「哨响了说明 3% 误报率这次应验了，下次是不是该忽略哨」。误报和真信号的区分靠读数不靠手感：这次哨响后 17 分钟就拿到了 2.4% 的直接读数，信号被坐实——忽略哨的系统等于拆掉唯一能抓缓变的探测器，两周后的 z＝＋3.2 会用 150 分钟人工兜底来补课。其四：「五点同侧成立了，控制图这五天白打了」。这五天打点恰恰是信号的原材料——没有每天的 z 点，就没有「连续」可数；控制图的全部价值都兑现在哨响的这一刻。",
+            "en": "One: 'the signal fired — roll back to the previous model now.' Direction is downward (fewer mismatches), the model hash is frozen, ambiguities show zero new entries — none of the three readings points at the model; 'the center moved' correctly means aiming the detector at the end that moved (doubling gray-band sampling), not tearing it all down. Two: '2.4% more than doubled from 1% — fix it fully today.' A doubled share means 'the error-prone class grew', not 'the model decayed' — raising sampling is for seeing next week's numbers clearly, not for repairing anything; fusing 'see it clearly' with 'fix it fully' is the sweep phase's most common overreaction. Three: 'the whistle fired, so the 3% false-alarm rate came true — maybe ignore it next time.' Telling true signals from false ones is done by readings, not feel: this whistle earned a direct 2.4% reading in 17 minutes — a whistle you ignore is the only creep-catcher you had, and two weeks later z=＋3.2 bills you 150 minutes of fallback. Four: 'the run completed, so the five days of plotting were wasted.' Those five days are the signal's raw material — without daily z points there is no 'consecutive' to count; the chart's entire value redeems the moment the whistle fires."
+          },
+          "deep": {
+            "zh": "为什么「方向向下也是信号」值得专门立一条？因为直觉把告警和「变坏」绑死了：漂移信号的字面定义只是「过程重心系统性挪动」，方向可以是质量变差（占比涨、错配爬升）也可以是流量结构变好（易错类退潮）。今天恰好是后者——但流量变好同样是「需要理解的输入侧事件」：灰带占比为什么涨？分诊规则改了？上游产品改版送来一批新边界 case？把「变好的漂移」也走完整闭环（哨响→排查→读数→留痕），下次方向向上的信号响起时，团队对「读数优先于反应」的肌肉记忆才立得住；只对坏信号走流程，流程就永远在慌乱中执行。",
+            "en": "Why deserve a dedicated rule for 'a downward run is still a signal'? Because intuition welds alarms to 'things got worse': a drift signal's literal definition is only 'the process center moved systematically' — the direction can be quality decaying (share up, mismatches climbing) or traffic structure improving (error-prone cases ebbing). Today is the latter — but a favorable drift is still an input-side event that needs understanding: why did the gray band's share rise? Did triage rules change? Did an upstream redesign ship a batch of new boundary cases? Walking the full loop for favorable drifts too (whistle→sweep→readings→record) is what builds the team's 'readings before reactions' muscle for when the direction flips upward; run the process only for bad signals, and every real alarm gets executed in panic."
+          }
+        },
+        {
+          "h": {
+            "zh": "延伸：第 83 天停机检带着两份新证据",
+            "en": "Extension: day 83's stop-check carries two new exhibits"
+          },
+          "p": {
+            "zh": "第 83 天停机检四件套照第 80 天清单走（考卷 hash、15 个点、30 条定额卷、三行预案），但今年多带两份第 82 天新产生的证据：一份是输入侧排查记录（三处读数：灰带 2.4%、流量没动、歧义零新增＋处置「抽样 8→12」）；一份是加倍后的灰带判分卷首日样本。第 84 天验收会按第 49 天格式分项宣读，控制图卷的三问这次都有答案：单点无出界；形态信号成立一次；成立后的排查、读数、处置全部留痕可复算。第 85 天阶段四开讲 RAG——检索延迟的周漂移、答案忠实度的缓爬升，全都是「单点永远在带内、只有形状会招供」的同类问题，两级探测器原样带走；灰带抽样加倍这件事本身就是第 79 天「按修后风险轮值」的活用：风险高的族多排班。",
+            "en": "Day 83's stop-check walks day 80's four-piece list (exam hash, 15 points, 30 quota grades, three plan rows), plus two new exhibits born today: an input-side sweep record (three readings — gray band 2.4%, traffic unchanged, zero new ambiguities＋the disposition 'sampling 8→12'), and the first-day sample of the doubled gray-band grading slips. Day 84's acceptance reads per category in day 49's format, and the chart's three questions all have answers this time: no single breach; one shape signal fired; and its sweep, readings, and disposition are all on record and re-computable. Day 85 opens stage four on RAG — weekly drift in retrieval latency, slow climbs in answer faithfulness are the same species of 'single points forever in band, only shape confesses'; the two-gear detector carries over whole, and doubling the gray-band sampling is itself day 79's post-fix-risk rotation put to work: riskier families get more roster slots."
+          },
+          "deep": {
+            "zh": "为什么停机检要收「排查记录」而不只收「处置结果」？因为阶段三 84 天攒下来的方法论浓缩成一句话：可复算性是治理和玄学的分界线。排查记录里每一步都是「读了什么、读到几、下一步指向哪」——第 84 天宣读时任何人都能按同一路径重算出 2.4% 这个数；只交处置结果（「我们把抽样加倍了」），验收会既无法验证处置的必要性，也无法在下一次哨响时比较「这次的读数和上次差多少」。留痕不是行政负担，是让下一次探测站在这一次的肩膀上——第 85 天 RAG 阶段的第一张控制图，基线就该从这些记录里抄。",
+            "en": "Why must the stop-check collect the sweep record, not just the outcome? Because stage three's 84 days distill into one sentence: re-computability is the line between governance and vibes. Every step in a sweep record says 'what was read, what number came back, where that points next' — on day 84 anyone can re-walk the path and re-derive 2.4%; hand over only the outcome ('we doubled sampling') and acceptance can neither verify the disposition was necessary nor compare 'this signal's readings against the last one's' when the next whistle fires. Records aren't paperwork — they let the next detection stand on this one's shoulders; stage four's first RAG control chart should copy its baseline straight out of these records."
+          }
+        }
+      ],
+      "action": {
+        "h": {
+          "zh": "动手（15 分钟）",
+          "en": "Hands-on (15 min)"
+        },
+        "p": {
+          "zh": "给你的监控指标做一次「哨响演习」：① 假设形态哨已触发（连续 5 点同侧），写出你的三处输入侧排查清单——每处写「翻哪份数据、数哪个数、几算坐实」。（提示：清单按「变化可能发生在哪一端」排序，输入端在前。）② 给每处读数定「坐实线」：读到多少算嫌疑成立、读到多少算排除。（提示：坐实线要写数字区间，不能写「明显偏高」这种手感词。）③ 写处置决策表：坐实后改什么、排除后查哪、三处全排除又怎么办。（提示：全排除时哨的误报账要认——记录「本次为误报」本身也是留痕。）",
+          "en": "Run a 'whistle drill' on one of your monitors: (1) assume the shape whistle has fired (5 same-side in a row) — write your three-place input sweep list, each place stating 'which data to skim, which number to count, and what counts as confirmed'. (Hint: order the list by 'which end could the change live on', input end first.) (2) Give each reading a confirmation line: what number confirms the suspect, what number clears it. (Hint: confirmation lines are numeric ranges — never 'looks high', which is a feel, not a reading.) (3) Write the disposition table: suspect confirmed → change what; suspect cleared → check where; all three cleared → then what. (Hint: when all three clear, own the false-alarm bill — recording 'this one was a false alarm' is itself part of the record.)"
+        }
+      },
+      "takeaway": {
+        "zh": "第 5 点 z＝−0.58，五点同侧成立——哨响只授权「去读」：三处输入侧读数（灰带 2.4%、流量没动、歧义零新增）坐实嫌疑，处置打到根源端（灰带抽样 8→12）而不是推倒重来；方向向下也是信号，漂移出界前 11 天就被截住。",
+        "en": "The fifth point reads z=−0.58 — the five-point run fires: a whistle only authorizes 'go read'; three input-side readings (gray band 2.4%, traffic unchanged, zero new ambiguities) confirm the suspect, and the disposition lands at the root end (gray-band sampling 8→12) instead of tearing it down; a downward run is still a signal — drift intercepted 11 days before any breach."
+      },
+      "anim": {
+        "tpl": "think",
+        "hook": {
+          "zh": "五个点凑齐，闸线全程沉默——缓漂移在出界前 11 天被截住。",
+          "en": "Five points complete, the gate silent the whole time — creep intercepted 11 days before any breach."
+        },
+        "coverHook": {
+          "zh": "五天读数全带内，哨先响了",
+          "en": "All five days in band — yet the whistle fired"
+        },
+        "question": {
+          "zh": "五点同侧成立之后：查什么、读到几算坐实、改哪里？",
+          "en": "After the five-point run fires: what to check, what number confirms it, what to change?"
+        },
+        "fastTagZh": "单看今天 · z＝−0.58 带内",
+        "fastTagEn": "today alone · z=−0.58, in band",
+        "fastTokens": [
+          "单点：2 条，带内",
+          "→ 未见异常"
+        ],
+        "fastVerdictZh": "✗ 只看单点：五天全静默",
+        "fastVerdictEn": "✗ single points only: five silent days",
+        "thinkTagZh": "连点成形 · 五天读数排开",
+        "thinkTagEn": "points in sequence · five days lined up",
+        "thinkTokens": [
+          {
+            "w": "78天 −0.58"
+          },
+          {
+            "w": "79天 ＋0.58"
+          },
+          {
+            "w": "80天 0"
+          },
+          {
+            "w": "81天 −0.58"
+          },
+          {
+            "w": "82天 −0.58",
+            "bad": true
+          },
+          {
+            "w": "回溯：数同侧连续"
+          },
+          {
+            "w": "78·80·81·82 同侧",
+            "bad": true
+          },
+          {
+            "w": "重数：含81共5连",
+            "bad": true
+          },
+          {
+            "w": "哨响：漂移成立",
+            "ans": true
+          }
+        ],
+        "slowVerdictZh": "✓ 输入侧坐实：灰带 2.4%",
+        "slowVerdictEn": "✓ input sweep confirms: gray band 2.4%",
+        "readoutZh": {
+          "fast": {
+            "num": "±0.58",
+            "cap": "单点 z 峰值 · 离闸 3σ"
+          },
+          "think": {
+            "num": "1%→2.4%",
+            "cap": "灰带占比 · 缓爬 5 天"
+          },
+          "aime": {
+            "num": "17分钟",
+            "cap": "排查＋0.12 美元/天"
+          }
+        },
+        "readoutEn": {
+          "fast": {
+            "num": "±0.58",
+            "cap": "peak single-point z · 3σ off the gate"
+          },
+          "think": {
+            "num": "1%→2.4%",
+            "cap": "gray-band share · 5-day creep"
+          },
+          "aime": {
+            "num": "17 min",
+            "cap": "sweep＋$0.12/day"
+          }
+        },
+        "note": {
+          "zh": "形态信号说「重心挪了」，读数说「挪的是哪一端」：哨响后 17 分钟拿到三处直接读数，灰带占比 2.4% 坐实第一嫌疑——处置把灰带抽样从 8 条抬到 12 条，判分尺不动。漂移照旧会走到出界，但这次它在第 5 天就被举牌，而不是第 93 天用 150 分钟人工兜底来补课。控制图管变化、门表管水平、排查记录管「为什么敢这么改」——三份证据在第 84 天验收会上各答一问。",
+          "en": "The shape signal says 'the center moved'; the readings say 'which end moved': 17 minutes after the whistle, three direct readings land and the 2.4% gray-band share confirms the prime suspect — the disposition lifts gray-band sampling from 8 to 12 cases, the grader untouched. The drift would still reach a breach eventually, but this time it gets flagged on day 5 instead of billing 150 minutes of fallback near day 93. The chart watches change, the gate sheet watches level, and the sweep record owns 'why this change was safe' — three exhibits, three questions at day 84's acceptance."
+        },
+        "viz": [
+          {
+            "routes": [
+              {
+                "tag": "只看单点：五天全带内",
+                "cls": "",
+                "verdict": "✗ 全程沉默",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "连点成形：数同侧连续",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "✓ 第 5 点哨响",
+                "vcls": ""
+              }
+            ],
+            "label": "哨只说「重心挪了」，读数定哪一端",
+            "en": "The whistle says the center moved; readings say which end"
+          },
+          {
+            "wide": true,
+            "bars": [
+              {
+                "tag": "单点 z 峰值 ±0.58",
+                "val": 3,
+                "cls": "",
+                "txt": "离闸线 3σ · 全静默"
+              },
+              {
+                "tag": "灰带占比 1%→2.4%",
+                "val": 100,
+                "cls": "",
+                "txt": "翻倍还多 · 闸线无感"
+              },
+              {
+                "tag": "形态哨：第 5 天举牌",
+                "val": 20,
+                "cls": " materin-learn-viz__bar--en",
+                "txt": "缓爬即被抓"
+              }
+            ],
+            "label": "闸线抓突变，哨抓缓变——今天哨先响",
+            "en": "Gates catch jumps, whistles catch creeps — today the whistle led"
+          },
+          {
+            "wide": true,
+            "bars": [
+              {
+                "tag": "有哨：排查＋加倍抽样",
+                "val": 12,
+                "cls": " materin-learn-viz__bar--en",
+                "txt": "17 分钟＋0.12 美元/天"
+              },
+              {
+                "tag": "没哨：拖到 z＝＋3.2",
+                "val": 100,
+                "cls": "",
+                "txt": "150 分钟兜底＋积压回流"
+              },
+              {
+                "tag": "省下：提前 11 天知道",
+                "val": 30,
+                "cls": "",
+                "txt": "停发根本没发生"
+              }
+            ],
+            "label": "哨响当天 17 分钟，换 150 分钟不用付",
+            "en": "17 minutes on whistle day spares a 150-minute fallback"
+          },
+          {
+            "routes": [
+              {
+                "tag": "哨响＝质量事故？",
+                "cls": "",
+                "verdict": "✗ 先读再判",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "2.4% 今天修到位",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "✗ 先看清再改",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "误报多了拆掉哨",
+                "cls": "",
+                "verdict": "✗ 拆哨两周后停发",
+                "vcls": " materin-learn-viz__route-word--bad"
+              }
+            ],
+            "label": "方向向下也是信号：变好的漂移也走闭环",
+            "en": "A downward run is still a signal — favorable drifts walk the loop too"
+          },
+          {
+            "routes": [
+              {
+                "tag": "第 83 天 · 停机检",
+                "cls": "",
+                "verdict": "带两份新证据",
+                "vcls": ""
+              },
+              {
+                "tag": "第 84 天 · 验收会",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "三问全部有答",
+                "vcls": ""
+              },
+              {
+                "tag": "第 85 天 · RAG 开讲",
+                "cls": "",
+                "verdict": "两级哨闸带走",
+                "vcls": ""
+              }
+            ],
+            "label": "排查记录可复算：下一次探测站上这一次",
+            "en": "Re-computable records: the next detection stands on this one"
+          }
+        ]
+        }
+        }
   ]
 }

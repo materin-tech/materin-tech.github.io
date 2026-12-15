@@ -340,6 +340,11 @@
 .materin-learn-viz__route-row--think .materin-learn-viz__route-word { min-width: 0; font-size: 21px; font-weight: 600; line-height: 1.4; }
 .materin-learn-viz__route-word--ok { border-color: var(--materin-ok-border); background: var(--materin-ok-soft); color: var(--materin-ok); }
 .materin-learn-viz__route-word--bad { border-color: var(--materin-warn-border); background: var(--materin-warn-soft); color: var(--materin-warn); }
+/* vcls 判决语义落到徽章（D82 抓到）：渲染器把 vcls（route-word--bad/--ok）拼在
+   route-dot 上，而 dot 基类规则在后、从不生效——179 处判决徽章全站落在强调色。
+   在 dot 上用属性选择器接住这两个已注册变体，✗ 走 warn、✓ 走 ok，中性判决保持强调色 */
+.materin-learn-viz__route-dot[class*="route-word--bad"] { border-color: var(--materin-warn-border); background: var(--materin-warn-soft); color: var(--materin-warn); }
+.materin-learn-viz__route-dot[class*="route-word--ok"] { border-color: var(--materin-ok-border); background: var(--materin-ok-soft); color: var(--materin-ok); }
 /* spec 第 0 页对照行：判决胶囊不折行、不吃余量 */
 .materin-learn-viz__route-row .materin-learn-viz__route-dot { flex: 0 0 auto; white-space: nowrap; }
 /* scale（第 25 天）route 行：叙述标签一行放下，防孤字折行（D25/D19 同坑） */
