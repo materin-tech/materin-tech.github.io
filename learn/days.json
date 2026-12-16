@@ -20200,8 +20200,8 @@
           "en": "Hands-on (15 min)"
         },
         "p": {
-            "zh": "给你的上线做一次「四件套预演」：① 列出你的四件——脚本 hash、每日读数序列、点名台账、预案文本。（提示：四件分别答「工具动没动」「过程留没留痕」「要害盯没盯」「出事接不接」。）② 每件写一行核对句式：和哪个冻结版本比、比到什么精度。（提示：写不出「逐字」的，多半还没冻结版本——先补冻结。）③ 预演失败分支：挑最可能对不上的一件，写当晚补救清单——补的是转录还是新读数？（提示：只能补转录；要补新读数，漏的不是抄写，是机制。）",
-            "en": "Run a 'four-piece rehearsal' on your last launch: (1) list your four pieces — script hash, the daily reading series, the revisit ledger, the plan text. (Hint: they answer 'was the tool touched', 'did the process leave traces', 'are vitals watched', 'can incidents be caught'.) (2) Write one check sentence per piece: which frozen version, and at what precision. (Hint: no 'word-for-word' means no frozen version yet — freeze first.) (3) Rehearse the failure branch: pick the piece likeliest to mismatch, write tonight's repair list — transcription or new readings? (Hint: only transcriptions; needing new readings means the hole is in the mechanism.)"
+          "zh": "给你的上线做一次「四件套预演」：① 列出你的四件——脚本 hash、每日读数序列、点名台账、预案文本。（提示：四件分别答「工具动没动」「过程留没留痕」「要害盯没盯」「出事接不接」。）② 每件写一行核对句式：和哪个冻结版本比、比到什么精度。（提示：写不出「逐字」的，多半还没冻结版本——先补冻结。）③ 预演失败分支：挑最可能对不上的一件，写当晚补救清单——补的是转录还是新读数？（提示：只能补转录；要补新读数，漏的不是抄写，是机制。）",
+          "en": "Run a 'four-piece rehearsal' on your last launch: (1) list your four pieces — script hash, the daily reading series, the revisit ledger, the plan text. (Hint: they answer 'was the tool touched', 'did the process leave traces', 'are vitals watched', 'can incidents be caught'.) (2) Write one check sentence per piece: which frozen version, and at what precision. (Hint: no 'word-for-word' means no frozen version yet — freeze first.) (3) Rehearse the failure branch: pick the piece likeliest to mismatch, write tonight's repair list — transcription or new readings? (Hint: only transcriptions; needing new readings means the hole is in the mechanism.)"
         }
       },
       "takeaway": {
@@ -20401,6 +20401,30 @@
             ],
             "label": "封卷之后：阶段三只剩一次宣读",
             "en": "After sealing: stage three has one reading left"
+          },
+          {
+            "routes": [
+              {
+                "tag": "考卷 hash 冻结",
+                "cls": "",
+                "verdict": "第 71 天冻结",
+                "vcls": ""
+              },
+              {
+                "tag": "判分脚本重冻",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "第 77 天重冻",
+                "vcls": ""
+              },
+              {
+                "tag": "今晚卷面封卷",
+                "cls": "",
+                "verdict": "宣读不再变",
+                "vcls": ""
+              }
+            ],
+            "label": "证据的价值在冻结：三次冻结都在宣读之前",
+            "en": "Evidence's value is being frozen: all three freezes precede the reading"
           }
         ]
       }
