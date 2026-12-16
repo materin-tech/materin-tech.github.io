@@ -20355,6 +20355,37 @@
             "en": "Checked a day early: an incident demotes to a maintenance item"
           },
           {
+            "chips": [
+              {
+                "tag": "hash 2′"
+              },
+              {
+                "tag": "→",
+                "alt": true
+              },
+              {
+                "tag": "15 点 15′"
+              },
+              {
+                "tag": "→",
+                "alt": true
+              },
+              {
+                "tag": "30 卷 10′"
+              },
+              {
+                "tag": "→",
+                "alt": true
+              },
+              {
+                "tag": "预案 3′＋封卷 10′",
+                "merged": true
+              }
+            ],
+            "label": "先列分项再写总数：40 分钟＝2＋15＋10＋3＋10，新增现金 0 美元",
+            "en": "Itemize first: 40 min = 2＋15＋10＋3＋10, $0 new cash"
+          },
+          {
             "routes": [
               {
                 "tag": "「对上了，明天免开会」",
@@ -20365,7 +20396,7 @@
               {
                 "tag": "「hash 一致，卷面没问题」",
                 "cls": " materin-learn-viz__route-row--think",
-                "verdict": "✗ hash 只锁脚本一件",
+                "verdict": "✗ hash 只锁一件",
                 "vcls": " materin-learn-viz__route-word--bad"
               },
               {
@@ -20401,30 +20432,6 @@
             ],
             "label": "封卷之后：阶段三只剩一次宣读",
             "en": "After sealing: stage three has one reading left"
-          },
-          {
-            "routes": [
-              {
-                "tag": "考卷 hash 冻结",
-                "cls": "",
-                "verdict": "第 71 天冻结",
-                "vcls": ""
-              },
-              {
-                "tag": "判分脚本重冻",
-                "cls": " materin-learn-viz__route-row--think",
-                "verdict": "第 77 天重冻",
-                "vcls": ""
-              },
-              {
-                "tag": "今晚卷面封卷",
-                "cls": "",
-                "verdict": "宣读不再变",
-                "vcls": ""
-              }
-            ],
-            "label": "证据的价值在冻结：三次冻结都在宣读之前",
-            "en": "Evidence's value is being frozen: all three freezes precede the reading"
           }
         ]
       }
