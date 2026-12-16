@@ -20106,7 +20106,304 @@
             "en": "Re-computable records: the next detection stands on this one"
           }
         ]
+      }
+    },
+    {
+      "n": 83,
+      "stage": 3,
+      "week": 12,
+      "tpl": "bench",
+      "date": "2026-12-16",
+      "title": {
+        "zh": "停机检：四件套对号",
+        "en": "Stop-check: matching the four pieces"
+      },
+      "subtitle": {
+        "zh": "阶段三第三十四课。今天不打新点、不判新案：停机检对号四件套——考卷 hash、15 个点、30 条定额卷、三行预案，外加第 82 天留下的两份新证据；对得上就封卷，对不上当场追因。",
+        "en": "Stage 3, lesson thirty-four. Today plots no new point and grades no new case: the stop-check matches the four-piece list — exam hash, 15 points, 30 quota slips, three plan rows — plus the two new exhibits day 82 left behind; everything matches, the volume seals; anything doesn't, the cause hunt starts today."
+      },
+      "sections": [
+        {
+          "h": {
+            "zh": "机制：对号是核对，不是复习",
+            "en": "Mechanism: matching pieces, not reviewing them"
+          },
+          "p": {
+            "zh": "第 83 天停机检，控制图今天不添新点——打点窗在第 82 天收口，今天只做一件事：把四件套逐项对号。件一考卷：判分脚本 hash 与第 71 天冻结值逐字节比对，第 77 天重冻后到今天一行未动；件二控制图：新窗五天打点 2/4/3/2/2，加试跑期 10 个点共 15 个点装订成卷，逐点核对抄写值与判分日志一致；件三定额卷：30 条判分卷按 6 族分页，每条带「出现＋判分」两栏；件四预案：三行预案文本与第 74 天写死的版本逐字一致。核对员只抄三栏：读数、判据原文、对上与否——和第 77 天收官门同一套语法，但今天的门考的不是「线能不能切」，是「证据链断没断」。外加两份第 82 天新证据随卷装订：输入侧排查记录（灰带 2.4%、流量没动、歧义零新增、处置抽样 8→12），和加倍抽样后的灰带判分卷首日样本。",
+            "en": "Day 83 is the stop-check, and the chart gains no new point today — the plotting window closed on day 82; today does one thing: match the four pieces one by one. Piece one, the paper: the grader script's hash byte-compares against day 71's frozen value, untouched since day 77's re-freeze; piece two, the chart: the new window's five points 2/4/3/2/2, plus the 10 dry-run points, bind into a 15-point volume, each transcription checked against the grading log; piece three, quota slips: 30 graded slips paged by their 6 families, each carrying the two fields 'presence＋grade'; piece four, the plan: the three rows word-identical to the version frozen on day 74. The checker copies three fields — reading, criterion text, match or not — the same grammar as day 77's exit gate, but today's gate tests not 'can the line switch' rather 'did the evidence chain ever break'. Two new exhibits from day 82 ride along in the binding: the input-side sweep record (gray band 2.4%, traffic unchanged, zero new ambiguities, disposition sampling 8→12), and the first-day sample of the doubled gray-band grading slips."
+          },
+          "deep": {
+            "zh": "为什么停机检要「逐字节比对」而不「确认没改过」？因为记忆不是证据：第 76 天的教训（回忆重建不可信）对证据链同样成立——「印象中没动过脚本」和「hash 逐字节一致」是两种证据等级，前者是回忆，后者是读数。对号的本质是把整条链从「生成时可信」升级成「当前仍可信」：考卷在第 71 天可信，不等于今天还可信——中途任何一次误操作、一次半途而废的改动，都只会留在 hash 里。停机检买的不是心安，是把「第 84 天宣读的每一栏都溯得到源头」这句话提前一天验真。",
+            "en": "Why does the stop-check 'byte-compare' instead of 'confirm nothing changed'? Because memory is not evidence: day 76's lesson (reconstructed recall is untrustworthy) holds for evidence chains too — 'I don't remember touching the script' and 'the hash byte-compares equal' are two different grades of evidence, the first is recall, the second is a reading. Matching upgrades the whole chain from 'trustworthy when made' to 'still trustworthy now': the paper was credible on day 71, which does not keep it credible today — any accidental edit or half-finished change in between lives only in the hash. The stop-check buys not peace of mind but an early verification of the claim 'every column day 84 reads aloud traces to its source'."
+          }
+        },
+        {
+          "h": {
+            "zh": "为什么这样设计：检在验收前一天",
+            "en": "Why design it this way: the check sits one day before acceptance"
+          },
+          "p": {
+            "zh": "停机检安排在第 83 天而不是和验收会同一天，是给「发现问题」留出处置窗口。账很简单：今天对号若发现卷面缺页（比如某天定额卷漏记一栏），当晚就能回到第 80 天的三环流程补抄——判分日志还在、当天的守门席日志还在，补的是转录不是补测；若拖到第 84 天验收会上才发现，补救动作就变成「现场解释」——第 77 天的老规矩，门日补测是给舞弊开门，验收日补抄是给含糊开门。一天的时间差把「证据链有洞」从大会事故降级成维护事项：修复成本同为十几分钟，但处置场景从「向验收会解释」变成「按清单补页再封卷」。检与验收分离还有一层约束：核对员今天对完号封卷，明天宣读时只念卷面——念的人和封的人可以不同，念的内容不再依赖任何人的记忆。",
+            "en": "The stop-check sits on day 83 instead of sharing acceptance's day to leave a window for fixes. The math is simple: a missing page found today (say, one day's quota slip missing a field) can be re-copied tonight by walking day 80's three-link flow — the grading log still exists, that day's gatekeeper log still exists, and what gets restored is a transcription, not a re-test; found instead at day 84's acceptance, the remedy turns into 'explaining live' — day 77's old rule: re-testing on gate day opens the door to cheating, re-copying on acceptance day opens the door to vagueness. The one-day gap demotes 'a hole in the evidence chain' from a convocation incident to a maintenance item: the repair cost is the same ten-odd minutes, but the scene changes from 'explaining to the acceptance' to 'filling pages by the list, then sealing'. Separating check from acceptance adds a second constraint: the checker seals the volume today, and tomorrow's reader reads only the volume — the reader and the sealer may differ, and what gets read no longer leans on anyone's memory."
+          },
+          "deep": {
+            "zh": "为什么四件套里没有「模型表现」这一件？因为停机检检的是证据链的完整性，不是质量结论——质量在每一天的控制图和判分卷里已经被读过、判过，第 84 天验收会才是质量说话的场合。今天若把「再看看模型行不行」混进停机检，等于在证据封卷之后又开了个新调查：新读数没有走五天的打点流程，却没有的判据、没有的窗口，只会制造两份口径不一致的「结论」。检与判的分工和第 77 天门与会的分工同构：核对只回答「对得上吗」，判决留给预写的判据——停机检连判据都不需要，它只需要一份逐项清单。",
+            "en": "Why doesn't the four-piece list include a 'model performance' piece? Because the stop-check tests the evidence chain's completeness, not a quality verdict — quality was already read and graded daily in the chart and the slips, and day 84's acceptance is where quality speaks. Mixing 'let's also see how the model is doing' into the stop-check means opening a new investigation after the volume seals: the new readings never walked the five-day plotting flow, have no criterion, no window, and would manufacture two conclusions with mismatched calibers. The check/judgment split mirrors day 77's gate/meeting split: matching only answers 'does it line up', verdicts belong to pre-written criteria — the stop-check needs no criteria at all, only a per-item list."
+          }
+        },
+        {
+          "h": {
+            "zh": "算一笔账：停机检的成本与漏检的账",
+            "en": "The math: the check's cost vs a missed check's bill"
+          },
+          "p": {
+            "zh": "先列分项再写总数。停机检当天账：hash 逐字节比对 2 分钟（一条命令）；15 个点逐点核对 15 分钟（每点抄写值对判分日志）；30 条定额卷翻页核对 10 分钟（6 族分页各 5 条）；三行预案逐字比对 3 分钟；装订封卷 10 分钟——合计约 40 分钟人工，新增现金 0 美元（全部读数来自已有机制的日常输出，没有一次新判分）。对照漏检的反事实：若第 84 天才发现某条定额卷缺「判分」栏——验收会当场追问来源，追因约 30 分钟；若缺的是控制图某天的点，追因升级成「那天到底跑没跑」——翻 5 天日志约 60 分钟，且卷面留下「待补」印记，验收会宣读的每一页都要带一句说明。最贵的情形：hash 对不上。说明试跑后判分脚本被动过——第 84 天宣读的分数全部失去采信基础，要么退回重判（1.31 美元全集＋延误），要么验收会带着一条不可撤销的疑点收场。40 分钟买的是这三档敞口的清零。",
+            "en": "Itemize first, total last. The stop-check day's bill: byte-comparing the hash, 2 minutes (one command); verifying 15 points against their grading logs, 15 minutes; paging the 30 quota slips by 6 families, 10 minutes; word-comparing the three plan rows, 3 minutes; binding and sealing, 10 minutes — about 40 minutes of labor, $0 new cash (every reading comes from existing mechanisms' daily output; not one new grade). The missed-check counterfactual: if day 84 finds a quota slip missing its 'grade' field — the acceptance questions its source live, the cause hunt ≈30 minutes; if what's missing is a chart point for one day, the hunt escalates to 'did that day even run' — skimming 5 days of logs ≈60 minutes, and the volume carries a 'pending' mark, every page read aloud carrying a footnote. The priciest case: a hash mismatch. It means the grader script was touched after the trial — every score day 84 reads loses its basis of credit; either re-grade everything ($1.31 full-set＋delay) or the acceptance closes carrying an irrevocable doubt. Forty minutes buys the zeroing of all three exposures."
+          },
+          "deep": {
+            "zh": "为什么「新增现金 0 美元」值得写进口播？因为这是停机检和「再跑一轮评测」的分界线：评测是新读数，停机检是旧读数的转录核对——所有材料（判分日志、守门席日志、定额卷）都已在产出的当天被记录，今天的 40 分钟只是把它们变成一本可宣读的卷。这个性质决定了停机检可以天天做而不心疼：它不消耗任何判据窗口、不触碰任何闸线、不给任何统计量加样本——第 76 天「打点、扫表、抄日志」三动作的哲学在这里的收尾应用：治理动作便宜到可以天天做，才不会在关键时刻被跳过。",
+            "en": "Why is '$0 new cash' worth saying aloud? Because it draws the line between the stop-check and 'running one more eval round': an eval makes new readings, the stop-check verifies transcriptions of old ones — every material (grading logs, gatekeeper logs, quota slips) was recorded the day it was produced, and today's 40 minutes only bind them into a readable volume. That property means the stop-check could run every day without pain: it consumes no criterion window, touches no gate, adds no sample to any statistic — day 76's philosophy of 'plot, sweep, copy' closing out here: a governance act cheap enough to run daily never gets skipped at the critical moment."
+          }
+        },
+        {
+          "h": {
+            "zh": "误区：对上了就可以提前宣布过线",
+            "en": "Misconception: matching pieces means the verdict can be read early"
+          },
+          "p": {
+            "zh": "其一：「四件套全对上了，明天不用开验收会了吧」。对号解决的是「证据可信」，验收会回答的是「质量过线」——两个问题两把判据：四件套齐只是让明天有卷可宣，宣读完的分项落差清单照样要走判决栏三问（第 66 天预写）。其二：「hash 一致，说明这 14 天什么都没变，卷面肯定没问题」。hash 只锁判分脚本一件——控制图打点的抄写误差、定额卷的漏记，都不在 hash 的覆盖范围里，所以件二件三还要逐条人工核对；对号不是一道总闸，是四道独立的闸。其三：「第 82 天的排查记录顺手签个字就行，反正结论都写了」。排查记录进卷的身份是证据不是结论：灰带 2.4% 是读数、「怀疑坐实」是当时的判断——装订时核对员只抄读数栏，判断栏留给第 84 天验收会在完整卷面上重新走。其四：「停机检过了，今晚就能把合同线切上线」。切上线是判决栏三问过线后的动作，且第 84 天宣读之前连判决栏都没开——停机检连「准备切换」都算不上，它只是让明天的会有一本完整可信的卷。",
+            "en": "One: 'all four pieces match — skip tomorrow's acceptance, then.' Matching settles 'is the evidence credible'; acceptance answers 'does quality clear the line' — two questions, two sets of criteria: four matching pieces only mean tomorrow has a volume to read; the per-category gap list still walks the verdict's three questions (pre-written on day 66). Two: 'the hash matches, so nothing changed in 14 days and the volume must be clean.' The hash locks one thing, the grader script — transcription errors on the chart and missed fields on quota slips live outside its coverage, which is why pieces two and three still verify item by item by hand; matching isn't one master gate, it's four independent gates. Three: 'day 82's sweep record just needs a quick signature, the conclusion is already written.' The sweep record binds as evidence, not conclusion: gray band 2.4% is a reading, 'suspect confirmed' was a judgment at the time — the checker copies only the readings column, and the judgment column waits for day 84's acceptance to walk again on the full volume. Four: 'the stop-check passed, cut the contract line live tonight.' Going live is an action after the verdict's three questions clear, and before day 84's reading the verdict column never even opens — the stop-check doesn't even count as 'preparing to switch'; it only makes sure tomorrow's meeting has a complete, credible volume."
+          },
+          "deep": {
+            "zh": "为什么「对上」和「过线」必须分成两天？因为两步的失败模式不同、补救方向也不同：对号失败是证据链问题，补救是补转录、追因——动作在人这边；过线失败是质量结论问题，补救是退回分诊线——动作在系统那边。混在同一天，两种失败会互相污染：证据链的洞会被解读成质量的借口，质量不过线会被归咎于证据没整理好。第 77 天把「门」和「会」分开、今天把「检」和「验收」分开，是同一条纪律的三次执行：把不同性质的判决放进不同的会议，失败才不会串门。",
+            "en": "Why must 'matching' and 'clearing the line' sit on different days? Because their failure modes differ and so do their remedies: a matching failure is an evidence-chain problem, remedied by re-copying and cause-hunting — the action lives on the human side; a line failure is a quality-verdict problem, remedied by falling back to the triage line — the action lives on the system side. Same day, the two failures pollute each other: a hole in the chain gets read as quality's excuse, a failed line gets blamed on untidy evidence. Day 77 split gate from meeting, today splits check from acceptance — the same discipline executed a third time: put different kinds of verdicts in different rooms, or failures will visit each other."
+          }
+        },
+        {
+          "h": {
+            "zh": "延伸：封卷之后，阶段三只剩一次宣读",
+            "en": "Extension: after sealing, stage three has one reading left"
+          },
+          "p": {
+            "zh": "今晚封卷后，阶段三的 84 天只剩两件事：第 84 天验收会宣读（第 49 天格式，分项落差清单＋判决栏三问），以及第 85 天阶段四开讲。宣读的三问在今天的卷面里都能指到页码：单点有无出界——卷二控制图 15 个点；形态信号有无成立——卷二末页第 82 天的五点同侧与哨响；输入侧查了什么改了什么——卷末附页的排查记录。第 85 天 RAG 开讲，四件套的形状原样带走：知识库换版本时，「考卷」变成检索评测集、「15 个点」变成检索延迟与忠实度的打点序列、「定额卷」变成已知坏例的回访账、「三行预案」变成索引回滚三行——工具只有一张，量纲换一换。第 86 天起讲 RAG 的第一课之前，阶段四会先收一张门表：检索命中、答案忠实、引用可溯、延迟达标——第 77 天的四扇门换第四个考场。",
+            "en": "With the volume sealed tonight, stage three's 84 days leave exactly two events: day 84's acceptance reading (day 49's format, the per-category gap list＋the verdict's three questions), and day 85's stage four opening. The reading's three questions all page-number into today's volume: any single breach — volume two, the 15-point chart; did a shape signal fire — volume two's last page, day 82's five-point run and whistle; what was swept and changed — the bound appendix's sweep record. Day 85 opens RAG, and the four-piece shape carries over whole: a knowledge-base swap turns 'the paper' into the retrieval eval set, 'the 15 points' into the plotted series of retrieval latency and faithfulness, 'the quota slips' into the revisit ledger of known bad cases, 'the three plan rows' into index rollback's three rows — one tool, new units. Before day 86's first RAG lesson, stage four collects a gate sheet: retrieval hit, answer faithfulness, citability, latency — day 77's four doors at their fourth exam hall."
+          },
+          "deep": {
+            "zh": "为什么验收前的最后一天留给「封卷」而不是「补强」？因为证据的价值在冻结：第 71 天冻结考卷、第 77 天重冻判分脚本，今天封卷——三次冻结都在宣读之前完成，「宣读的卷面不再变化」才立得住。若验收前一天还能往卷里补新东西，宣读的内容就永远可以被临场改写，第 66 天「判决预写」的约束就被架空了。停机检是把整条 84 天的链收口成一本不可变卷的动作：从明天起，任何人质疑任何一个数，回答都一样——「翻卷，页码在这里」。这就是第 76 天「无事即最好消息」的终点形态：治理做到位的表现不是每天都有动作，是最后只剩宣读。",
+            "en": "Why does the day before acceptance go to 'sealing' rather than 'strengthening'? Because evidence's value is in being frozen: day 71 froze the paper, day 77 re-froze the grader, today seals the volume — three freezes before the reading, which is what makes 'the read volume no longer changes' hold. If new material could enter the volume the day before acceptance, what gets read could always be rewritten live, and day 66's 'pre-written verdicts' constraint is hollowed out. The stop-check is the act that closes 84 days of chain into one immutable volume: from tomorrow, anyone doubting any number gets the same answer — 'open the volume, the page is here.' That's day 76's 'nothing happened is the best news' in its final form: governance done right doesn't show daily motion; it ends with only a reading left."
+          }
         }
+      ],
+      "action": {
+        "h": {
+          "zh": "动手（15 分钟）",
+          "en": "Hands-on (15 min)"
+        },
+        "p": {
+            "zh": "给你的上线做一次「四件套预演」：① 列出你的四件——脚本 hash、每日读数序列、点名台账、预案文本。（提示：四件分别答「工具动没动」「过程留没留痕」「要害盯没盯」「出事接不接」。）② 每件写一行核对句式：和哪个冻结版本比、比到什么精度。（提示：写不出「逐字」的，多半还没冻结版本——先补冻结。）③ 预演失败分支：挑最可能对不上的一件，写当晚补救清单——补的是转录还是新读数？（提示：只能补转录；要补新读数，漏的不是抄写，是机制。）",
+            "en": "Run a 'four-piece rehearsal' on your last launch: (1) list your four pieces — script hash, the daily reading series, the revisit ledger, the plan text. (Hint: they answer 'was the tool touched', 'did the process leave traces', 'are vitals watched', 'can incidents be caught'.) (2) Write one check sentence per piece: which frozen version, and at what precision. (Hint: no 'word-for-word' means no frozen version yet — freeze first.) (3) Rehearse the failure branch: pick the piece likeliest to mismatch, write tonight's repair list — transcription or new readings? (Hint: only transcriptions; needing new readings means the hole is in the mechanism.)"
         }
+      },
+      "takeaway": {
+        "zh": "停机检四件套对号：hash 逐字节、15 个点逐点、30 条定额卷分族、三行预案逐字——40 分钟人工、0 美元新增，外加第 82 天的两份新证据随卷装订；对上只证明证据可信，过线留给明天验收会——检与判分开，失败才不串门。",
+        "en": "The stop-check matches four pieces: hash byte-for-byte, 15 points item-by-item, 30 quota slips by family, three plan rows word-for-word — 40 minutes of labor, $0 new cash, plus day 82's two new exhibits bound in; matching proves the evidence, the line waits for tomorrow's acceptance — check and verdict apart, or failures visit each other."
+      },
+      "anim": {
+        "tpl": "bench",
+        "hook": {
+          "zh": "停机检不对判分尺有意见——它只回答一件事：证据链还完整吗。",
+          "en": "The stop-check takes no stance on the grader — it answers one thing: is the evidence chain still whole."
+        },
+        "coverHook": {
+          "zh": "40 分钟、0 美元，封住 84 天",
+          "en": "40 minutes, $0 — sealing 84 days"
+        },
+        "models": [
+          {
+            "k": "hash",
+            "name": {
+              "zh": "件一 · 考卷 hash（逐字节）",
+              "en": "Piece 1 · paper hash (byte-level)"
+            }
+          },
+          {
+            "k": "points",
+            "name": {
+              "zh": "件二 · 15 个点（逐点）",
+              "en": "Piece 2 · 15 points (per point)"
+            }
+          },
+          {
+            "k": "quota",
+            "name": {
+              "zh": "件三 · 30 条定额卷（逐条）",
+              "en": "Piece 3 · 30 quota slips (per slip)"
+            }
+          },
+          {
+            "k": "plan",
+            "name": {
+              "zh": "件四 · 三行预案（逐字）",
+              "en": "Piece 4 · three plan rows (word-level)"
+            }
+          }
+        ],
+        "recipes": [
+          {
+            "k": "bare",
+            "tag": {
+              "zh": "配方 A · 免检切换：凭「印象没动过」放行",
+              "en": "Recipe A · skip the check: release on 'don't recall touching it'"
+            },
+            "scores": [
+              30,
+              42,
+              35,
+              28
+            ]
+          },
+          {
+            "k": "gate",
+            "tag": {
+              "zh": "配方 B · 四件对号：读数说话",
+              "en": "Recipe B · four-piece match: readings speak"
+            },
+            "scores": [
+              98,
+              96,
+              95,
+              97
+            ]
+          }
+        ],
+        "readoutZh": {
+          "recipe": {
+            "num": "4 件",
+            "cap": "逐项对号 · 判据原文抄三栏"
+          },
+          "flip": {
+            "num": "40 分钟",
+            "cap": "2＋15＋10＋3＋10 · 核对员人工"
+          },
+          "noise": {
+            "num": "0 美元",
+            "cap": "新增现金 · 读数全部已有"
+          }
+        },
+        "readoutEn": {
+          "recipe": {
+            "num": "4 pieces",
+            "cap": "item-by-item match · three copied fields"
+          },
+          "flip": {
+            "num": "40 min",
+            "cap": "2＋15＋10＋3＋10 · the checker's labor"
+          },
+          "noise": {
+            "num": "$0",
+            "cap": "new cash · every reading already exists"
+          }
+        },
+        "verdictZh": "同一个证据链：免检靠印象，过检靠读数——四件独立四道闸，对上了才封卷。",
+        "verdictEn": "One evidence chain: skipping the check leans on impressions, passing it leans on readings — four independent gates, sealed only when all match.",
+        "note": {
+          "zh": "示意：第 83 天停机检的四件读数（0–100，越高越接近判据原文）。免检切换（配方 A）：hash「印象中没动过」，没跑过比对（30）；15 个点「差不多都录对了」，抽样看两眼（42）；定额卷「都在」，没按族分页核对（35）；预案「应该是原版」，没翻第 74 天写死的文本（28）——四件全凭回忆，第 84 天宣读的每一栏都带着「待查证」。四件对号（配方 B）：hash 与第 71 天冻结值逐字节一致、第 77 天重冻后零改动（98）；15 个点逐点核对抄写值与判分日志一致（96）；30 条定额卷按 6 族分页、「出现＋判分」两栏齐全（95）；三行预案与第 74 天文本逐字一致（97）。外加两份第 82 天新证据随卷装订：输入侧排查记录与加倍抽样首日卷。核对员抄三栏：读数、判据原文、对上与否；一件对不上，当晚按第 80 天三环补转录——补的是转录不是新读数；停机检新增现金 0 美元，读数全部来自日常输出的已有材料。",
+          "en": "Illustrative: day 83's stop-check readings for the four pieces (0–100, higher means closer to the criterion's own text). Skipping the check (Recipe A): the hash 'not recalled as touched', never byte-compared (30); the 15 points 'roughly all transcribed', eyeballed twice (42); quota slips 'all in there', never paged by family (35); the plan 'should be the original', never opened against day 74's text (28) — all four rest on recall, and every column day 84 reads carries a 'pending verification'. Four-piece match (Recipe B): the hash byte-compares against day 71's frozen value, zero changes since day 77's re-freeze (98); the 15 points verify per point against their grading logs (96); the 30 quota slips page by 6 families with both fields 'presence＋grade' complete (95); the three plan rows word-identical to day 74's text (97). Two new exhibits from day 82 bind along: the input-side sweep record and the doubled sampling's first-day slips. The checker copies three fields: reading, criterion text, match or not; one mismatch means tonight's re-copy via day 80's three-link flow — restoring transcriptions, never making new readings; the stop-check adds $0 cash, every reading drawn from materials daily output already produced."
+        },
+        "viz": [
+          {
+            "routes": [
+              {
+                "tag": "免检：「印象没动过」放行",
+                "cls": "",
+                "verdict": "✗ 回忆不是证据",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "对号：hash 逐字节比对",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "✓ 读数说话",
+                "vcls": ""
+              }
+            ],
+            "label": "对号把「生成时可信」升级成「今天仍可信」",
+            "en": "Matching upgrades 'credible when made' to 'still credible today'"
+          },
+          {
+            "wide": true,
+            "bars": [
+              {
+                "tag": "停机检 · 今天 40 分钟",
+                "val": 12,
+                "cls": " materin-learn-viz__bar--en",
+                "txt": "新增现金 0 美元 · 只补转录"
+              },
+              {
+                "tag": "验收日才发现缺页",
+                "val": 55,
+                "cls": "",
+                "txt": "追因 30–60 分钟 · 卷面留「待补」"
+              },
+              {
+                "tag": "hash 对不上 · 最贵",
+                "val": 100,
+                "cls": "",
+                "txt": "全集重判 1.31 美元 · 分数失采信"
+              }
+            ],
+            "label": "检在验收前一天：事故降级成维护事项",
+            "en": "Checked a day early: an incident demotes to a maintenance item"
+          },
+          {
+            "routes": [
+              {
+                "tag": "「对上了，明天免开会」",
+                "cls": "",
+                "verdict": "✗ 对上≠过线",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "「hash 一致，卷面没问题」",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "✗ hash 只锁脚本一件",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "「排查记录签个字就行」",
+                "cls": "",
+                "verdict": "✗ 证据不代结论",
+                "vcls": " materin-learn-viz__route-word--bad"
+              }
+            ],
+            "label": "检与判分开：核对只答「对得上吗」",
+            "en": "Check apart from verdict: matching only answers 'does it line up'"
+          },
+          {
+            "routes": [
+              {
+                "tag": "第 84 天 · 验收会",
+                "cls": "",
+                "verdict": "三问指到页码",
+                "vcls": ""
+              },
+              {
+                "tag": "第 85 天 · RAG 开讲",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "四件套换量纲",
+                "vcls": ""
+              },
+              {
+                "tag": "第 86 天 · 四扇门回收",
+                "cls": "",
+                "verdict": "第四个考场",
+                "vcls": ""
+              }
+            ],
+            "label": "封卷之后：阶段三只剩一次宣读",
+            "en": "After sealing: stage three has one reading left"
+          }
+        ]
+      }
+    }
   ]
 }
