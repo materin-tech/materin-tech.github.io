@@ -20435,6 +20435,327 @@
           }
         ]
       }
+    },
+    {
+      "n": 84,
+      "stage": 3,
+      "week": 12,
+      "tpl": "bench",
+      "date": "2026-12-17",
+      "title": {
+        "zh": "验收会：三问宣读",
+        "en": "The acceptance reading: three questions"
+      },
+      "subtitle": {
+        "zh": "阶段三最后一课。今天只有宣读：考卷 hash 逐字节一致、控制图 15 个点零出界、形态信号第 82 天截住、预案零启用——判决栏三问预写在第 66 天，宣读逐问指到卷面页码，20 分钟念完，不补测、不返工、不重判。",
+        "en": "Stage 3's final lesson. Today holds only the reading: the paper's hash byte-compares equal, the chart's 15 points never left the band, the shape signal was caught on day 82, the plan never fired — the verdict bar's three questions were pre-written on day 66, and the reading walks question by question to the page number that answers it; 20 minutes, no re-grading, no rework, no re-judging."
+      },
+      "sections": [
+        {
+          "h": {
+            "zh": "机制：宣读只念卷面",
+            "en": "Mechanism: the reading only reads the volume"
+          },
+          "p": {
+            "zh": "验收会的机制是「念」，不是「议」。格式还是第 49 天的宣读格式，问题还是第 66 天预写的判决栏三问：单点有无出界？形态信号有无成立？输入侧查了什么、改了什么？每一问的答案都指到卷面页码——问一翻卷二：15 个点 2/4/3/2/2 加试跑 10 个点，控制限 3.3±1.73σ，全部带内，零出界；问二翻卷二末页：第 82 天五点同侧、z＝−0.58 未出界但哨响，灰带占比 2.4% 坐实漂移，出界前被截住；问三翻卷末附页：排查记录一行行在——流量没动、歧义零新增、灰带抽样 8→12。核对员念到页码、抄下结论、判决栏三问逐条打勾，20 分钟。唯一合法的中断是某一问指不到页码——那一刻宣读停下，当场追因，回到第 80 天的三环补页。",
+            "en": "The acceptance meeting's mechanism is 'reading aloud', not 'debating'. The format is still day 49's reading format, and the questions are still the verdict bar's three pre-written on day 66: did any single point leave the band? did a shape signal hold? what was swept on the input side, and what changed? Every answer points to a page in the volume — question one turns to volume two: 15 points at 2/4/3/2/2 plus 10 dry-run points, control limits 3.3±1.73σ, all in band, zero excursions; question two turns to volume two's last page: day 82's five same-side points, z＝−0.58, in band but the alarm rang, gray band at 2.4% confirming drift, caught before the line broke; question three turns to the bound appendix: the sweep record row by row — traffic untouched, zero new ambiguities, gray-band sampling 8→12. The checker reads to the page, copies the conclusion, ticks the verdict bar question by question: 20 minutes. The only legal interruption is a question with no page to point to — then the reading stops, the cause hunt starts on the spot, back to day 80's three links."
+          },
+          "deep": {
+            "zh": "为什么宣读不现场辩论？因为现场辩论会把第 49 天的裸迁移重演一遍：判据临场定，松紧跟着情绪和口才走，谁嗓门大谁的口径成立。第 66 天把判决栏三问预写进策略段，验收会就从「评审」降级成「执行」——问题的答案已经写在卷面上，人只负责把页码念出来。这也解释了停机检为什么放在前一天：第 83 天的检保证卷面齐，今天的会保证卷面被当众念过。念过是关键动作——分数写在日志里没人念，等于没验收；证据齐在抽屉里没人翻，等于没证据。宣读是把 84 天的日常读数变成一份「当众复述过、人人可核对」的结论的唯一仪式。",
+            "en": "Why doesn't the reading debate on the spot? Because a live debate replays day 49's bare migration: criteria written on the spot, their strictness following mood and rhetoric, whoever talks loudest sets the standard. Day 66 pre-wrote the verdict bar's three questions into the strategy section, demoting the meeting from 'review' to 'execution' — the answers already sit on the volume's pages; the person only reads the page numbers out. This also explains why the stop-check ran the day before: day 83's check guarantees the volume is complete, today's meeting guarantees it gets read aloud in public. Reading aloud is the key act — a score sitting in a log nobody reads is no acceptance; evidence sealed in a drawer nobody opens is no evidence. The reading is the one ceremony that turns 84 days of daily readings into a conclusion 'recited in public, checkable by anyone'."
+          }
+        },
+        {
+          "h": {
+            "zh": "为什么这样设计：判决预写在第 66 天",
+            "en": "Design: verdicts pre-written on day 66"
+          },
+          "p": {
+            "zh": "判决栏三问预写在第 66 天，和验收会相隔 18 天——这个时间差本身就是设计。预写时没人知道卷面会长成什么样：第 78 天的加窗、第 81 天的同侧计数、第 82 天的哨响都还没发生，三问却提前把「宣读时必须能回答什么」钉死了。于是整个新窗五天的打点、分账、抄日志，都朝着这三问生长：卷二的 15 个点是问一的答案，卷二末页的五点同侧是问二的答案，附页的排查记录是问三的答案——证据链不是验收前临时拼的，是按预写问题的形状长出来的。对照第 49 天：判据在验收当天才写，11 条失败模式现想现判，卷面为了迎合判据连夜返工——预写判据让证据带问题走，裸迁移让判据追证据跑。",
+            "en": "The verdict bar's three questions were pre-written on day 66, 18 days before the meeting — and that gap is itself the design. When they were written, nobody knew what the volume would look like: day 78's wider window, day 81's same-side counts, day 82's alarm had not happened, yet the three questions had already pinned down 'what must be answerable at the reading'. So the whole five-day window's plotting, tallying, and log-copying grew toward those questions: volume two's 15 points are question one's answer, the last page's five same-side points are question two's, the appendix's sweep record is question three's — the evidence chain was not assembled on the eve of acceptance, it grew in the shape of the pre-written questions. Against day 49: criteria written on acceptance day itself, 11 failure modes judged as they came to mind, the volume reworked overnight to fit the criteria — pre-written criteria let evidence travel with its questions; bare migration lets criteria chase evidence."
+          },
+          "deep": {
+            "zh": "为什么预写的判据不会「过期」？因为三问问的是判据原文里最稳定的层——「出界没」「形态变没」「查了什么」，它们是控制图的语法，不是某条闸线的参数。第 78 天重标刻度、第 82 天抬抽样，参数全变了，三问一个字不用改：变的参数自己会走进答案的页码里。这也是预写和「写死」的区别——预写锁的是问题的形状，不锁答案的数值；判据若锁数值，第 78 天的加窗就把判决栏作废了。给后续天（第 85 天 RAG）的启示同构：冻结的是评测集和判据问句，不是分数阈值——阈值随窗口重标，问句跨越整个阶段不变。",
+            "en": "Why don't pre-written criteria 'expire'? Because the three questions aim at the most stable layer of the criterion's own text — 'excursion or not', 'shape changed or not', 'swept what' — they are the grammar of the control chart, not the parameters of any one gate line. Day 78 re-scaled the limits, day 82 raised the sampling; every parameter changed, yet not one word of the three questions did: the changed parameters walk into the answers' page numbers by themselves. This is the difference between pre-writing and hard-coding — pre-writing locks the shape of the question, not the value of the answer; lock the value and day 78's wider window would have invalidated the verdict bar. The lesson carries isomorphically to day 85 (RAG): freeze the evaluation set and the criterion questions, not the score thresholds — thresholds re-scale with the window; the questions hold across the whole stage."
+          }
+        },
+        {
+          "h": {
+            "zh": "算一笔账：宣读会 20 分钟对照重开考",
+            "en": "The math: a 20-minute reading vs re-opening the exam"
+          },
+          "p": {
+            "zh": "先列分项再写总数。宣读当天账：核对员念卷 3 分钟（四件套目录＋两份新证据）、判决栏三问逐条打勾 12 分钟（每问翻页核对页码）、一行纪要钉进守门席日志 5 分钟——合计 20 分钟人工，机器 0 分钟，新增现金 0 美元（全部读数已在卷内，无一次新判分）。对照反事实一：判决栏没预写，判据口径现场讨论——按第 49 天裸迁移的经验，一次口径争论 30–60 分钟，且结论大概率各记各的；反事实二：卷面不齐（hash 没比对、定额卷缺页），按第 72 天口径全集重判 1.31 美元，验收推迟一周。分项核对收尾账：宣读 0 美元＋停机检 0 美元＋新窗五天判分 0.18×5＝0.9 美元（第 80 天口径）＝阶段三收尾三步合计新增现金 0.9 美元、人工约 1 小时——对照裸迁移验收日 1.31 美元重判＋15.5 小时重标，三步买的是「宣读当天结论可复述」。",
+            "en": "Itemize first, then total. The reading day's ledger: the checker reads the volume 3 minutes (the four-piece table of contents plus the two new exhibits), ticks the verdict bar's three questions 12 minutes (each turning to its page and matching the number), pins one summary line into the gatekeeper log 5 minutes — 20 minutes of labor, 0 machine minutes, $0 new cash (every reading already sits in the volume; not one new grading). Counterfactual one: no pre-written verdict bar, criteria debated live — by day 49's bare-migration experience, one debate over standards runs 30–60 minutes and the conclusions likely diverge per person; counterfactual two: an incomplete volume (hash never compared, quota slips missing a page) means the full 203-slip re-grade at $1.31 by day 72's rate, and acceptance slides a week. Itemized close-out: reading $0＋stop-check $0＋new-window grading 0.18×5＝$0.9 (day 80's rate) — stage three's closing three steps add $0.9 cash and about an hour of labor, against bare migration's $1.31 re-grade plus 15.5 hours of re-labeling; the three steps buy 'a conclusion anyone can restate the same day'."
+          },
+          "deep": {
+            "zh": "为什么「一行纪要」值 5 分钟单列？因为宣读的产出物不是分数——分数早就在卷里——是「三问三答案三页码」这一行可复述的结论。第 76 天的教训（回忆重建不可信）对验收会同样成立：20 分钟的会不留一行字，两周后就退化成「好像过了吧」，而「好像」无法反驳任何质疑。一行纪要的成本近乎零，功能是把验收结论从「开会那天的现场记忆」升级成「日志里的一行读数」——和整个阶段的方法论一致：让证据说话，而不是让回忆说话。纪要还自带索引功能：任何人质疑任何一个数，回答从「翻全部日志」变成「先看纪要行，再翻它指的页码」——检索成本从分钟级降到秒级。",
+            "en": "Why is 'one summary line' worth its own 5 minutes? Because the reading's output is not the score — the score has sat in the volume all along — it is the restatable conclusion of 'three questions, three answers, three page numbers'. Day 76's lesson (reconstructed recall is untrustworthy) holds for the meeting too: a 20-minute meeting that leaves no line decays within two weeks into 'I think it passed', and 'I think' rebuts nothing. The line costs almost nothing and upgrades the verdict from 'that day's room memory' to 'one reading in the log' — the same method as the whole stage: let evidence speak, not memory. The line also indexes: when anyone challenges any number, the answer goes from 'search all the logs' to 'read the summary line first, then the page it names' — retrieval cost drops from minutes to seconds."
+          }
+        },
+        {
+          "h": {
+            "zh": "误区：宣读完不等于阶段三翻篇",
+            "en": "Misconception: the reading does not close stage three"
+          },
+          "p": {
+            "zh": "其一：「验收会过了，四件套就可以拆了」。四件套的下半场才开始——第 85 天 RAG 开讲，考卷换成检索评测集、控制图换成检索延迟与忠实度打点、定额卷换成已知坏例的回访账、预案换成索引回滚三行：量纲全变，语法原样带走。其二：「分数过了线，漂移哨可以关了」。哨在宣读当天继续打点——第 82 天的灰带 2.4% 还在爬坡期，抽样 8→12 是新常态不是临时措施，回归 8 条的判据要等灰带占比回落并在带内站稳若干天，那是控制图的事，不是宣读的事。其三：「宣读完不用写纪要，反正结论大家都知道」。纪要恰恰是给「大家都知道」上锁——第 76 天的教训：共识不存在于会议里，只存在于日志里；一行不写，两周后的「共识」就是四个版本的记忆。",
+            "en": "One: 'the meeting passed, so the four-piece kit can be dismantled'. The kit's second half is just starting — day 85 opens RAG: the paper becomes a retrieval evaluation set, the chart becomes latency and faithfulness readings, the quota slips become known-bad-case revisit ledgers, the plan becomes three rollback rows: every unit changes, the grammar travels intact. Two: 'the score passed, so the drift alarm can rest'. The alarm keeps plotting on reading day itself — day 82's gray band at 2.4% is still climbing; sampling 8→12 is the new normal, not a temp measure; returning to 8 waits for the share to fall back and stand in band for several days, which is the chart's business, not the reading's. Three: 'no minutes needed, everyone knows the verdict'. Minutes are exactly the lock on 'everyone knows' — day 76's lesson: consensus does not live in meetings, only in logs; skip the line and two weeks later 'the consensus' is four versions of memory."
+          },
+          "deep": {
+            "zh": "为什么「过线」不触发「放松」？因为判据预写的另一面是「解除判据也要预写」——第 82 天的处置（抽样 8→12）自带回归条件：灰带占比回带、连续若干天稳定、歧义零新增，三条全满足才回到 8。宣读不改变这些条件，它只宣读它们的现状。若宣读完就手动关哨，等于在证据链上开了一个「人可以随时越过判据」的口子——整个阶段建立的「读数说话」就破在一句话上。纪律的完成度不在加码时，在减码时：加码容易，回到基线需要判据原文里写好的回归条款。这也是阶段三留给阶段四最重要的一条语法：任何「临时加强」都要带着解除条款出生。",
+            "en": "Why doesn't 'passing the line' trigger 'relaxing'? Because the other face of pre-written criteria is that 'removing a criterion is also pre-written' — day 82's disposition (sampling 8→12) shipped with its own return conditions: the share back in band, stable for several consecutive days, zero new ambiguities; only all three met does sampling return to 8. The reading does not change those conditions; it reads their current state. Silence the alarm manually after the reading and you cut a hole in the evidence chain — 'a person may override criteria at will' — and the stage's whole 'readings speak' breaks on one sentence. Discipline is proven not when tightening, but when loosening: tightening is easy; returning to baseline requires the return clause written in the criterion's own text. This is stage three's most important grammar for stage four: every 'temporary tightening' must be born carrying its release clause."
+          }
+        },
+        {
+          "h": {
+            "zh": "延伸：阶段三封卷，阶段四带着语法开讲",
+            "en": "Extension: stage three seals; stage four opens with the grammar"
+          },
+          "p": {
+            "zh": "今晚纪要落笔，阶段三 84 天封卷。收官结论一笔账：第 49 天裸迁移——三类站点重标 15.5 小时、判据现想现写、验收日重判 1.31 美元；资产化迁移——出卷 1.32 美元＋试跑 0.36 美元＋影子 7 美元＋新窗 0.9 美元，现金合计 9.58 美元（核对：1.32＋0.36＋7.00＋0.90＝9.58），人工约 4.8 小时，外加四门四检零返工——同一套线上系统，从「出事才看」变成「每天 14 分钟、证据自己说话」。第 85 天阶段四「RAG 与知识系统」开讲，四件套语法原样带走：检索评测集当考卷（第 71 天语法）、忠实度打点进控制图（第 75 天语法）、已知坏例回访定额（第 79 天语法）、索引回滚三行预案（第 74 天语法）；第 86 天回收四扇门——第四个考场里，判分尺仍是第 22 天的口径：读数说话。",
+            "en": "Tonight the summary line is written, and stage three's 84 days seal. The closing ledger: day 49's bare migration — 15.5 hours re-labeling three site classes, criteria improvised, $1.31 re-grading on acceptance day; the asset-based migration — paper $1.32＋dry run $0.36＋shadow $7.00＋new window $0.90, cash $9.58 total (check: 1.32＋0.36＋7.00＋0.90＝9.58), about 4.8 hours of labor, four gates and two checks with zero rework — the same production system moves from 'look only when it breaks' to '14 minutes a day, evidence speaks for itself'. Day 85 opens stage four, RAG & Knowledge, with the four-piece grammar traveling intact: the retrieval evaluation set as paper (day 71's grammar), faithfulness readings into the control chart (day 75's), known-bad-case revisit quotas (day 79's), three index-rollback plan rows (day 74's); day 86 recycles the four gates — in the fourth exam hall, the grader still follows day 22's standard: readings speak."
+          },
+          "deep": {
+            "zh": "为什么收官日不盘点知识点、只算总账？因为知识点的清单在每一天的页面里，混在收官日重念一遍只是仪式感；总账才是阶段三独有的产出——它回答「这套纪律值不值」，答案写在两个数字的对比里：15.5 小时 vs 4.8 小时，1.31 美元救火 vs 9.58 美元买全程证据。账还自带可迁移性：阶段四开讲时，新读者不需要重走 84 天，只需要带走「四件套＋三环＋预写判决」这套语法和这本总账——语法回答「怎么做」，总账回答「为什么值得做」。学习路线的阶段交接用的正是同一手法：老阶段留总账，新阶段开新账，账与账之间靠延伸页连成线。",
+            "en": "Why does the closing day tally a ledger instead of listing knowledge points? The point-by-point list already lives on each day's page; reciting it again is ceremony, not closure. The ledger is stage three's unique output — it answers 'was this discipline worth it', and the answer lives in two pairs of numbers: 15.5 hours vs 4.8, $1.31 of firefighting vs $9.58 buying evidence for the whole run. The ledger also travels: a stage-four reader need not re-walk the 84 days, only carry the grammar 'four pieces＋three links＋pre-written verdicts' and this ledger — the grammar answers 'how', the ledger answers 'why bother'. The handoff between stages uses the same move: the old stage leaves a ledger, the new stage opens one, and the ledgers connect through extension pages into a line."
+          }
+        }
+      ],
+      "action": {
+        "h": {
+          "zh": "动手（15 分钟）",
+          "en": "Hands-on (15 min)"
+        },
+        "p": {
+          "zh": "给你的上线办一场 20 分钟「预演验收会」：① 写下你的判决栏三问——出界没？形态变没？查了什么、改了什么？（提示：三问必须是判据原文的形状——「出界没」指向控制限，不是「最近感觉稳不稳」。）② 每问写页码：答案在哪份日志哪一栏。（提示：写不出页码的那问，就是停机检欠的页——今晚补。）③ 卡表念一遍并抄一行纪要：三问三答案三页码。（提示：念不完 20 分钟说明卷面欠页码，不是会该开长；纪要一行就够，多了就是又开了一场辩论。）",
+          "en": "Rehearse a 20-minute 'acceptance reading' on your own launch: (1) write your verdict bar's three questions — excursion or not? shape changed or not? swept what, changed what? (Hint: each question must take the criterion's own shape — 'excursion or not' points at the control limit, not 'feels stable lately'.) (2) Write a page number per question: which log, which field. (Hint: a question with no page number is the page the stop-check owes — fill it tonight.) (3) Read it aloud against a timer and copy one summary line: three questions, three answers, three page numbers. (Hint: if it won't fit 20 minutes, the volume lacks page numbers — the meeting isn't supposed to run long; one line of minutes suffices, more is just another debate.)"
+        }
+      },
+      "takeaway": {
+        "zh": "验收会只做宣读：判决栏三问预写在第 66 天，今天逐问指页码——15 个点零出界、五点同侧截住、抽样 8→12；20 分钟、0 美元新增，一行纪要钉进守门席日志。阶段三 84 天封卷：四件套语法不带判分尺地交给阶段四，第 85 天 RAG 开讲——读数说话的规矩不变。",
+        "en": "The acceptance meeting only reads: the verdict bar's three questions pre-written on day 66, each answered by pointing to a page today — 15 points zero excursions, five same-side points caught early, sampling 8→12; 20 minutes, $0 new cash, one summary line pinned into the gatekeeper log. Stage three's 84 days seal: the four-piece grammar hands to stage four without the grader — day 85 opens RAG, and readings still speak."
+      },
+      "anim": {
+        "tpl": "bench",
+        "hook": {
+          "zh": "验收会不辩论——三问预写在卷上，宣读只做一件事：逐问指页码。",
+          "en": "The acceptance meeting doesn't debate — three questions pre-written on the volume; the reading does one thing: point to the page, question by question."
+        },
+        "coverHook": {
+          "zh": "20 分钟、0 美元，宣读 84 天",
+          "en": "20 minutes, $0 — reading 84 days aloud"
+        },
+        "models": [
+          {
+            "k": "read",
+            "name": {
+              "zh": "件一 · 三问宣读（逐问页码）",
+              "en": "Piece 1 · three questions (page by page)"
+            }
+          },
+          {
+            "k": "bar",
+            "name": {
+              "zh": "件二 · 判决栏（预写第 66 天）",
+              "en": "Piece 2 · verdict bar (pre-written day 66)"
+            }
+          },
+          {
+            "k": "log",
+            "name": {
+              "zh": "件三 · 一行纪要（钉进日志）",
+              "en": "Piece 3 · one summary line (pinned to log)"
+            }
+          },
+          {
+            "k": "kit",
+            "name": {
+              "zh": "件四 · 四件套交棒（语法带形状）",
+              "en": "Piece 4 · four-piece handoff (grammar, not grader)"
+            }
+          }
+        ],
+        "recipes": [
+          {
+            "k": "live",
+            "tag": {
+              "zh": "配方 A · 现场辩论：判据临场定",
+              "en": "Recipe A · live debate: criteria written on the spot"
+            },
+            "scores": [
+              31,
+              26,
+              34,
+              29
+            ]
+          },
+          {
+            "k": "pre",
+            "tag": {
+              "zh": "配方 B · 预写判决：宣读指页码",
+              "en": "Recipe B · pre-written verdicts: the reading points to pages"
+            },
+            "scores": [
+              98,
+              97,
+              96,
+              95
+            ]
+          }
+        ],
+        "readoutZh": {
+          "recipe": {
+            "num": "3 问",
+            "cap": "判决栏 · 逐问指到页码"
+          },
+          "flip": {
+            "num": "20 分钟",
+            "cap": "念卷 3＋打勾 12＋纪要 5"
+          },
+          "noise": {
+            "num": "0 美元",
+            "cap": "新增现金 · 读数全部在卷内"
+          }
+        },
+        "readoutEn": {
+          "recipe": {
+            "num": "3 questions",
+            "cap": "verdict bar · each to its page"
+          },
+          "flip": {
+            "num": "20 min",
+            "cap": "read 3＋tick 12＋line 5"
+          },
+          "noise": {
+            "num": "$0",
+            "cap": "new cash · every reading already in the volume"
+          }
+        },
+        "verdictZh": "判决预写，宣读只指页码——现场辩论是裸迁移，念过才算验收。",
+        "verdictEn": "Verdicts pre-written, the reading only points to pages — live debate is bare migration; read aloud is acceptance.",
+        "note": {
+          "zh": "示意：第 84 天验收会四件的成色（0–100，越高越接近「念过即可复述」）。现场辩论（配方 A）：三问临场想（31）——问法跟着在场的人走；判决当会现写（26）——口径 30–60 分钟还各记各的；纪要「散会后再补」（34）——两周后「好像过了吧」；四件套「过线就拆」（29）——语法没交棒，阶段四从零再来。预写判决（配方 B）：三问预写在第 66 天（98）——宣读只剩执行；判决栏逐问打勾（97）——每问翻到页码；一行纪要钉进守门席日志（96）——三问三答案三页码；四件套语法原样交棒（95）——量纲变、语法不变。核对：阶段三收尾三步新增现金＝宣读 0＋停机检 0＋新窗判分 0.9＝0.9 美元，人工约 1 小时；对照裸迁移验收日 1.31 美元重判＋15.5 小时重标。宣读唯一合法的中断：某问指不到页码——当场追因，回三环补页。",
+          "en": "Illustrative: day 84's acceptance meeting, the four pieces' quality (0–100, higher means 'read aloud, restatable on the spot'). Live debate (Recipe A): the three questions improvised (31) — their shape follows whoever is in the room; the verdict written during the meeting (26) — 30–60 minutes of standards talk, conclusions diverge anyway; minutes 'after we disperse' (34) — two weeks later, 'I think it passed'; the four-piece kit 'dismantled once passed' (29) — grammar never handed off, stage four starts from zero. Pre-written verdicts (Recipe B): the three questions pre-written on day 66 (98) — the reading is pure execution; the verdict bar ticked question by question (97) — each turning to its page; one summary line pinned to the gatekeeper log (96) — three questions, three answers, three page numbers; the four-piece grammar handed over intact (95) — units change, grammar doesn't. Check: stage three's closing three steps add $0.9 cash (reading 0＋stop-check 0＋window grading 0.9) and about an hour of labor, against bare migration's $1.31 re-grade plus 15.5 hours. The reading's only legal interruption: a question with no page to point to — cause hunt on the spot, back to the three links."
+        },
+        "viz": [
+          {
+            "routes": [
+              {
+                "tag": "当场讨论判据口径",
+                "cls": "",
+                "verdict": "✗ 判据临场，松紧走情绪",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "三问预写第 66 天",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "✓ 宣读只剩执行",
+                "vcls": ""
+              }
+            ],
+            "label": "判决预写 18 天：证据按问题的形状长出来",
+            "en": "Verdicts pre-written 18 days: evidence grows in the questions' shape"
+          },
+          {
+            "wide": true,
+            "bars": [
+              {
+                "tag": "预写宣读 · 今天 20 分钟",
+                "val": 12,
+                "cls": " materin-learn-viz__bar--en",
+                "txt": "新增现金 0 美元 · 结论当天可复述"
+              },
+              {
+                "tag": "判据现场争论",
+                "val": 55,
+                "cls": "",
+                "txt": "30–60 分钟 · 结论各记各的"
+              },
+              {
+                "tag": "卷面不齐 · 重开考",
+                "val": 100,
+                "cls": "",
+                "txt": "全集重判 1.31 美元 · 验收推迟一周"
+              }
+            ],
+            "label": "宣读买的不是会开得快，是结论可复述",
+            "en": "The reading buys not speed but a restatable conclusion"
+          },
+          {
+            "chips": [
+              {
+                "tag": "念卷 3′"
+              },
+              {
+                "tag": "→",
+                "alt": true
+              },
+              {
+                "tag": "打勾 12′"
+              },
+              {
+                "tag": "→",
+                "alt": true
+              },
+              {
+                "tag": "纪要 5′",
+                "merged": true
+              }
+            ],
+            "label": "20 分钟＝3＋12＋5，新增现金 0 美元",
+            "en": "20 min = 3＋12＋5, $0 new cash"
+          },
+          {
+            "routes": [
+              {
+                "tag": "「过了线，哨可以关了」",
+                "cls": "",
+                "verdict": "✗ 2.4% 还在爬坡",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "「四件套今天拆掉」",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "✗ 语法要交棒阶段四",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "「纪要散会后再补」",
+                "cls": "",
+                "verdict": "✗ 共识只在日志里",
+                "vcls": " materin-learn-viz__route-word--bad"
+              }
+            ],
+            "label": "过线不触发放松：减码也要预写回归条款",
+            "en": "Passing the line doesn't relax discipline: loosening needs a pre-written return clause"
+          },
+          {
+            "routes": [
+              {
+                "tag": "第 85 天 · RAG 开讲",
+                "cls": "",
+                "verdict": "考卷换检索集",
+                "vcls": ""
+              },
+              {
+                "tag": "第 86 天 · 四扇门回收",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "第四个考场",
+                "vcls": ""
+              },
+              {
+                "tag": "第 112 天 · 阶段四收官",
+                "cls": "",
+                "verdict": "知识系统封卷",
+                "vcls": ""
+              }
+            ],
+            "label": "阶段三封卷：语法带走，总账留底",
+            "en": "Stage three seals: the grammar travels, the ledger stays"
+          }
+        ]
+      }
     }
   ]
 }
