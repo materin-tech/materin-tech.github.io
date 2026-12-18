@@ -20756,6 +20756,332 @@
           }
         ]
       }
+    },
+    {
+      "n": 85,
+      "stage": 4,
+      "week": 13,
+      "tpl": "rag",
+      "date": "2026-12-18",
+      "title": {
+        "zh": "RAG 开讲：考卷换检索集",
+        "en": "RAG opens: the exam becomes a retrieval set"
+      },
+      "subtitle": {
+        "zh": "阶段四第一课。知识有两个家：参数里的冻结在训练截止日，窗口里的随问随换。RAG 把「答对」拆成检索＋阅读理解两步——4000 页库整塞一问 9.6 美元还装不下，检索递 top-5 只要 0.012；阶段四先换考卷：40 题检索集、每题标 gold 页码，判分尺看命中不看听感。",
+        "en": "Stage four's first lesson. Knowledge has two homes: frozen in parameters at the training cutoff, or in the window, swapped per question. RAG splits 'being right' into retrieve plus read — stuffing a 4,000-page library costs $9.6 per question and still won't fit; retrieval hands over top-5 for $0.012. Stage four swaps the exam first: a 40-question retrieval set, each question labeled with its gold pages — the grader reads hits, not vibes."
+      },
+      "sections": [
+        {
+          "h": {
+            "zh": "机制：检索在窗口外选材",
+            "en": "Mechanism: retrieval picks material outside the window"
+          },
+          "p": {
+            "zh": "RAG 的链路五步：①离线切块——4000 页文档按语义切成约 800 token 的块，块间留 10% 重叠，每块过 embedding 模型变成 1536 维向量；②向量写进 HNSW 索引——分层的近邻图，查询从顶层入口贪心下行，几百次比较就锁定近似最近邻，4000 块毫秒级返回；③提问时问题同样 embed，余弦相似度取 top-20 粗排——这一层比的是用词；④重排器逐对精读问题与候选块，收窄到 top-5——这一层比的是语义；⑤5 块原文约 4000 token 拼进窗口，模型对着原文阅读理解，答案回指块号。今天动效里的资质门槛题走的就是这条链：10 块演示库里命中 3 块，窗口只装命中的。",
+            "en": "RAG's pipeline has five steps: (1) offline chunking — 4,000 pages split semantically into ~800-token chunks with 10% overlap, each embedded into a 1536-dimension vector; (2) vectors go into an HNSW index — a layered proximity graph where a query greedily descends from the top entry point and locks an approximate nearest neighbor in a few hundred comparisons, milliseconds for 4,000 chunks; (3) at question time the question is embedded too, cosine similarity takes a top-20 rough pass — this layer compares wording; (4) a reranker reads each candidate against the question and narrows to top-5 — this layer compares meaning; (5) the five chunks, ~4,000 tokens, go into the window, the model does reading comprehension on the originals, and the answer points back to chunk numbers. Today's animation walks this exact chain on a vendor-qualification question: 3 hits out of a 10-chunk demo library, and the window holds only the hits."
+          },
+          "deep": {
+            "zh": "为什么把「知道什么」从参数挪到外挂库？参数知识的更新等于重训——一次以周计、以万美元计，且答案无法指明出处；窗口知识的更新是改文档、重建索引——分钟级，每条答案可回指块号。还有一层：窗口知识让模型终于可以「说没有」——材料里没有，它不必硬编。算法层的代价藏在 HNSW 的「近似」二字：精确最近邻要全库两两比较，4000 块就是 800 万对；分层贪心把比较压到几百次，代价是 top-k 可能漏掉真最近邻。这个漏检率不是 bug，是量纲——从第 86 天起，它就是控制图上每天要读的数。",
+            "en": "Why move 'knowing things' from parameters to an external library? Updating parameter knowledge means retraining — weeks and tens of thousands of dollars per round, with no way to point at a source; updating window knowledge means editing a document and rebuilding the index — minutes, and every answer points back to its chunk. There is one more layer: window knowledge finally lets the model say 'not in the material' instead of improvising. The algorithmic cost hides in HNSW's word 'approximate': exact nearest-neighbor search compares every pair — 4,000 chunks make 8 million pairs; layered greedy descent compresses that to a few hundred comparisons, and the price is that top-k can miss the true nearest neighbor. That miss rate is not a bug — it is a unit of measurement, and from day 86 it is the number the control chart reads every day."
+          }
+        },
+        {
+          "h": {
+            "zh": "为什么这样设计：考卷先换",
+            "en": "Design: swap the exam first"
+          },
+          "p": {
+            "zh": "阶段三封卷交棒的是四件套语法：预写判据、守门席读数、控制图、预案。阶段四第一步不是建库，是换考卷——评测集换成「检索集」：40 道真实业务题，每道标注 gold 页码（这道题必须命中哪几块才算检索赢），判分尺从「答案对不对」换成「命中的块号 = 标注的块号」。40 题一下午标完，0 美元。为什么不直接评答案？答案的对错混着检索与生成两层误差：分数跌了，不知道该修索引还是修提示。gold 页码是生成之前的读数，考的只是检索层——第 50 天 Agent 循环的教训同构：先让每层自己可测，再谈整体。",
+            "en": "What stage three handed over was the four-piece grammar: pre-written criteria, gatekeeper readings, the control chart, and the contingency plan. Stage four's first move is not building the library — it is swapping the exam: the evaluation set becomes a 'retrieval set' — 40 real business questions, each labeled with its gold pages (which chunks must be hit for retrieval to win), and the grader changes from 'is the answer right' to 'the chunks hit equal the chunks labeled'. 40 questions, one afternoon, $0. Why not grade answers directly? An answer's rightness mixes retrieval error and generation error: when the score drops you cannot tell whether to fix the index or the prompt. Gold pages are a pre-generation reading — they test only the retrieval layer. The lesson is isomorphic to day 50's agent loop: make each layer measurable on its own before judging the whole."
+          },
+          "deep": {
+            "zh": "为什么 gold 页码比答案正确率更适合当第一判据？因为页码把「材料没递对」和「递对了没读懂」拆成两问——误差定位从猜变成翻页。这也是第 84 天预写判据的同一招：判据锁问题的形状（命中没），不锁答案的数值——以后换重排器、调块大小，阈值重标即可，问句「gold 命中没」整个阶段不变。预写的时机也有讲究：考卷必须在碰任何检索参数之前标好，否则切块一改、gold 跟着改，考卷就成了被调参者自己批改的卷子。",
+            "en": "Why do gold pages beat answer accuracy as the first criterion? Because pages split 'the material never arrived' from 'it arrived and wasn't understood' — error localization goes from guessing to turning a page. This is the same move as day 84's pre-written verdicts: the criterion locks the question's shape (hit or not), not the answer's value — swap the reranker or resize the chunks later, re-scale the threshold, and the question 'did gold get hit' stays unchanged across the stage. Timing matters too: the exam must be labeled before touching any retrieval parameter — otherwise every chunking change drags gold along, and the exam becomes one graded by the very person tuning it."
+          }
+        },
+        {
+          "h": {
+            "zh": "算一笔账：$9.6 变 $0.012",
+            "en": "The math: $9.6 to $0.012"
+          },
+          "p": {
+            "zh": "4000 页 × 800 token = 320 万 token。先看物理账：128k 窗口只装得下 160 页，整库塞窗口要分 25 轮轮流装——一问轮 25 次不现实。再算钱账：整库一问 3.2M token × 3 美元/百万 = 9.6 美元；检索后 top-5 约 4000 token = 0.012 美元，800 倍差距全部省在窗口外。一次性成本：建索引 embed 3.2M token × 0.02 美元/百万 ≈ 0.064 美元，10 分钟跑完。日账：40 问一天，整库方案 384 美元，检索方案 0.48 美元——月账 11,520 对 14.4 美元。分项核对：9.6 = 3.2M×3÷百万；0.012 = 5×800×3÷百万；384 = 9.6×40；14.4 = 0.48×30。",
+            "en": "4,000 pages × 800 tokens = 3.2M tokens. First the physics: a 128k window holds 160 pages, so stuffing the whole library takes 25 rotating passes — 25 passes per question is not realistic. Now the money: one whole-library question costs 3.2M tokens × $3/M = $9.6; after retrieval, top-5 is ~4,000 tokens = $0.012 — the 800-fold gap is saved entirely outside the window. One-time cost: embedding 3.2M tokens at $0.02/M ≈ $0.064, done in 10 minutes. Daily ledger: 40 questions a day — whole-library $384, retrieval $0.48; monthly, $11,520 vs $14.4. Check the parts: 9.6 = 3.2M×3÷1M; 0.012 = 5×800×3÷1M; 384 = 9.6×40; 14.4 = 0.48×30."
+          },
+          "deep": {
+            "zh": "为什么成本账要算到「每问」？因为单问成本和命中率一样是运行时读数——每问都在窗口外花一次检索，量纲恒定才好进日志、画控制图。对照第 84 天宣读会的 20 分钟 0 美元：阶段四的日常读数（命中率＋单问成本）同样零新增现金——0.012 是模型推理的既有支出，本地索引毫秒级不加钱；真正的新增只有工时：首轮标 40 题 gold 一下午，之后每次改切块或换重排器，重跑 40 题只要 4 分钟。账要盯的从「贵不贵」变成「稳不稳」。",
+            "en": "Why price the ledger per question? Because per-question cost, like hit rate, is a runtime reading — every question pays one retrieval outside the window, and a constant unit is what fits a log and a control chart. Against day 84's 20-minute $0 reading: stage four's daily readings (hit rate plus per-question cost) also add zero new cash — the $0.012 is existing inference spend and the local index adds nothing at millisecond speed; the only real addition is labor: one afternoon to label 40 gold pages, then 4 minutes to re-run the set each time chunking or the reranker changes. What the ledger watches shifts from 'is it expensive' to 'is it stable'."
+          }
+        },
+        {
+          "h": {
+            "zh": "误区：命中对得上 ≠ 答案对",
+            "en": "Misconception: hits matching gold ≠ a right answer"
+          },
+          "p": {
+            "zh": "两个打破直觉的点。①余弦相似度只保证「用词相近」，不保证「回答所需」：问「每晚报销上限」，top-5 可能全在讲报销流程，gold 那块「差旅标准 §3」一块没进窗口——模型照着流程页自信作答，引用的块号全部真实存在。②窗口里没有的材料不会触发「去查参数」：模型要么说「材料里没有」，要么滑向参数知识补一句——后者就是幻觉路径。所以判分尺看 gold 命中，不看「答案听起来对」；今天考卷里那道命中 3 块的题换一道 gold 全没进的题，分数立刻见分晓。",
+            "en": "Two intuition-breakers. (1) Cosine similarity guarantees 'similar wording', not 'what the answer needs': ask for the nightly reimbursement cap and top-5 may be five chunks about the reimbursement process while the gold chunk 'Travel Standard §3' never enters the window — the model answers confidently off the process pages, and every cited chunk number really exists. (2) Material missing from the window does not trigger 'go check my parameters': the model either says 'not in the material' or slides into parameter knowledge to fill the gap — the latter is the hallucination path. So the grader reads gold hits, not 'sounds right'; swap today's 3-hit question for one whose gold never reaches top-5 and the score tells you instantly."
+          },
+          "deep": {
+            "zh": "为什么「引用真实」反而危险？因为引用给了答案一张不需要的信任状——块号真实存在只证明「材料在库里」，不证明「这段材料支持这句话」。人核对引用的直觉是「有引用就放心」，恰好把检索失败掩护掉了。第 86 天四扇门回收时，检索扇的门读数就是 gold 命中率；引用核对降级成抽检项——每 20 条人工抽 1 条对读，因为全量对读的成本等于把宣读会重新开成辩论会，那是第 49 天踩过的坑。",
+            "en": "Why is a 'real citation' dangerous? Because a citation hands the answer an unearned credential — a chunk number existing proves only 'the material is in the library', not 'this passage supports this sentence'. The human instinct of 'it has a citation, so I can relax' is exactly what camouflages retrieval failure. When day 86 recycles the four gates, the retrieval gate's reading is the gold hit rate; citation checking gets demoted to spot-checks — 1 in 20 read by hand, because checking everything costs the same as reopening the reading as a debate, the pit day 49 already fell into."
+          }
+        },
+        {
+          "h": {
+            "zh": "延伸：四扇门换量纲重挂",
+            "en": "Extension: the four gates re-hung in new units"
+          },
+          "p": {
+            "zh": "阶段三的四件套今天只换量纲、不换语法：判据预写——「gold 命中率是否连续 15 点在带内」第 86 天预写进判据；守门席读数——每天 40 问的命中读数入日志；控制图——命中率 p 图（每问命中与否是二项分布），p̄ 初值来自今天首轮试跑：40 题命中 33 题 = 82.5%；预案——命中率跌破下限时先查切块再查重排器的排查单，现在写成两行。第 86 天四扇门回收，把这四件逐扇挂上检索量纲；第 112 天阶段四收官，考卷从 40 题长到全量。",
+            "en": "Stage three's four pieces change units today, not grammar: pre-written criteria — 'has the gold hit rate held 15 points in band' gets pre-written into the criterion on day 86; gatekeeper readings — each day's 40-question hit readings enter the log; the control chart — a p-chart of hit rate (each question hitting or not is binomial), with the initial p̄ from today's first run: 33 of 40 hit = 82.5%; the contingency plan — a two-line sweep sheet for a rate below the lower band: check chunking first, then the reranker. Day 86 recycles the four gates one by one into retrieval units; day 112 seals stage four as the exam grows from 40 questions to full coverage."
+          },
+          "deep": {
+            "zh": "为什么语法可以原样交棒？因为四件套管的从来不是「测什么」，是「怎么让读数说话」——量纲从延迟换成命中率，语法一层不用改。这正是第 84 天宣读会验证过的：判据锁问题形状、读数按日入账、出界前哨先响。阶段四 28 天要练的不是新仪式，是把同一套语法挂到新量纲上——今天先挂第一个：检索命中率。它有两个口径（top-5 含 1 块 gold 即算命中，还是 gold 全中才算命中），明天预写判据时二选一定死，今天两种都记。",
+            "en": "Why does the grammar hand over intact? Because the four pieces never governed 'what to measure' — they govern 'how readings get to speak'; swap the unit from latency to hit rate and not one layer changes. That is what day 84's reading verified: criteria lock the question's shape, readings enter the log daily, the alarm rings before the line breaks. Stage four's 28 days practice no new ceremony — they practice hanging the same grammar on a new unit, and today the first one goes up: retrieval hit rate. It has two possible definitions (a single gold chunk in top-5 counts, or all gold chunks must hit); tomorrow's pre-written criterion picks one, and today both get recorded."
+          }
+        }
+      ],
+      "action": {
+        "h": {
+          "zh": "动手（15 分钟）",
+          "en": "Hands-on (15 min)"
+        },
+        "p": {
+          "zh": "给你的知识库立第一份检索集：① 挑 10 道真实业务问题，每道标注 gold 页码——这道题必须命中哪几块。（提示：gold 标「该命中的材料」，不是「答案在哪段」——标答案会把生成层混进考卷。）② 跑一遍检索，记每题命中块并算命中率：top-5 含 ≥1 块 gold 算命中、gold 全中算全中，两种口径都记。（提示：第 86 天预写判据要二选一。）③ 挑一道 gold 全没进的题，读那 5 块材料：是答错了，还是照着错的材料答对了？（提示：这就是检索盲区样本——先记用词差在哪，别急着改切块。）",
+          "en": "Build your library's first retrieval set: (1) pick 10 real business questions and label each with gold pages — which chunks must be hit. (Hint: gold labels 'the material that must be hit', not 'where the answer lives' — labeling answers mixes the generation layer into the exam.) (2) Run retrieval once, note each question's hit chunks and compute the rate under both definitions: ≥1 gold chunk in top-5 counts, and all-gold-counts. (Hint: day 86's pre-written criterion must pick one.) (3) Take a question whose gold never made top-5 and read those 5 chunks: did the model answer wrong, or answer 'right' off the wrong material? (Hint: that is your retrieval blind-spot sample — note where its wording diverges from gold before touching chunking.)"
+        }
+      },
+      "takeaway": {
+        "zh": "RAG 把「答对」拆成检索＋阅读理解：4000 页库 320 万 token 装不进窗口，检索递 top-5，单问 $9.6 变 $0.012。阶段四先换考卷——40 题检索集、每题标 gold 页码，判分尺看命中不看听感；四件套语法原样、量纲换成命中率。",
+        "en": "RAG splits 'being right' into retrieve plus read: a 4,000-page library is 3.2M tokens a window cannot hold; retrieval hands over top-5, $9.6 → $0.012 per question. Stage four swaps the exam first — a 40-question retrieval set with gold pages labeled, the grader reading hits not vibes; the grammar hands over intact, its unit becomes hit rate."
+      },
+      "anim": {
+        "tpl": "rag",
+        "hook": {
+          "zh": "模型不知道的事，让它先翻资料——翻得准不准，今天起有考卷。",
+          "en": "What the model doesn't know, it looks up first — and from today, the lookup has its own exam."
+        },
+        "question": {
+          "zh": "问：供应商入围的资质门槛是多少？",
+          "en": "Q: What's the qualification bar for vendor shortlisting?"
+        },
+        "docTag": {
+          "zh": "知识库 · 10 块（示意）",
+          "en": "Knowledge base · 10 chunks (illustrative)"
+        },
+        "pages": [
+          {
+            "zh": "采购制度",
+            "en": "Purchasing",
+            "hit": false
+          },
+          {
+            "zh": "供应商名录",
+            "en": "Vendors",
+            "hit": true
+          },
+          {
+            "zh": "资质标准",
+            "en": "Qual bar",
+            "hit": true
+          },
+          {
+            "zh": "入围流程",
+            "en": "Shortlisting",
+            "hit": true
+          },
+          {
+            "zh": "合同模板",
+            "en": "Contracts",
+            "hit": false
+          },
+          {
+            "zh": "审计报告",
+            "en": "Audit",
+            "hit": false
+          },
+          {
+            "zh": "质量体系",
+            "en": "Quality",
+            "hit": false
+          },
+          {
+            "zh": "售后条款",
+            "en": "After-sales",
+            "hit": false
+          },
+          {
+            "zh": "数据安全",
+            "en": "Data sec",
+            "hit": false
+          },
+          {
+            "zh": "采购历史",
+            "en": "History",
+            "hit": false
+          }
+        ],
+        "arrowLabel": {
+          "zh": "⇣ 检索 · 粗排 top-20 → 重排 top-5",
+          "en": "⇣ retrieve · rough top-20 → rerank top-5"
+        },
+        "windowTag": {
+          "zh": "窗口 · 只装重排后的 5 块",
+          "en": "Window · only the reranked 5"
+        },
+        "answer": {
+          "zh": "答：注册资金 ≥500 万、近三年无重大处罚（资质标准 §2）",
+          "en": "A: Paid-in capital ≥ ¥5M, no major penalties in 3 years (Qual Bar §2)"
+        },
+        "statsZh": [
+          {
+            "num": "3.2M",
+            "cap": "整库塞窗口 · 装不下"
+          },
+          {
+            "num": "$0.012",
+            "cap": "检索 top-5 · 单问输入"
+          },
+          {
+            "num": "800×",
+            "cap": "对比整库 $9.6 一问"
+          }
+        ],
+        "statsEn": [
+          {
+            "num": "3.2M",
+            "cap": "whole library · won't fit"
+          },
+          {
+            "num": "$0.012",
+            "cap": "top-5 per question"
+          },
+          {
+            "num": "800×",
+            "cap": "vs $9.6 whole-library"
+          }
+        ],
+        "note": {
+          "zh": "示意：知识库切成 10 块演示（实际 4000 块、每块 ≈800 token，输入价 3 美元/百万 token）。粗排比用词、重排比语义，窗口只装重排后的 5 块；模型对着原文阅读理解，答案回指块号。gold 页码没进窗口的题，今天起记成检索失分——它不再伪装成答错。",
+          "en": "Illustrative: the library is shown as 10 chunks (in practice 4,000 chunks of ~800 tokens each, $3 per million input tokens). Rough ranking compares wording, the reranker compares meaning, and the window holds only the reranked 5; the model reads the originals and the answer points back to chunk numbers. A question whose gold pages never entered the window now scores as a retrieval miss — it no longer disguises itself as a wrong answer."
+        },
+        "coverHook": {
+          "zh": "4000 页塞不进窗口——检索递 5 块，$9.6 变 $0.012",
+          "en": "4,000 pages won't fit — retrieval hands over 5: $9.6 → $0.012"
+        },
+        "viz": [
+          {
+            "routes": [
+              {
+                "tag": "参数知识：更新重训",
+                "cls": "",
+                "verdict": "✗ 周级起步 · 无法溯源",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "窗口知识：改文档重建索引",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "✓ 分钟级 · 可回指块号",
+                "vcls": ""
+              }
+            ],
+            "label": "知道什么挪到窗口外：模型只做阅读理解",
+            "en": "Knowledge moves outside the window; the model only reads"
+          },
+          {
+            "routes": [
+              {
+                "tag": "答案对错一刀切",
+                "cls": "",
+                "verdict": "✗ 检索生成混一起",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "gold 页码判分",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "✓ 只考检索层",
+                "vcls": ""
+              }
+            ],
+            "label": "先换考卷：gold 页码把误差拆成两问",
+            "en": "Swap the exam first: gold pages split the error in two"
+          },
+          {
+            "chips": [
+              {
+                "tag": "整库 3.2M"
+              },
+              {
+                "tag": "→",
+                "alt": true
+              },
+              {
+                "tag": "top-5 4k"
+              },
+              {
+                "tag": "→",
+                "alt": true
+              },
+              {
+                "tag": "$9.6→$0.012",
+                "merged": true
+              }
+            ],
+            "label": "800 倍省在窗口外：月账 $11,520 变 $14.4",
+            "en": "800× saved outside the window: $11,520 → $14.4 a month"
+          },
+          {
+            "routes": [
+              {
+                "tag": "「5 块全命中了」",
+                "cls": "",
+                "verdict": "✗ gold 一块没进",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "「引用页码都真实」",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "✗ 不证明支持这句话",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "「没有就去查参数」",
+                "cls": "",
+                "verdict": "✗ 幻觉路径",
+                "vcls": " materin-learn-viz__route-word--bad"
+              }
+            ],
+            "label": "命中页码对得上 ≠ 答案对",
+            "en": "Hits matching gold ≠ the answer being right"
+          },
+          {
+            "routes": [
+              {
+                "tag": "第 86 天 · 四扇门回收",
+                "cls": "",
+                "verdict": "判据预写检索量纲",
+                "vcls": ""
+              },
+              {
+                "tag": "每天 · 守门席读数",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "40 问命中率入日志",
+                "vcls": ""
+              },
+              {
+                "tag": "第 112 天 · 阶段四收官",
+                "cls": "",
+                "verdict": "考卷长到全量",
+                "vcls": ""
+              }
+            ],
+            "label": "语法原样交棒：量纲换成命中率",
+            "en": "The grammar hands over intact; the unit becomes hit rate"
+          }
+        ]
+      }
     }
   ]
 }
