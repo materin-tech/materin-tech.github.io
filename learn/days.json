@@ -21082,6 +21082,327 @@
           }
         ]
       }
+    },
+    {
+      "n": 86,
+      "stage": 4,
+      "week": 13,
+      "tpl": "bench",
+      "date": "2026-12-19",
+      "title": {
+        "zh": "四扇门：换量纲重挂",
+        "en": "Four gates, new units"
+      },
+      "subtitle": {
+        "zh": "阶段四第二课。四件套语法原样、量纲换成检索：判据预写「gold 全中算命中、连续 15 点在带内」，读数 40 问日巡 8 分钟，p 图闸线 0.645–1.000 从 p̄=0.825 算出，预案两行先切块后重排器——带内不动，判决只认出界。",
+        "en": "Stage four's second lesson. The four-piece grammar travels intact, its unit becomes retrieval: criteria pre-written as 'all gold pages must hit, 15 points in band', readings run 40 questions in 8 minutes a day, the p-chart band 0.645–1.000 computed from p̄=0.825, and a two-line plan — chunking first, then the reranker. In band, do nothing; verdicts read excursions only."
+      },
+      "sections": [
+        {
+          "h": {
+            "zh": "机制：四扇门逐扇换量纲",
+            "en": "Mechanism: four gates, re-hung one by one"
+          },
+          "p": {
+            "zh": "阶段三的四件套今天逐扇挂上检索量纲。扇一判据：三问沿用第 66 天的形状——命中率有没有出界？形态信号有没有成立？输入侧查了什么、改了什么？——判据正文今天预写进策略段：主口径定死「top-5 含全部 gold 页码才算命中」（第 85 天两口径二选一），稳定问句定死「gold 命中率是否连续 15 点在带内」。扇二读数：每天 40 问跑检索集，命中率与单问成本两行读数入守门席日志，外加引用对读抽检每 20 条抽 1 条。扇三控制图：命中率画 p 图——每问命中与否是二项分布，p̄ 初值取第 85 天首轮试跑 33/40＝0.825，σ＝√(p̄(1−p̄)/n)＝√(0.825×0.175/40)≈0.060，3σ 闸线 0.825±0.180：下限 0.645、上限 1.005 超出 1 截平到 1.000——一天命中 25/40（0.625）出界、26/40（0.650）还在带内，判决就在这两个数之间。扇四预案：命中率跌破下限的排查单两行——先查切块（语料或分块参数动过没），再查重排器（模型或版本动过没），今天写成正文。",
+            "en": "Stage three's four pieces re-hang onto retrieval units one gate at a time. Gate one, criteria: the three questions keep day 66's shape — did the rate leave the band? did a shape signal hold? what was swept, what changed? — and the criterion body is pre-written into the strategy section today: the primary definition locks in as 'a hit means top-5 contains every gold page' (day 85's two definitions, one chosen), and the stability question locks in as 'has the gold hit rate held 15 consecutive points in band'. Gate two, readings: 40 questions run through the retrieval set daily, two lines — hit rate and per-question cost — into the gatekeeper log, plus citation spot-checks of 1 in 20. Gate three, the control chart: hit rate plots as a p-chart — each question hitting or not is binomial; the initial p̄ takes day 85's first run, 33/40＝0.825; σ＝√(p̄(1−p̄)/n)＝√(0.825×0.175/40)≈0.060; the 3σ band is 0.825±0.180: lower limit 0.645, upper limit 1.005 clipped to 1.000 — a day at 25/40 (0.625) breaks the lower limit, 26/40 (0.650) stays in band, and the verdict lives between those two numbers. Gate four, the plan: a two-line sweep sheet for a rate below the lower band — check chunking first (did the corpus or chunking parameters move?), then the reranker (did the model or its version move?) — written into the body today."
+          },
+          "deep": {
+            "zh": "为什么四扇能原样重挂？因为四件套管的是「读数怎么说话」，不管「读数是什么」——量纲从延迟换成命中率，判据锁的还是问题形状，读数入的还是同一本日志，闸线算法还是 3σ。p 图和阶段三的控制图在数学上同构：单点判据是 3σ，形态判据是连侧与趋势，全部阈值从数据算出——这正是第 78 天「刻度随窗口重标」的检索版：切块一改 p̄ 就变，闸线跟着重算，判据问句一个字不动。上限截平也是 p 图的老规矩：UCL 算出超过 1 就取 1——命中率不可能超过 100%，不截平的图会让「贴顶」被误读成异常。上限贴顶本身是个信号：p̄=0.825 偏高，向上几乎没有报警空间，检测力全部压在下限一侧——所以排查单只往下写，不往上写。",
+            "en": "Why do the gates re-hang intact? Because the four pieces govern 'how readings speak', not 'what the readings are' — swap the unit from latency to hit rate and the criteria still lock question shapes, the readings still enter the same log, and the band is still 3σ. The p-chart is mathematically isomorphic to stage three's control chart: the single-point criterion is 3σ, shape criteria are runs and trends, every threshold computed from data — day 78's 'scales re-label with the window', now in retrieval units: change the chunking and p̄ changes, the band recomputes, and not one word of the criterion questions moves. Clipping the upper limit is old p-chart practice: if the computed UCL exceeds 1, take 1 — a hit rate cannot exceed 100%, and an unclipped chart would let 'touching the ceiling' be misread as an anomaly. The ceiling itself is a signal: p̄=0.825 is high, there is almost no alarm room on the upside, and all detection power presses on the lower limit — which is why the sweep sheet only looks down."
+          }
+        },
+        {
+          "h": {
+            "zh": "为什么这样设计：判据先预写，闸线后算出",
+            "en": "Design: criteria pre-written, limits computed after"
+          },
+          "p": {
+            "zh": "「预写判据」和「算出闸线」发生在同一天，但先后顺序是刻意排的：判据问句先定死（连续 15 点、主口径全中），闸线数值才从 p̄ 算出（0.645–1.000）。反过来先算闸线再写问句，问句就会被数值牵着走——首轮 82.5% 看着不算漂亮，写问句的人会手软放宽到 ±2σ，闸线就失去「从数据算出」的合法性，退化成第 49 天判据临场定的裸迁移。主口径选「gold 全中」而不是「含 1 块即中」也有一笔账：答对一道资格题，注册资金线和无处罚记录缺一块就答错——考卷要的是答案需要的全部材料，不是材料到了一部分。次口径「含 1 块即中」今天起并行记录、不判分：主口径跌了而次口径没跌，说明 gold 其实在 top-20 里、是被重排挤掉的——排查单第一行的切块怀疑直接减半，这是两口径并记换来的定位能力。",
+            "en": "Pre-writing the criteria and computing the limits happen on the same day, but the order is deliberate: the criterion questions lock first (15 consecutive points, all-gold primary), then the band computes from p̄ (0.645–1.000). Compute first and write the questions after, and the questions get dragged by the numbers — a first run of 82.5% does not look pretty, so the hand writing the questions softens the band to ±2σ, and the limit loses its legitimacy of 'computed from data', degrading into day 49's bare migration with criteria improvised on the spot. The primary definition picks 'all gold' over 'one gold chunk counts' for a ledger reason too: answering a qualification question right needs both the capital line and the penalty record — miss one chunk and the answer is wrong; the exam demands all the material the answer needs, not part of it. The secondary definition ('one gold counts') records in parallel from today without grading: if the primary drops while the secondary holds, the gold pages were in top-20 all along and the reranker squeezed them out — the sweep sheet's first suspect, chunking, gets cut in half. That is the localization power the dual definition buys."
+          },
+          "deep": {
+            "zh": "为什么阈值必须从数据算出、不能拍？拍出来的阈值只有两种死法：拍松了（±2σ）漏检——真漂移在带里游几个月没人看见；拍紧了（±1σ）误报——每隔几天响一次，第二周开始没人再信哨。3σ 不是玄学是经济学：双侧误报率约 0.27% 每点，连续 15 点内误响概率约 4%（核对：1−0.9973¹⁵≈0.04）——一个月一次「狼来了」刚好还在信任预算之内。这也是判据「锁形状不锁数值」的完整含义：形状（几 σ、几点、哪问）预写在判据正文里，数值（0.645）是数据经过形状算出来的读数——第 84 天宣读会验证过的「宣读只执行」，从今天起在阶段四成立：以后任何人质疑闸线，回答是「重算一遍 p̄」，不是「开会讨论」。",
+            "en": "Why must the threshold be computed, never guessed? A guessed threshold dies one of two ways: too loose (±2σ) and it misses — real drift swims inside the band for months unnoticed; too tight (±1σ) and it cries wolf — ringing every few days, distrusted by week two. 3σ is not mysticism, it is economics: the two-sided false-alarm rate is about 0.27% per point, and the chance of one false ring inside 15 consecutive points is about 4% (check: 1−0.9973¹⁵≈0.04) — one 'wolf!' a month sits just inside the trust budget. This is the full meaning of 'criteria lock the shape, not the value': the shape (how many σ, how many points, which questions) is pre-written in the criterion body, and the value (0.645) is what the data computes through that shape — day 84's verified 'the reading only executes' starts holding in stage four today: challenge the limit and the answer is 'recompute p̄', not 'call a meeting'."
+          }
+        },
+        {
+          "h": {
+            "zh": "算一笔账：每天 8 分钟买下限哨",
+            "en": "The math: 8 minutes a day buys the lower-limit alarm"
+          },
+          "p": {
+            "zh": "先列分项再写总数。四扇门回收当天的一次性账：预写判据 10 分钟（三问沿用、主口径二选一写进正文）、闸线计算 2 分钟（p̄、σ、上下限各一行）、排查单成文 3 分钟——合计 15 分钟、新增现金 0 美元。日常账：40 问重跑 4 分钟（第 85 天口径）、命中率与成本两行打点 2 分钟、引用对读抽检 1 条 2 分钟——合计每天 8 分钟、新增现金 0 美元（0.48 美元判分是既有推理支出，月账 14.4 美元已在第 85 天入账）。核对：4＋2＋2＝8；15＝10＋2＋3。对照反事实：无下限哨、命中跌破 0.645 靠用户投诉发现——按平均晚 5 天计，200 问带伤答案 × 每条人工补核 2 分钟＝400 分钟≈6.7 小时返工；四扇门每天 8 分钟买的，正是把这 6.7 小时换成「出界次日一次 8 分钟排查」。",
+            "en": "Itemize first, then total. The one-time ledger of re-hanging the four gates: pre-writing the criteria 10 minutes (the three questions carried over, the primary definition chosen and written into the body), computing the band 2 minutes (one line each for p̄, σ, the limits), drafting the sweep sheet 3 minutes — 15 minutes total, $0 new cash. The daily ledger: re-running 40 questions 4 minutes (day 85's rate), plotting the two reading lines 2 minutes, one citation spot-check 2 minutes — 8 minutes a day, $0 new cash (the $0.48 of grading is existing inference spend; the $14.4 monthly line already sits on day 85's ledger). Check: 4＋2＋2＝8; 15＝10＋2＋3. The counterfactual: no lower-limit alarm, the rate breaks 0.645 and only user complaints reveal it — at an average 5 days late, 200 wounded answers × 2 minutes of manual re-checking each＝400 minutes≈6.7 hours of rework; the 8 daily minutes buy exactly that trade — 6.7 hours swapped for one 8-minute sweep the day after the excursion."
+          },
+          "deep": {
+            "zh": "为什么账要分「一次性」和「日常」两层？因为四扇门的成本结构和阶段三的闸线一模一样：判据预写是一次性投资，读数是日常折旧——混在一笔账里，要么高估门槛（「太麻烦了不挂」），要么低估负担（「挂了就完事」）。「0 美元新增现金」也值得说透：命中率不是新花钱买的读数，是 40 问判分的副产品——判分本来就要跑，读数只是把跑完的结果多抄一行。副产品读数是阶段四最便宜的一类证据：对照裸迁移的教训（第 49 天验收日重判 1.31 美元），它把「验收」从一场专门的会，变成日常本来就要做的事里顺手记下的一行字——证据的生产成本从「专项预算」降到了「边际为零」。",
+            "en": "Why split the ledger into 'one-time' and 'daily'? Because the four gates' cost structure mirrors stage three's band: pre-writing is a one-time investment, readings are daily depreciation — merge them and you either overstate the barrier ('too much ceremony, skip it') or understate the burden ('hang it and forget it'). The '$0 new cash' line deserves unpacking too: the hit rate is not a reading bought with new money — it is a by-product of the 40-question grading that was going to run anyway; the reading just copies one extra line off a run already paid for. By-product readings are stage four's cheapest evidence: against bare migration's lesson (day 49's $1.31 acceptance-day re-grade), they turn 'acceptance' from a dedicated meeting into one line noted in passing inside work that happens daily — the cost of producing evidence drops from 'a special budget' to 'zero at the margin'."
+          }
+        },
+        {
+          "h": {
+            "zh": "误区：把带内涨落当信号",
+            "en": "Misconception: reading in-band noise as signal"
+          },
+          "p": {
+            "zh": "三个打破直觉的点。①82.5% 不等于 17.5% 的题要修：40 问命中 33，剩下 7 问里有几问只是二项分布的自然涨落——明天可能 35/40，后天 31/40，都在带内；逐点抢救（改切块、换重排器）是把噪声当手艺，闸线就是这么被来回拧坏的。带内的正确动作是不动，攒 15 点。②「p̄ 定了就不用再管」是错的：p̄ 是刻度不是常数——下次改切块大小或换 embedding 模型，旧 p̄ 立刻变成旧刻度，闸线必须按新一轮首跑重算，否则下限 0.645 量的是一把已经不存在的尺子。③「满分日 40/40 值得庆祝」也未必：上限贴顶的图上，40/40 是贴线点；连续多个满分日反而说明考卷太容易——gold 全是高频块，检索闭着眼也能中。这正是第 85 天说的「考卷长到全量」要解决的事：该换题、加难度了，不是该开香槟了。",
+            "en": "Three intuition-breakers. (1) 82.5% does not mean 17.5% of questions need fixing: of 40 questions, 33 hit and a few of the remaining 7 are just binomial noise — tomorrow might be 35/40, the day after 31/40, all in band; rescuing point by point (tweaking chunking, swapping the reranker) treats noise as craft, and that is exactly how bands get twisted out of shape. The correct in-band action is nothing — accumulate 15 points. (2) 'p̄ is set, so it needs no more care' is wrong: p̄ is a scale, not a constant — the next chunking change or embedding swap turns the old p̄ into an old scale, and the band must recompute from the new first run; otherwise the 0.645 lower limit measures a ruler that no longer exists. (3) 'A perfect 40/40 day calls for champagne' — not necessarily: on a chart whose upper limit sits at the ceiling, 40/40 is a line-touching point; consecutive perfect days more likely mean the exam is too easy — every gold page is a high-frequency chunk retrieval cannot miss. That is what day 85's 'the exam grows to full coverage' exists to fix: time to swap questions and add difficulty, not to celebrate."
+          },
+          "deep": {
+            "zh": "为什么「逐点抢救」在控制图上是禁忌？因为对稳定过程的每次干预都往方差里加自己的方差：每问掉档就调一次参数，参数游走的波动叠加在过程本身的波动上，图越调越抖——哨越响、越不敢关、越不敢关越调，恶性循环的入口就是第一次「善意的抢救」。判据问句「连续 15 点在带内」的「连续」二字，就是给干预冲动设的冷却期：不到 15 点，任何单点的涨落都不构成动手的理由。这不是消极等待，是把「什么才算证据」定死——单点是意见，15 点才是读数。阶段三第 82 天的哨响之所以合法，正因为它抓的是形态（五点同侧）而不是单点：形态信号和 3σ 单点判据是互补的两层网，今天原样带进 p 图。",
+            "en": "Why is 'rescuing point by point' taboo on a control chart? Because every intervention into a stable process adds its own variance to the process variance: adjust a parameter for every dropped question and the parameter's wandering stacks on top of the process's own wobble, the chart jitters more with each fix — the alarm rings more, trust falls, hands reach for the dials again, and the vicious circle's entrance is the first well-meaning rescue. The word 'consecutive' in '15 consecutive points in band' is precisely a cooling-off period for that impulse: before 15 points, no single point's wobble justifies touching anything. This is not passive waiting — it is locking down 'what counts as evidence': a single point is an opinion, 15 points are a reading. Day 82's alarm was legal precisely because it caught a shape (five same-side points), not a single point: shape signals and the 3σ single-point criterion are two complementary nets, and both travel into the p-chart today."
+          }
+        },
+        {
+          "h": {
+            "zh": "延伸：p̄ 是刻度，判决只认出界",
+            "en": "Extension: p̄ is a scale; verdicts read excursions"
+          },
+          "p": {
+            "zh": "四扇门挂完，阶段四的语法完整上线：判据预写（三问＋主口径全中）、读数日巡（每天 8 分钟）、控制图（p 图 0.645–1.000）、预案两行（先切块后重排器）。从第 87 天起每次动检索参数——换重排器、调块大小、改 embedding——流程固定三步：改前抄当天读数当基线，改后重跑 40 题记新点，看点落在带的哪一侧——落回带内且贴中线才算真提升，单点冲高大概率是涨落。考卷本身也在生长：40 题长到全量是第 112 天收官的事，中途每逢语料大改，gold 页码要重标一遍（第 85 天的教训：考卷不能被调参者自己批改）。判分尺仍是第 22 天的口径：读数说话——p̄ 是刻度，带内是噪声，判决只认出界和形态。",
+            "en": "With the four gates hung, stage four's grammar is fully live: criteria pre-written (three questions＋the all-gold primary), daily readings (8 minutes), the control chart (p-chart 0.645–1.000), and the two-line plan (chunking first, then the reranker). From day 87 on, every retrieval parameter change — a reranker swap, a chunk-size tweak, a new embedding — follows the same three steps: copy the day's reading as the baseline before the change, re-run the 40 questions after, and read which side of the band the new point lands on — back in band and near the centerline is a real gain; a single-point spike is most likely noise. The exam itself keeps growing: 40 questions to full coverage is day 112's closing act, and any major corpus change along the way means re-labeling the gold pages (day 85's lesson: the exam must not be graded by the person tuning it). The grader still follows day 22's standard: readings speak — p̄ is a scale, in-band is noise, and verdicts read excursions and shapes only."
+          },
+          "deep": {
+            "zh": "为什么延伸页反复说「刻度」不说「分数」？因为两者的用法相反：分数是被追求的对象（越高越好，追求会扭曲行为——为分刷题）；刻度是被读的对象（它只描述过程现在在哪，读它的人不欠它一个好看的数）。四扇门挂完后，命中率从「考核指标」变成「过程读数」——没人因为命中率跌 2 个点被追责，只有出界触发排查单。这个身份转换是控制图最深的一层：它把质量从「人的表现」挪到「过程的状态」，把改进从「冲刺」变成「读数→排查→调整→再读数」的循环。阶段四后面 26 天练的都是这个循环的不同切口：重排器是第 87 天起的第一个，切块和 embedding 在后面排队。",
+            "en": "Why does the extension keep saying 'scale' instead of 'score'? Because the two invite opposite uses: a score is pursued (higher is better, and pursuit distorts behavior — teaching to the test); a scale is read (it only describes where the process stands now, and its reader owes it no pretty number). With the gates hung, the hit rate stops being a 'performance metric' and becomes a 'process reading' — nobody gets blamed for a 2-point dip; only an excursion triggers the sweep sheet. That identity shift is the control chart's deepest layer: it moves quality from 'a person's performance' to 'a process's state', and turns improvement from a sprint into the loop of read → sweep → adjust → read again. Stage four's remaining 26 days practice this loop through different entry points: the reranker is the first from day 87, chunking and embedding queue behind it."
+          }
+        }
+      ],
+      "action": {
+        "h": {
+          "zh": "动手（15 分钟）",
+          "en": "Hands-on (15 min)"
+        },
+        "p": {
+          "zh": "给你的检索库挂第一扇门：① 预写判据——主口径二选一（gold 全中算命中，还是含 1 块算命中）写进正文，稳定问句写「连续 15 点在带内」。（提示：先写问句再算闸线，顺序反了问句会被数值牵着走。）② 算闸线——p̄ 取首轮命中率，σ＝√(p̄(1−p̄)/n)，3σ 上下限写进日志。（提示：上限算出超过 1 就取 1，这不是 bug；算完检查 25/40 和 26/40 落在闸线哪一侧。）③ 挂哨——每天重跑记两行，跌破下限先查切块再查重排器。（提示：带内的日子什么都不做，攒满 15 点才算「稳」——第一次忍住不抢救，比第一次出手更难。）",
+          "en": "Hang your retrieval library's first gate: (1) pre-write the criteria — pick the primary definition (all gold counts, or one gold counts) into the body, and write the stability question as '15 consecutive points in band'. (Hint: write the questions before computing the limits; reversed, the numbers drag the questions.) (2) Compute the band — take p̄ from your first run, σ＝√(p̄(1−p̄)/n), write the 3σ limits into the log. (Hint: a computed upper limit above 1 becomes 1 — not a bug; then check which side of the band 25/40 and 26/40 fall on.) (3) Hang the alarm — re-run daily, log two lines, and on a breach sweep chunking first, then the reranker. (Hint: in-band days mean doing nothing, and 'stable' only arrives at 15 points — resisting the first rescue is harder than making the first move.)"
+        }
+      },
+      "takeaway": {
+        "zh": "四扇门逐扇挂上检索量纲：判据预写（gold 全中算命中、连续 15 点在带内）、读数日巡 8 分钟（4＋2＋2）、p 图闸线 0.645–1.000 从 p̄=0.825 算出、预案两行先切块后重排器。量纲换了语法不换——带内是噪声，判决只认出界和形态。",
+        "en": "The four gates re-hang onto retrieval units: criteria pre-written (all gold must hit, 15 points in band), daily readings in 8 minutes (4＋2＋2), the p-chart band 0.645–1.000 computed from p̄=0.825, and a two-line plan — chunking first, then the reranker. Units change, grammar doesn't: in-band is noise, and verdicts read excursions and shapes."
+      },
+      "anim": {
+        "tpl": "bench",
+        "hook": {
+          "zh": "四扇门不新建——量纲换掉，语法原样：闸线从 p̄ 算出，不从情绪拍出。",
+          "en": "The four gates aren't rebuilt — the unit swaps, the grammar stays: limits computed from p̄, not guessed from mood."
+        },
+        "coverHook": {
+          "zh": "p̄=0.825：四扇门挂量纲，闸线算出不拍出",
+          "en": "p̄=0.825: four gates re-hung — limits computed, not guessed"
+        },
+        "models": [
+          {
+            "k": "gate1",
+            "name": {
+              "zh": "扇一 · 判据（三问＋主口径预写）",
+              "en": "Gate 1 · criteria (three questions＋primary)"
+            }
+          },
+          {
+            "k": "gate2",
+            "name": {
+              "zh": "扇二 · 读数（40 问日巡 8 分钟）",
+              "en": "Gate 2 · readings (40 questions, 8 min/day)"
+            }
+          },
+          {
+            "k": "gate3",
+            "name": {
+              "zh": "扇三 · 控制图（p 图 0.645–1.000）",
+              "en": "Gate 3 · control chart (p-chart 0.645–1.000)"
+            }
+          },
+          {
+            "k": "gate4",
+            "name": {
+              "zh": "扇四 · 预案（两行：先切块后重排）",
+              "en": "Gate 4 · plan (two lines: chunking, then rerank)"
+            }
+          }
+        ],
+        "recipes": [
+          {
+            "k": "ad_hoc",
+            "tag": {
+              "zh": "配方 A · 闸线拍脑袋：哨随手势松紧",
+              "en": "Recipe A · guessed limits: the alarm follows moods"
+            },
+            "scores": [
+              28,
+              22,
+              35,
+              26
+            ]
+          },
+          {
+            "k": "prewritten",
+            "tag": {
+              "zh": "配方 B · 判据预写＋3σ 算闸线",
+              "en": "Recipe B · pre-written criteria＋3σ limits"
+            },
+            "scores": [
+              97,
+              98,
+              96,
+              95
+            ]
+          }
+        ],
+        "readoutZh": {
+          "recipe": {
+            "num": "4 扇",
+            "cap": "判据 · 读数 · 控制图 · 预案"
+          },
+          "flip": {
+            "num": "15 点",
+            "cap": "连续在带内才算稳"
+          },
+          "noise": {
+            "num": "0 美元",
+            "cap": "读数是判分的副产品"
+          }
+        },
+        "readoutEn": {
+          "recipe": {
+            "num": "4 gates",
+            "cap": "criteria · readings · chart · plan"
+          },
+          "flip": {
+            "num": "15 points",
+            "cap": "in band, consecutively"
+          },
+          "noise": {
+            "num": "$0",
+            "cap": "readings ride on existing grading"
+          }
+        },
+        "verdictZh": "量纲换了语法不换：闸线从数据算出，不从情绪拍出——带内不动，攒 15 点。",
+        "verdictEn": "Units change, grammar doesn't: limits computed from data, not mood — in band, do nothing; wait for 15 points.",
+        "note": {
+          "zh": "示意：第 86 天四扇门挂检索量纲的成色（0–100，越高越接近「闸线可复算、哨可信任」）。闸线拍脑袋（配方 A）：主口径现场吵（28）——两口径谁也说服不了谁；问句跟着数值改（22）——82.5% 不好看就放宽到 ±2σ；哨松紧随手势（35）——这周紧下周松，第二周没人再信；漏检晚 5 天（26）——200 问带伤答案≈6.7 小时返工。判据预写（配方 B）：主口径定死 gold 全中（97）——缺一块材料即失分；三问沿用第 66 天形状（98）——量纲换、问句不动；p 图闸线从数据算出（96）——0.825±0.180、上限截平 1.0；带内不动攒 15 点（95）——逐点抢救是禁忌。核对：一次性 15 分钟（判据 10＋闸线 2＋排查单 3）＋日常 8 分钟/天（重跑 4＋打点 2＋抽检 2），新增现金 0 美元；对照无哨反事实：跌破 0.645 晚 5 天发现＝200 问×2 分钟≈6.7 小时补核。",
+          "en": "Illustrative: day 86's four gates re-hung onto retrieval units, their quality (0–100, higher means 'limits recomputable, alarm trustworthy'). Guessed limits (Recipe A): the primary definition debated live (28) — neither side convinces the other; questions dragged by numbers (22) — an ugly 82.5% gets softened to ±2σ; alarm tightness following moods (35) — strict this week, loose the next, distrusted by week two; a miss found 5 days late (26) — 200 wounded answers≈6.7 hours of rework. Pre-written criteria (Recipe B): the primary locked as all-gold (97) — one missing page costs the question; the three questions keep day 66's shape (98) — unit changes, questions don't; the p-chart band computed from data (96) — 0.825±0.180, upper limit clipped to 1.0; in-band hands off, 15 points (95) — rescuing point by point is taboo. Check: one-time 15 minutes (criteria 10＋band 2＋sheet 3)＋daily 8 minutes (re-run 4＋plot 2＋spot-check 2), $0 new cash; against the no-alarm counterfactual: a breach of 0.645 found 5 days late＝200 questions×2 minutes≈6.7 hours of re-checking."
+        },
+        "viz": [
+          {
+            "routes": [
+              {
+                "tag": "门当摆设 · 出事才看",
+                "cls": "",
+                "verdict": "✗ 投诉是唯一的哨",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "四扇逐扇挂量纲",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "✓ 语法原样带走",
+                "vcls": ""
+              }
+            ],
+            "label": "四件套只换量纲，语法原样",
+            "en": "Four pieces swap units; the grammar stays"
+          },
+          {
+            "routes": [
+              {
+                "tag": "闸线现场拍 80%",
+                "cls": "",
+                "verdict": "✗ 问句被数值牵着走",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "判据先写＋3σ 算出",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "✓ 0.645–1.000",
+                "vcls": ""
+              }
+            ],
+            "label": "判据锁形状，闸线算数值",
+            "en": "Criteria lock the shape; data computes the value"
+          },
+          {
+            "chips": [
+              {
+                "tag": "重跑 4′"
+              },
+              {
+                "tag": "→",
+                "alt": true
+              },
+              {
+                "tag": "打点 2′"
+              },
+              {
+                "tag": "→",
+                "alt": true
+              },
+              {
+                "tag": "抽检 2′"
+              },
+              {
+                "tag": "→",
+                "alt": true
+              },
+              {
+                "tag": "8′/天 · 0 美元",
+                "merged": true
+              }
+            ],
+            "label": "每天 8 分钟＝4＋2＋2，新增现金 0 美元",
+            "en": "8 min a day＝4＋2＋2, $0 new cash"
+          },
+          {
+            "routes": [
+              {
+                "tag": "带内涨落当信号",
+                "cls": "",
+                "verdict": "✗ 逐点抢救放大方差",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "p̄ 一劳永逸",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "✗ 切块一变即旧刻度",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "满分日就庆祝",
+                "cls": "",
+                "verdict": "✗ 考卷可能太容易",
+                "vcls": " materin-learn-viz__route-word--bad"
+              }
+            ],
+            "label": "带内是噪声：不动，攒 15 点",
+            "en": "In-band is noise: do nothing, accumulate 15 points"
+          },
+          {
+            "routes": [
+              {
+                "tag": "第 87 天起 · 动参数",
+                "cls": "",
+                "verdict": "基线→新点→看落点",
+                "vcls": ""
+              },
+              {
+                "tag": "语料大改 · gold 重标",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "考卷不被调参者批改",
+                "vcls": ""
+              },
+              {
+                "tag": "第 112 天 · 考卷全量",
+                "cls": "",
+                "verdict": "阶段四收官",
+                "vcls": ""
+              }
+            ],
+            "label": "p̄ 是刻度，判决只认出界",
+            "en": "p̄ is a scale; verdicts read excursions only"
+          }
+        ]
+      }
     }
   ]
 }
