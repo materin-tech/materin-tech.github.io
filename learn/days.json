@@ -21403,6 +21403,283 @@
           }
         ]
       }
+    },
+    {
+      "n": 87,
+      "stage": 4,
+      "week": 13,
+      "tpl": "duel",
+      "date": "2026-12-20",
+      "title": {
+        "zh": "重排器：比语义不比用词",
+        "en": "The reranker: meaning over wording"
+      },
+      "subtitle": {
+        "zh": "阶段四第三课。双塔粗排把问题和块各自编成向量、只比余弦——像不等于能答；交叉重排把问题和块拼进同一次注意力、判「能不能回答」。40 题对拍 33→36，每天 3 问从带伤里捞回，代价每问 800 毫秒、新增现金 0 美元；新点落带内偏上——先重标刻度，宣判等 15 点攒够。",
+        "en": "Stage four's third lesson. The bi-encoder embeds the question and each chunk separately and compares cosines — similar is not the same as needed; the cross-encoder pushes question and chunk through one attention pass and judges 'can this answer it'. The 40-question face-off moves 33→36, recovering 3 questions a day, for 800 ms per question and $0 new cash; the new point lands above centerline in band — rescale first, and the verdict waits for 15 points."
+      },
+      "sections": [
+        {
+          "h": {
+            "zh": "机制：粗排比用词，重排比语义",
+            "en": "Mechanism: rough rank compares wording, rerank compares meaning"
+          },
+          "p": {
+            "zh": "两座塔对一次全互联。双塔（粗排）把问题单独编码——一次前向得到 1536 维向量；每块离线编码一次、存进索引。打分是余弦——两个向量之间的夹角，问题和块的任何 token 之间零交互。扫 4000 块＝4000 次点积≈3 毫秒。交叉重排把问题和块拼在一起——[CLS] 问题 [SEP] 块——过一次 transformer，self-attention 让问句每个 token 直接看见块的每个 token，输出一个二分类分：「这段能否回答这个问题」。一对＝一次前向≈40 毫秒；4000 对＝160 秒，不可能。所以是两段漏斗：宽而便宜的一段毫秒级扫全库（保召回），窄而贵的一段只读 top-20 对、800 毫秒（保准确）。今天动效跑的就是这场对决：报销上限题里，余弦把 gold 块排到第 37 名，交叉重排把它顶回第 2。",
+            "en": "Two towers versus one fully-connected pass. The bi-encoder (the rough ranker) encodes the question alone — one forward pass into a 1536-dimension vector — and every chunk offline, once, into the index. The score is a cosine, the angle between two vectors, with zero token interaction between question and chunk. Sweeping 4,000 chunks＝4,000 dot products≈3 ms. The cross-encoder (the reranker) concatenates question and chunk — [CLS] question [SEP] chunk — through one transformer pass whose self-attention lets every question token see every chunk token before scoring, a binary judgment: 'can this passage answer this question'. One pair＝one forward pass≈40 ms; 4,000 pairs＝160 seconds — impossible. Hence the two-stage funnel: the wide cheap stage sweeps the whole library in milliseconds (recall), the narrow expensive stage reads only the top-20 pairs, 800 ms (precision). Today's animation runs exactly this duel on the reimbursement-cap question: cosine ranks the gold chunk 37th, the cross-encoder pulls it back to 2nd."
+          },
+          "deep": {
+            "zh": "为什么双塔敢这么省？因为它把块的编码挪到离线——查询时只付一次问题编码＋4000 次点积，而且比较从不往文本里面看。为什么交叉敢这么准？因为注意力是全互联的——「上限」这个词直接看见「300 元/天」，交互在打分之前就发生了。漏斗是算力经济学的标准解：贵而准的算子，永远放在管道最窄的那一段。",
+            "en": "Why is the two-tower side so cheap? Because it moves chunk encoding offline — at query time it pays one question encoding plus 4,000 dot products, and the comparison never looks inside the text. Why is the cross-encoder so accurate? Because attention is fully connected — the word 'cap' sees '¥300/day' directly, the interaction happens before the score does. The funnel is compute economics' standard answer: the expensive-but-precise operator always sits at the narrowest stretch of the pipe."
+          }
+        },
+        {
+          "h": {
+            "zh": "为什么这样设计：漏斗换准确率",
+            "en": "Design: the funnel buys precision"
+          },
+          "p": {
+            "zh": "重排器为什么恰好放在 top-20→top-5 这一段？三个约束夹出来的位置。①召回约束：gold 必须先活过粗排——第 86 天次口径的价值在这里兑现：主口径跌、次口径不跌，说明 gold 在 top-20 里、被重排挤掉，排查单第一行的怀疑直接砍半。②成本约束：交叉编码每对一次前向，20 对 800 毫秒装得进体验线，4000 对 160 秒装不进。③归因约束：重排器是能单独换、单独对拍的组件——「改一个参数、重跑 40 题」，正是四扇门语法要的可测层。所以漏斗每收窄一段都有账：宽段保「该中的别漏」，窄段保「进窗口的都对口」。",
+            "en": "Why does the reranker sit exactly at the top-20→top-5 stretch? Three constraints squeeze it there. (1) Recall: gold must first survive the rough pass — day 86's secondary definition cashes in here: primary drops while secondary holds means gold was in top-20 and the reranker squeezed it out, halving suspect one on the sweep sheet. (2) Cost: the cross-encoder pays one forward pass per pair — 20 pairs fit the 800 ms experience budget, 4,000 pairs (160 s) do not. (3) Attribution: the reranker is a component you can swap alone and re-grade alone — 'change one parameter, re-run the 40 questions' — exactly the measurable layer the four-gate grammar demands. Every narrowing of the funnel has a ledger: the wide stage guards 'what should hit must not be missed', the narrow stage guards 'what enters the window must answer the question'."
+          },
+          "deep": {
+            "zh": "为什么把重排器设计成「可换件」而不是和索引焊死？因为它的失败模式独立：粗排的失败是「库里没有/切块切散」，重排的失败是「该上的被挤掉」。第 86 天排查单的两行就是分开问这两种失败——接口干净，换件才能只动一层。这也是第 50 天 Agent 循环分层教训在检索层的重演：层与层之间的接口越干净，出界那天定位越快。",
+            "en": "Why design the reranker as a swappable part rather than welding it to the index? Because its failure mode is independent: the rough pass fails when 'the library lacks it or chunking scattered it', the reranker fails when 'the right chunk got squeezed out'. Day 86's sweep sheet asks these two failures in separate lines — a clean interface lets a swap touch one layer only. This is day 50's layered-loop lesson replayed in retrieval: the cleaner the interface between layers, the faster an excursion localizes."
+          }
+        },
+        {
+          "h": {
+            "zh": "算一笔账：800 毫秒买 3 问",
+            "en": "The math: 800 ms buys 3 questions"
+          },
+          "p": {
+            "zh": "先列分项再写总数。对拍账：旧重排 33/40（0.825，第 85/86 天基线）、换交叉重排 36/40（0.900），差 3 问/天。延迟账：每问粗排 5 毫秒（问题编码）＋3 毫秒（HNSW 扫 4000 块）＋重排 800 毫秒（20 对×40 毫秒）＝808 毫秒，在等待线内；40 问/天＝32 秒 GPU 时，月账 16 分钟 GPU——跑在既有推理盒上，新增现金 0 美元。反事实：不换，3 问/天带伤 × 每问人工补核 2 分钟＝6 分钟/天、每月 3 小时返工。核对：3＝36−33；0.900＝36/40；800＝20×40；32＝40×0.8；16＝32×30÷60。",
+            "en": "Itemize first, then total. The face-off ledger: old reranker 33/40 (0.825, the day 85/86 baseline), cross-encoder 36/40 (0.900) — 3 questions a day recovered. The latency ledger: per question, rough ranking 5 ms (question encoding)＋3 ms (HNSW over 4,000 chunks)＋reranking 800 ms (20×40 ms)＝808 ms, inside the waiting line; 40 questions a day＝32 GPU-seconds, monthly 16 GPU-minutes — riding the existing inference box, $0 new cash. The counterfactual: no swap, 3 wounded answers a day × 2 minutes of manual re-checking each＝6 minutes a day, 3 hours a month of rework. Check: 3＝36−33; 0.900＝36/40; 800＝20×40; 32＝40×0.8; 16＝32×30÷60."
+          },
+          "deep": {
+            "zh": "为什么账的主词是「毫秒换问数」不是「美元换准确率」？因为阶段四已经换过量纲（第 86 天）：读数是命中率与单问成本，重排器的代价落在延迟一栏（800 毫秒）而不是现金一栏——「0 美元新增现金」不是省略，是把成本记到正确的科目。对照第 85 天的 9.6→0.012：那次省的是「窗口外塞库」的现金，这次买的是「20 对全互联」的判断力——同一本日志，两个不同科目。",
+            "en": "Why is the ledger's subject 'milliseconds for questions', not 'dollars for accuracy'? Because stage four already swapped units (day 86): the readings are hit rate and per-question cost, and the reranker's price lands in the latency column (800 ms), not the cash column — '$0 new cash' is not an omission, it is booking the cost to the right account. Against day 85's 9.6→0.012: that swap saved the cash of stuffing the library into the window; this one buys judgment with 20 fully-connected passes — same log, two different line items."
+          }
+        },
+        {
+          "h": {
+            "zh": "误区：相似度高 ≠ 回答所需",
+            "en": "Misconception: high similarity ≠ what the answer needs"
+          },
+          "p": {
+            "zh": "三个打破直觉的点。①余弦只看两个向量的夹角：「差旅标准 §3」和「每晚报销上限」用词几乎不重叠，双塔把它排到第 37 名；交叉重排让「上限」直接看见「300 元/天」，把它顶回第 2——判据从「像」换成「能答」，3 问差值全部来自这一换。②重排器不是全能补丁：gold 连 top-20 都没进的问题它无能为力——那是切块或语料层的事（排查单第一行），换更强的重排器等于把第一行的故障修到第二行去。③重排分高≠答案对：重排只保证材料对口，生成层照样可能读错——引用真实、材料对口、答案仍错的链条在窗口里照样成立，判分尺仍看 gold 命中，不替生成层背书。",
+            "en": "Three intuition-breakers. (1) The cosine only reads the angle between two vectors: 'Travel Standard §3' and 'the nightly reimbursement cap' barely overlap in wording, so the two towers rank the gold chunk 37th; the cross-encoder lets 'cap' see '¥300/day' directly and pulls it back to 2nd — the criterion swaps from 'similar' to 'can answer', and the whole 3-question gap comes from that swap. (2) The reranker is not a universal patch: for questions whose gold never reaches top-20 it is powerless — that is chunking or corpus territory (the sweep sheet's first line), and upgrading the reranker repairs a line-one fault by pushing it into line two. (3) High rerank score ≠ right answer: the reranker only guarantees the material matches; the generation layer can still misread — real citations, matching material, wrong answer all coexist inside the window, and the grader still reads gold hits, never vouching for the generation layer."
+          },
+          "deep": {
+            "zh": "为什么「像不等于能答」值得单独一节？因为余弦相似度是这一层最诱人的错觉——它有数字、有排序、看起来客观，但它的语义是「两段话在向量空间里方向相近」，不是「这段话含答案」。把相似度当判据的系统失败时不会报错，只会安静地把正确材料排到 20 名开外——正是第 85 天说的「检索失分伪装成答错」。判据换成「能否回答」，失败才第一次有了自己的名字。",
+            "en": "Why does 'similar ≠ answerable' deserve its own section? Because cosine similarity is this layer's most seductive illusion — it has numbers, an ordering, an air of objectivity, but its semantics are 'two passages point in nearby directions in vector space', not 'this passage contains the answer'. A system that takes similarity as its criterion fails silently: it never errors out, it just quietly ranks the right material outside the top-20 — day 85's 'retrieval misses disguised as wrong answers'. Swap the criterion to 'can answer' and failure finally gets its own name."
+          }
+        },
+        {
+          "h": {
+            "zh": "延伸：换件循环的第一圈",
+            "en": "Extension: turn one of the swap loop"
+          },
+          "p": {
+            "zh": "重排器是四扇门挂完后的第一个可换件，也是「读数→排查→调整→再读数」循环的第一圈：改前抄基线 0.825，改后重跑 40 题记新点 0.900——落带内偏上。按第 86 天的语法，单点冲高先当涨落读，真正的动作是重标刻度：再补跑两轮（34、36，三轮取中位 36），p̄＝0.900，σ≈0.047，闸线 0.758–1.000（第 78 天：刻度随窗口重标）。宣判等证据：连续 15 点在新带内才算稳。后面排队的换件还有两个：块大小（切块一改 gold 要重标——第 85 天的教训）和 embedding 换代；40 题长到全量在第 112 天收官。",
+            "en": "The reranker is the first swappable part after the four gates hung — and turn one of the loop 'read → sweep → adjust → read again': copy the baseline 0.825 before the change, re-run the 40 questions after and record the new point 0.900 — above centerline, inside the band. By day 86's grammar a single-point spike reads as noise first, so the real action is re-scaling: two more runs (34, 36 — median of three＝36), p̄＝0.900, σ≈0.047, band 0.758–1.000 (day 78: scales re-label with the window). The verdict waits for evidence: 15 consecutive points in the new band. Two more swaps queue behind: chunk size (chunking changes force gold re-labeling — day 85's lesson) and an embedding generation swap; the exam grows to full coverage on day 112."
+          },
+          "deep": {
+            "zh": "为什么第一圈值得单独一天？因为第一圈定调：怎么对拍、怎么记账、怎么克制宣判——后面 25 天每次换件照此办理。判据问句「连续 15 点在带内」从第 86 天预写后一个字没动，变的只有 p̄ 和闸线两个数。这正是「锁形状不锁数值」的完整兑现：语法管证据的形状，数据管刻度，换件只走流程——重排器之后，每次动参数都是复制今天这一天。",
+            "en": "Why does the first turn deserve a whole day? Because the first turn sets the pattern: how to face off, how to book the ledger, how to restrain the verdict — the remaining 25 days copy this day for every swap. The criterion question '15 consecutive points in band', pre-written on day 86, has not moved one character — only the two numbers p̄ and the band changed. That is 'lock the shape, not the value' fully cashed out: the grammar governs the shape of evidence, the data governs the scale, and every future parameter change walks today's path — after the reranker, each swap is a copy of this day."
+          }
+        }
+      ],
+      "action": {
+        "h": {
+          "zh": "动手（15 分钟）",
+          "en": "Hands-on (15 min)"
+        },
+        "p": {
+          "zh": "给你的检索集换一次重排器：① 对拍——同一份索引跑两遍：纯粗排 vs 粗排＋重排，各记 gold 全中数。（提示：只动「要不要重排」这个开关，切块和索引不动，差值才归因得干净。）② 记新点——改前命中率抄进日志当基线，改后重跑 40 题记新点，看落带哪一侧；再补跑两轮取中位定新 p̄。（提示：带内偏上先别宣布胜利——单点是意见，15 点才是读数。）③ 找一道 gold 排到 20 名开外的题，对比双塔分与交叉分。（提示：找「用词像、语义远」的对照块——那是全互联注意力买到的东西。）",
+          "en": "Swap your reranker once: (1) Face off — run the same index twice: bare top-5 into the window vs rough＋rerank, recording all-gold hits under each. (Hint: touch only the 'rerank or not' switch — chunking and index stay frozen, or the delta attributes to nothing.) (2) Record the new point — copy the pre-change rate into the log as baseline, re-run the 40 questions, read which side of the band it lands on; then run twice more and take the median as the new p̄. (Hint: above centerline in band is not victory — a single point is an opinion, 15 points are a reading; recompute σ＝√(p̄(1−p̄)/n) for the new band.) (3) Find a question whose gold ranks outside the top-20 and read where its two-tower and cross scores diverge. (Hint: find the block that is 'similar in wording, far in meaning' — that is what fully-connected attention buys.)"
+        }
+      },
+      "takeaway": {
+        "zh": "重排器换判据：双塔粗排比用词，3 毫秒扫全库；交叉重排全互联判「能否回答」，800 毫秒只读 20 对。对拍 33→36，每天捞回 3 问；新点 0.900 落带内偏上——重标闸线 0.758–1.000，宣判等 15 点。",
+        "en": "The reranker swaps the criterion: the two-tower rough pass has zero token interaction and compares wording — 3 ms over the whole library; the cross-encoder is fully connected and judges 'can it answer' — 800 ms over just 20 pairs. The 40-question face-off moves 33→36, recovering 3 questions a day; the new point 0.900 lands above centerline in band — rescale p̄, band 0.758–1.000, and the verdict waits for 15 points."
+      },
+      "anim": {
+        "tpl": "duel",
+        "hook": {
+          "zh": "粗排比『像不像』，重排比『能不能答』——判据一换，3 问回门下。",
+          "en": "The rough pass asks 'how similar?'; the reranker asks 'can it answer?' — swap the criterion, 3 questions come home."
+        },
+        "prompt": {
+          "zh": "问：每晚报销上限是多少？",
+          "en": "Q: What is the nightly reimbursement cap?"
+        },
+        "rounds": [
+          {
+            "a": {
+              "zh": "报销需提交发票并经部门审批，请参考报销流程第 4 节……",
+              "en": "Reimbursement requires invoices and departmental approval — see the process, section 4…"
+            },
+            "b": {
+              "zh": "差旅标准 §3：每晚住宿上限 300 元。",
+              "en": "Travel Standard §3: lodging capped at ¥300 per night."
+            },
+            "win": "b"
+          },
+          {
+            "a": {
+              "zh": "上限可能是 300 元，也可能因城市而异，建议人工确认。",
+              "en": "It might be ¥300, or it may vary by city — suggest manual confirmation."
+            },
+            "b": {
+              "zh": "差旅标准 §3（重排顶入 top-5）：每晚 300 元，超出需事前审批。",
+              "en": "Travel Standard §3 (reranked into top-5): ¥300 a night; above it needs pre-approval."
+            },
+            "win": "b"
+          },
+          {
+            "a": {
+              "zh": "每晚 300 元。（参见《员工手册》2023 版——引用真实，但已过期）",
+              "en": "¥300 a night. (Cites the 2023 handbook — a real citation, an expired one.)"
+            },
+            "b": {
+              "zh": "差旅标准 §3（2026 修订版）：每晚 300 元，一线城市上浮需备案。",
+              "en": "Travel Standard §3 (2026 revision): ¥300 a night; tier-1 city uplifts must be filed."
+            },
+            "win": "b"
+          }
+        ],
+        "winrates": [
+          83,
+          86,
+          90
+        ],
+        "meterLabel": {
+          "zh": "gold 全中命中率（40 题对拍）",
+          "en": "gold all-hit rate (40-question face-off)"
+        },
+        "note": {
+          "zh": "示意：40 题检索集对拍（第 85/86 天基线 33/40＝0.825），换交叉重排后 36/40＝0.900。粗排 5＋3 毫秒、重排 20 对×40 毫秒，单问 808 毫秒、新增现金 0 美元。双塔比的是向量夹角（用词相近即高分），交叉重排比的是「能否回答」——「上限」在注意力里直接看见「300 元/天」。新点落带内偏上：重标 p̄＝0.900、闸线 0.758–1.000，宣判等连续 15 点。",
+          "en": "Illustrative: 40-question retrieval-set face-off (day 85/86 baseline 33/40＝0.825); after swapping to a cross-encoder reranker, 36/40＝0.900. Rough ranking 5＋3 ms, reranking 20×40 ms, 808 ms per question, $0 new cash. The two towers compare vector angles (similar wording scores high); the cross-encoder judges 'can this answer it' — 'cap' sees '¥300/day' directly in attention. The new point lands above centerline in band: rescale p̄＝0.900, band 0.758–1.000; the verdict waits for 15 consecutive points."
+        },
+        "coverHook": {
+          "zh": "33→36：换判据的重排器，每天捞回 3 问",
+          "en": "33→36: a reranker that swaps the criterion — 3 questions a day"
+        },
+        "viz": [
+          {
+            "routes": [
+              {
+                "tag": "双塔 · 零交互",
+                "cls": "",
+                "verdict": "✗ 比的是用词",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "交叉 · 全互联",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "✓ 判「能否回答」",
+                "vcls": ""
+              }
+            ],
+            "label": "两段漏斗：粗排保召回，重排保准确",
+            "en": "Two-stage funnel: recall wide, precision narrow"
+          },
+          {
+            "chips": [
+              {
+                "tag": "双塔扫全库 · 3ms"
+              },
+              {
+                "tag": "交叉读 20 对 · 800ms"
+              },
+              {
+                "tag": "贵而准 · 放最窄处"
+              }
+            ],
+            "label": "算力花在刀刃：宽进严出",
+            "en": "Compute economics: wide in, strict out"
+          },
+          {
+            "bars": [
+              {
+                "tag": "旧重排基线",
+                "val": 83,
+                "cls": "",
+                "txt": "33/40 · 0.825"
+              },
+              {
+                "tag": "交叉重排新点",
+                "val": 90,
+                "cls": " materin-learn-viz__bar--en",
+                "txt": "36/40 · 0.900"
+              },
+              {
+                "tag": "重排延迟",
+                "val": 9,
+                "cls": "",
+                "txt": "800ms/问 · 20×40ms"
+              },
+              {
+                "tag": "月账 GPU",
+                "val": 2,
+                "cls": "",
+                "txt": "16 分钟 · 0 美元"
+              }
+            ],
+            "label": "3 问/天捞回 · 新增现金 0 美元",
+            "en": "3 questions a day recovered, $0 new cash"
+          },
+          {
+            "routes": [
+              {
+                "tag": "相似度当判据",
+                "cls": "",
+                "verdict": "✗ 像 ≠ 能答",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "重排当全能补丁",
+                "cls": "",
+                "verdict": "✗ top-20 外救不了",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "重排分高＝答案对",
+                "cls": "",
+                "verdict": "✗ 生成层照样错",
+                "vcls": " materin-learn-viz__route-word--bad"
+              }
+            ],
+            "label": "换判据不换责任：两层误差分开记",
+            "en": "Swap the criterion, not the blame: two layers, two errors"
+          },
+          {
+            "routes": [
+              {
+                "tag": "改前抄基线 0.825",
+                "cls": "",
+                "verdict": "✓ 三步之一",
+                "vcls": ""
+              },
+              {
+                "tag": "改后记新点 0.900",
+                "cls": "",
+                "verdict": "✓ 带内偏上",
+                "vcls": ""
+              },
+              {
+                "tag": "重标 p̄ 与闸线",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "✓ 0.758–1.000",
+                "vcls": ""
+              }
+            ],
+            "label": "读数→排查→调整→再读数：循环第一圈",
+            "en": "Read → sweep → adjust → read again: turn one"
+          }
+        ]
+      }
     }
   ]
 }
