@@ -21680,6 +21680,323 @@
           }
         ]
       }
+    },
+    {
+      "n": 88,
+      "stage": 4,
+      "week": 13,
+      "tpl": "bench",
+      "date": "2026-12-21",
+      "title": {
+        "zh": "切块：把答案切进同一块",
+        "en": "Chunking: the answer lands whole"
+      },
+      "subtitle": {
+        "zh": "阶段四第四课。切块是数据层换件：硬切只数字数，刀口正落在答案句上，gold 被切成两半；语义边界＋50 token 重叠把跨块答案接回一块。40 题对拍 36→39；重嵌 2.0M token 0.04 美元，真成本是 2 小时 gold 重标——数据层换件先重标再读数，攒点期冻结其他参数。",
+        "en": "Stage four's fourth lesson. Chunking is a data-layer swap: hard cuts count characters and drop the blade right through answer sentences, splitting gold in two; semantic boundaries＋50-token overlap stitch cross-chunk answers back into one. The 40-question face-off moves 36→39; re-embedding 2.0M tokens costs $0.04, and the real cost is 2 hours of gold re-labeling — data-layer swaps re-label before re-reading, and freeze other parameters while points accumulate."
+      },
+      "sections": [
+        {
+          "h": {
+            "zh": "机制：切块切的是边界不是字数",
+            "en": "Mechanism: chunks cut on boundaries, not counts"
+          },
+          "p": {
+            "zh": "切块做什么：把连续文档切成索引能检到的最小单位——检索单位是块，不是页。两条路线。硬切：每 440 token 剁一刀、只数字数——「每晚住宿上限 300 元」和「超出需事前审批」恰好落在刀口两侧，gold 变成两半，检索最多命中一半，gold 全中口径直接零分。语义切：在自然边界下刀——先按标题和空行找断点，块首拼上标题路径「差旅标准 > §3」让块离开原文也自含语境，再叠 50 token 重叠——相邻块共享边界区，这句话在两块里都完整存在，怎么切都捞得回。今天动效对拍的就是两条路线×四档大小：硬切时 2048 大块排第一（gold 至少完整），语义切后 400 段落级反超（gold 完整且窗口干净）。",
+            "en": "What chunking does: cut a continuous document into the smallest unit the index can retrieve — the retrieval unit is the chunk, not the page. Two routes. Hard cut: one blade every 440 tokens, counting characters only — 'lodging capped at ¥300 a night' and 'above it needs pre-approval' land on opposite sides of the blade, gold becomes two halves, retrieval hits at most one, and the all-gold criterion scores zero. Semantic cut: drop the blade at natural boundaries — find break points by headings and blank lines, prepend the header path 'Travel Standard > §3' so the chunk carries its context out of the document, then add 50-token overlap — neighboring chunks share the boundary region, so the sentence exists whole in both, retrievable no matter where the cut falls. Today's animation face-offs both routes across four sizes: with hard cuts the 2048 mega-chunk ranks first (gold at least stays whole), after semantic cuts the 400-token paragraph overtakes (gold whole and window clean)."
+          },
+          "deep": {
+            "zh": "为什么重叠是 50 不是 200？重叠是拿重复存储买「边界容错」：50 token 约两三句话，足够让被切断的句子在两块里各复原一次；200 会把库膨胀一半、检索出来的块高度重复——重排器会看到两份几乎一样的材料白付一份注意力。工程落点：重叠约取块大小的 10–15%，覆盖「偶尔切偏」就够，别按「多总比少好」加码。",
+            "en": "Why 50 overlap and not 200? Overlap buys 'boundary tolerance' with duplicated storage: 50 tokens is two or three sentences, enough to restore a severed sentence whole in both chunks; 200 bloats the library by half and makes retrieved chunks highly repetitive — the reranker sees near-identical material and pays attention twice for one fact. The engineering landing point: overlap ≈ 10–15% of chunk size, enough to cover an occasional bad cut; never scale it up on 'more must be better'."
+          }
+        },
+        {
+          "h": {
+            "zh": "为什么：块大摊薄，块小切碎",
+            "en": "Design: big chunks dilute, small chunks shatter"
+          },
+          "p": {
+            "zh": "400 token 从哪来？两个约束夹出的中线。上限来自注意力摊薄：top-5 块拼进窗口，2048 的块给 10k token、其中九成与问题无关——注意力被无关内容摊薄，「找答案」变成「在噪音里找答案」（第 35 天的误区在这里复现）；400 的块给 2k token，几乎全部对口。下限来自完整度：96 的句子级太碎，一个答案拆成三块，top-5 全是碎片，重排器要把碎片拼回完整证据链，难度陡增。所以块大小是「装得下完整证据」和「装得少噪音」之间的中线——真正的自由度不在大小、在边界：边界切对，400 就装得下完整证据；边界切错，多大都会碎。",
+            "en": "Where does 400 come from? The midline two constraints squeeze out. The upper bound is attention dilution: top-5 chunks fill the window — a 2048 chunk brings 10k tokens, nine tenths irrelevant to the question — attention gets diluted by noise, 'finding the answer' becomes 'finding the answer inside noise' (day 35's misconception replayed); a 400 chunk brings 2k tokens, nearly all on target. The lower bound is completeness: 96-token sentence chunks shatter one answer into three pieces, top-5 is all fragments, and stitching them back into one evidence chain gets steep. Chunk size is the midline between 'holds the complete evidence' and 'holds little noise' — the real freedom is not size but boundaries: cut right, 400 holds the whole evidence; cut wrong, any size shatters."
+          },
+          "deep": {
+            "zh": "为什么说「真正的自由度在边界」？因为大小只是预算参数，边界才是信息完整性参数——同一档 400 token，硬切会把六成段落切成两半（对拍里 400 档 A 配方只有 44 分的原因），语义切几乎刀刀落在话题交界。这也是第 85 天「切块决定检索上限」的定量版：检索器再强，也只能在切块给出的单位里挑选。",
+            "en": "Why is 'the real freedom is boundaries'? Because size is only a budget parameter; boundaries are the information-completeness parameter — at the same 400 tokens, hard cuts split roughly six in ten paragraphs in half (why the 400 tier scores 44 under recipe A), while semantic cuts land almost every blade on a topic boundary. This is the quantitative version of day 85's 'chunking caps retrieval': however strong the retriever, it can only pick among the units chunking hands it."
+          }
+        },
+        {
+          "h": {
+            "zh": "算一笔账：36→39 的代价",
+            "en": "The math: what 36→39 costs"
+          },
+          "p": {
+            "zh": "先列分项再写总数。对拍账：改前 36/40（0.900，第 87 天新基线）、重切后 39/40（0.975），捞回 3 问——全是答案原文跨过旧刀口的题，重叠把两半接回一块。体积账：老库 4000 块（平均 440 token ≈ 1.75M token），新库 5000 块（400＋50 重叠，步长 350）；嵌入总量 2.0M token，按 $0.02/1M ＝ 0.04 美元一次付清；索引 26→33MB；HNSW 扫描 3→3.8 毫秒，单问延迟 809 毫秒仍在等待线内。人工账：40 题 gold 逐题重指约 2 小时——这是这项换件的真成本。反事实：不重标直接对拍，旧 gold id 指向不存在的块，读数全废——省 2 小时，赔掉一整轮证据。核对：3＝39−36；0.975＝39/40；5000＝1.75M÷350；2.0M＝5000×400；0.04＝2.0×0.02；120 分钟＝40×3。",
+            "en": "Itemize first, then total. The face-off ledger: before 36/40 (0.900, day 87's new baseline), after re-chunking 39/40 (0.975) — 3 questions recovered, all cases where the answer text crossed an old blade, overlap stitching the halves back into one. The volume ledger: old library 4,000 chunks (avg 440 tokens ≈ 1.75M), new library 5,000 chunks (400＋50 overlap, stride 350); embedding volume 2.0M tokens at $0.02/1M ＝ $0.04 paid once; index 26→33MB; HNSW sweep 3→3.8 ms, per-question latency 809 ms still inside the waiting line. The labor ledger: re-pointing all 40 questions' gold, about 2 hours — this swap's real cost. The counterfactual: grade without re-labeling and the old gold ids point at chunks that no longer exist — every reading is garbage; save 2 hours, forfeit a whole round of evidence. Check: 3＝39−36; 0.975＝39/40; 5000＝1.75M÷350; 2.0M＝5000×400; 0.04＝2.0×0.02; 120 minutes＝40×3."
+          },
+          "deep": {
+            "zh": "为什么同一本日志，第 87 天记「0 美元」今天记「0.04 美元＋2 小时」？因为换件发生在不同层：重排器是查询时算子，换件只动配置；切块是数据层资产，换件要重建下游一切——嵌入、索引、gold 标签。层的位置决定账的科目：越靠数据层，重标的固定成本越大，越要一次换对、别反复试。",
+            "en": "Why does the same log book $0 on day 87 and $0.04＋2 hours today? Because the swap happens at different layers: the reranker is a query-time operator — swapping touches configuration only; chunking is a data-layer asset — swapping rebuilds everything downstream: embeddings, index, gold labels. The layer decides the ledger's account: the closer to the data layer, the bigger the fixed re-labeling cost, and the more the swap must land right the first time."
+          }
+        },
+        {
+          "h": {
+            "zh": "误区：越大越足是错觉",
+            "en": "Misconception: bigger is not safer"
+          },
+          "p": {
+            "zh": "三个打破直觉的点。①「块越大上下文越足」：窗口里多的是 token、少的是相关信息——2048 大块的 top-5 窗口九成是无关内容，生成质量反而掉；检索命中率高不等于答得对。②「切块是开工前的一次性预处理」：切块是可换件，一改下游全部重建——gold 逐题重指、嵌入重算、索引重挂；把它当一次性工作的人，会在某次调优时发现 40 题对拍全对不上号。③「重叠浪费钱」：全库重复的 0.25M token ≈ 0.005 美元一次——用半美分买「边界句两块都有」，是全管线性价比最高的一笔支出；省下的钱会在对拍里以带伤答案的形式讨回来。",
+            "en": "Three intuition-breakers. (1) 'Bigger chunks mean fuller context': the window gains tokens and loses relevant ones — a 2048 chunk's top-5 window is nine tenths irrelevant, and generation quality drops; a high retrieval hit rate is not the same as answering right. (2) 'Chunking is one-time preprocessing': chunking is a swappable part — change it and everything downstream rebuilds: gold re-pointed question by question, embeddings recomputed, index re-hung; treat it as one-time and some tuning round will find the 40-question face-off no longer adds up. (3) 'Overlap wastes money': the duplicated 0.25M tokens across the library ≈ $0.005 once — half a cent to buy 'boundary sentences exist whole in both chunks', the best value-for-money spend in the whole pipeline; the money saved comes back as wounded answers in the face-off."
+          },
+          "deep": {
+            "zh": "为什么「更大更保险」的直觉这么顽固？因为它在生成层是对的——上下文足模型答得稳——但检索层的预算逻辑相反：窗口是稀缺资源，每个 token 都在稀释注意力。第 35 天「贴整份文档 ≠ RAG」说的就是同一件事的两端：入口端摊薄注意力，出口端幻觉。块大小的选择，本质是给「注意力税」定税率。",
+            "en": "Why is the 'bigger is safer' intuition so stubborn? Because it is right at the generation layer — full context steadies the model — but the retrieval layer's budget logic runs the other way: the window is a scarce resource and every token dilutes attention. Day 35's 'stuffing the whole document ≠ RAG' describes both ends of the same pipe: dilution at the inlet, hallucination at the outlet. Choosing chunk size is really setting the tax rate on attention."
+          }
+        },
+        {
+          "h": {
+            "zh": "延伸：第二圈多一步重标",
+            "en": "Extension: turn two adds a re-label step"
+          },
+          "p": {
+            "zh": "切块换件是「读数→排查→调整→再读数」循环的第二圈，比第一圈多一步：先重标，再读数。流程照抄第 87 天——改前抄基线 0.900，改后重跑 40 题记新点 0.975，落带内偏上（带 0.758–1.000）；但这次数据层变了，gold 必须先重指，重标前的任何读数都不算数。另一条新纪律：宣判时钟会重置——第 87 天攒的重排器 15 点刚开头，切块一动，窗口重标、计数清零。所以换件要排队上、攒点期冻结其他参数，别让证据永远归零。排队中的下一个换件：embedding 换代（重标规则相同，第 85 天的教训继续有效）；40 题长到全量仍在第 112 天收官。",
+            "en": "The chunking swap is turn two of the loop 'read → sweep → adjust → read again', with one more step than turn one: re-label first, then read. The procedure copies day 87 — copy the baseline 0.900 before the change, re-run the 40 questions after and record the new point 0.975, above centerline in band (0.758–1.000); but this time the data layer changed, so gold must be re-pointed first — no reading before re-labeling counts. One new rule: the verdict clock resets — day 87's reranker had just started collecting its 15 points, and one chunking move re-labels the window and zeroes the count. So queue the swaps and freeze other parameters while points accumulate; never let the evidence restart forever. Next in the queue: an embedding generation swap (same re-labeling rules, day 85's lesson still applies); the exam grows to full coverage on day 112 as scheduled."
+          },
+          "deep": {
+            "zh": "为什么「宣判时钟重置」值得单独提？因为它是换件循环最容易翻车的隐性代价：每改一次参数，「连续 15 点」就清零一次，频繁试参数的人永远攒不够证据，系统永远停在「看起来在变好、没人敢说稳定」的状态。第 86 天把「带内不动」写进语法，防的就是这个——纪律不是保守，是让证据有机会攒够。",
+            "en": "Why does 'the verdict clock resets' deserve its own note? Because it is the swap loop's most treacherous hidden cost: every parameter change zeroes the '15 consecutive points' counter, and a tinkerer who keeps adjusting never accumulates enough evidence — the system stays permanently in 'looks like it's improving, nobody dares call it stable'. Day 86 wrote 'in band, do nothing' into the grammar to prevent exactly this: the discipline is not conservatism, it is giving the evidence a chance to pile up."
+          }
+        }
+      ],
+      "action": {
+        "h": {
+          "zh": "动手（15 分钟）",
+          "en": "Hands-on (15 min)"
+        },
+        "p": {
+          "zh": "给你的索引换一次切块：① 双方案对拍——同一语料各建一份索引：固定 512 硬切 vs 语义边界＋50 重叠，40 题各记 gold 全中数。（提示：只动切块，重排器与阈值冻结，差值才归因得干净。）② 先重标再读数——切块一改旧 gold 全部失效，逐题重指后再对拍。（提示：数一数几道题的答案原文跨过旧刀口——那是重叠买回的分。）③ 量窗口——top-5 拼窗，算无关 token 占比。（提示：2048 大块方案约九成无关——摊薄在打分之前就发生了。）",
+          "en": "Swap your chunking once: (1) Face off two schemes — build two indexes over the same corpus: fixed 512 hard cuts vs semantic boundaries＋50 overlap, recording all-gold hits on the same 40 questions. (Hint: touch chunking only — reranker and thresholds frozen, or the delta attributes to nothing.) (2) Re-label before re-reading — change the chunking and every old gold id dies; re-point them all before grading. (Hint: count how many answers' source text crosses an old blade — that is the score overlap buys back.) (3) Measure the window — join the top-5 chunks and compute the irrelevant-token share. (Hint: the 2048 scheme runs about nine tenths irrelevant — dilution happens before scoring does.)"
+        }
+      },
+      "takeaway": {
+        "zh": "切块换边界：硬切按字数，刀口切散 gold；语义边界＋50 重叠把跨块答案接回一块。对拍 36→39；重嵌 0.04 美元，真成本 2 小时 gold 重标——数据层换件先重标再读数，攒点期冻结参数。",
+        "en": "Chunking swaps boundaries: hard cuts count characters and shatter gold across blades; semantic boundaries＋50 overlap stitch cross-blade answers back into one chunk. Face-off 36→39; re-embedding $0.04, real cost 2 hours of re-labeling — data-layer swaps re-label before re-reading, and freeze parameters while points accumulate."
+      },
+      "anim": {
+        "tpl": "bench",
+        "hook": {
+          "zh": "块越大窗口越足？反了——无关 token 在稀释注意力，刀口在切碎 gold。",
+          "en": "Bigger chunks, fuller context? Backwards — irrelevant tokens dilute attention while the blades shatter gold."
+        },
+        "coverHook": {
+          "zh": "换件第二圈：36→39，真成本 2 小时重标",
+          "en": "Swap loop, turn two: 36→39 — the real cost is 2 hours of re-labeling"
+        },
+        "models": [
+          {
+            "k": "big",
+            "name": {
+              "zh": "2048 · 整章大块",
+              "en": "2048 · whole chapter"
+            }
+          },
+          {
+            "k": "mid",
+            "name": {
+              "zh": "1024 · 半章",
+              "en": "1024 · half chapter"
+            }
+          },
+          {
+            "k": "seg",
+            "name": {
+              "zh": "400 · 段落级",
+              "en": "400 · paragraph"
+            }
+          },
+          {
+            "k": "sent",
+            "name": {
+              "zh": "96 · 句子级",
+              "en": "96 · sentence"
+            }
+          }
+        ],
+        "recipes": [
+          {
+            "k": "hard",
+            "tag": {
+              "zh": "配方 A · 按字数硬切：刀口随机落在句中",
+              "en": "Recipe A · hard cuts: blades land mid-sentence"
+            },
+            "scores": [
+              56,
+              49,
+              44,
+              27
+            ]
+          },
+          {
+            "k": "semantic",
+            "tag": {
+              "zh": "配方 B · 语义边界＋50 重叠",
+              "en": "Recipe B · semantic boundaries＋50 overlap"
+            },
+            "scores": [
+              64,
+              82,
+              97,
+              78
+            ]
+          }
+        ],
+        "readoutZh": {
+          "recipe": {
+            "num": "5000 块",
+            "cap": "400＋50 重叠重切全库"
+          },
+          "flip": {
+            "num": "3 问",
+            "cap": "跨块答案接回一块"
+          },
+          "noise": {
+            "num": "2 小时",
+            "cap": "gold 重标 · 真成本"
+          }
+        },
+        "readoutEn": {
+          "recipe": {
+            "num": "5,000 chunks",
+            "cap": "library re-cut at 400＋50"
+          },
+          "flip": {
+            "num": "3 questions",
+            "cap": "cross-chunk answers reunited"
+          },
+          "noise": {
+            "num": "2 hours",
+            "cap": "gold re-labeling · the real cost"
+          }
+        },
+        "verdictZh": "块大小没有标准答案，边界才有——语义切＋重叠，gold 落进一块；数据层换件先重标再对拍。",
+        "verdictEn": "No magic chunk size — only boundaries: semantic cuts＋overlap put gold in one chunk; data-layer swaps re-label before re-grading.",
+        "note": {
+          "zh": "示意：第 88 天切块换件的成色（0–100，越高越接近「gold 完整落块、窗口干净」）。按字数硬切（配方 A）：2048 整章（56）——gold 全在但九成无关，摊薄注意力；1024 半章（49）；400 段落（44）——六成段落被切成两半，gold 全中失败；96 句子（27）——碎到重排也拼不回。语义边界＋50 重叠（配方 B）：2048（64）——边界对了但摊薄仍在；1024（82）；400 段落（97）——gold 完整落块、top-5 全对口；96（78）——能用但五块全是碎片。40 题对拍 36→39；重嵌 2.0M token 0.04 美元，重标 gold 约 2 小时。",
+          "en": "Illustrative: day 88's chunking swap, graded 0–100 (higher ＝ closer to 'gold lands whole, window stays clean'). Hard cuts (recipe A): 2048 chapter (56) — gold present but nine tenths irrelevant, attention diluted; 1024 (49); 400 paragraph (44) — six in ten paragraphs split in half, all-gold fails; 96 sentence (27) — too shattered for the reranker to reassemble. Semantic boundaries＋50 overlap (recipe B): 2048 (64) — boundaries right but dilution remains; 1024 (82); 400 paragraph (97) — gold lands whole, top-5 all on target; 96 (78) — usable but five fragments per window. Face-off 36→39; re-embedding 2.0M tokens $0.04, gold re-labeling about 2 hours."
+        },
+        "viz": [
+          {
+            "routes": [
+              {
+                "tag": "硬切 · 只数字数",
+                "cls": "",
+                "verdict": "✗ 刀口切碎 gold",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "语义切 · 边界＋50 重叠",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "✓ gold 落进一块",
+                "vcls": ""
+              }
+            ],
+            "label": "检索单位是块：块里没有就答不出",
+            "en": "The chunk is the retrieval unit: not in it, can't answer it"
+          },
+          {
+            "chips": [
+              {
+                "tag": "400×5 ＝ 2k token"
+              },
+              {
+                "tag": "2048×5 ＝ 10k token"
+              },
+              {
+                "tag": "九成无关 · 摊薄"
+              }
+            ],
+            "label": "窗口预算给对口块：小而准，大而稀",
+            "en": "Window budget goes to matched chunks: small and precise, big and thin"
+          },
+          {
+            "bars": [
+              {
+                "tag": "重嵌入",
+                "val": 4,
+                "cls": "",
+                "txt": "2.0M token · $0.04"
+              },
+              {
+                "tag": "gold重标",
+                "val": 100,
+                "cls": " materin-learn-viz__bar--en",
+                "txt": "40 题 · 2 小时人工"
+              },
+              {
+                "tag": "索引",
+                "val": 27,
+                "cls": "",
+                "txt": "26→33MB · ＋25%"
+              },
+              {
+                "tag": "扫描",
+                "val": 4,
+                "cls": "",
+                "txt": "3→3.8ms · 带内"
+              }
+            ],
+            "label": "数据层换件：真成本是重标不是算力",
+            "en": "Data-layer swap: the real cost is re-labeling, not compute"
+          },
+          {
+            "routes": [
+              {
+                "tag": "块越大上下文越足",
+                "cls": "",
+                "verdict": "✗ 九成摊薄注意力",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "切块是一次性预处理",
+                "cls": "",
+                "verdict": "✗ 一改下游全重建",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "重叠是浪费钱",
+                "cls": "",
+                "verdict": "✗ 半美分买边界容错",
+                "vcls": " materin-learn-viz__route-word--bad"
+              }
+            ],
+            "label": "直觉在生成层对，检索层反着读",
+            "en": "Right at the generation layer, read backwards at retrieval"
+          },
+          {
+            "routes": [
+              {
+                "tag": "改前抄基线 0.900",
+                "cls": "",
+                "verdict": "✓ 三步之一",
+                "vcls": ""
+              },
+              {
+                "tag": "重标 gold 再对拍",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "✓ 缺这步数作废",
+                "vcls": ""
+              },
+              {
+                "tag": "新点 0.975 记带内",
+                "cls": "",
+                "verdict": "✓ 时钟已重置",
+                "vcls": ""
+              }
+            ],
+            "label": "先重标再读数，攒点期冻结参数",
+            "en": "Re-label before re-reading; freeze parameters while points pile up"
+          }
+        ]
+      }
     }
   ]
 }
