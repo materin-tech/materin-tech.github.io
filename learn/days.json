@@ -21997,6 +21997,332 @@
           }
         ]
       }
+    },
+    {
+      "n": 89,
+      "stage": 4,
+      "week": 13,
+      "tpl": "bench",
+      "date": "2026-12-22",
+      "title": {
+        "zh": "嵌入换代：全库搬家",
+        "en": "Re-embedding: moving house"
+      },
+      "subtitle": {
+        "zh": "阶段四第五课。嵌入是坐标系：换模型＝全库重映射，两代向量不能混用。换代是数据层换件里最便宜的一档——块没动，gold 免重标，重嵌 2.0M token 只花 0.12 美元；但官方榜单第一名照样在自建对拍里垫底，39→40 只认自己那 40 题。",
+        "en": "Stage four's fifth lesson. An embedding is a coordinate system: swapping models means re-mapping the whole library, and vectors from two generations never mix. Of all data-layer swaps this is the cheapest — chunks untouched, gold needs no re-labeling, re-embedding 2.0M tokens costs $0.12; yet the official leaderboard's #1 still lands last on your own face-off — 39→40 is decided only by your 40 questions."
+      },
+      "sections": [
+        {
+          "h": {
+            "zh": "机制：嵌入是坐标系，换代是搬家",
+            "en": "Mechanism: an embedding is a coordinate system — swapping means moving house"
+          },
+          "p": {
+            "zh": "嵌入做什么：把每个块压成一个向量——检索时把问题也压成向量，同一个空间里算余弦，夹角小＝语义近。这个「空间」不是公共的：每代模型自带一套坐标系，同一句话在 384 维旧模型和 768 维新模型里的两个向量之间没有任何换算关系。所以换代不是「升级零件」，是「全库搬家」：5000 块全部重嵌一遍，查询侧也换成新模型——查询用旧模型、库用新模型的混用，轻则报错，重则余弦照算、分数全错还不报警。第 85 天的检索流水线一行不用改，变的只是坐标系统本身。今天动效对拍的就是两套判据×四档模型：官方榜单口径大杯 3072 维排第一，换成自建 40 题口径后同家族 768 维反超、大杯垫底。",
+            "en": "What embedding does: compress every chunk into a vector — compress the question into a vector too, compute cosine in the same space, a small angle ＝ close meanings. That 'space' is not public: each model generation carries its own coordinate system, and there is no conversion between the 384-dim vector of an old model and the 768-dim vector of a new one for the same sentence. So a swap is not 'upgrading a part' but 'moving the whole library': all 5,000 chunks re-embedded, and the query side switches to the new model too — mixing an old-model query with a new-model library either errors out or, worse, keeps computing cosines over garbage scores without any alarm. Day 85's retrieval pipeline changes not one line; only the coordinate system itself changes. Today's animation face-offs two criteria across four models: on the official leaderboard the 3072-dim giant ranks first; switch to your own 40 questions and the same-family 768-dim overtakes while the giant lands last."
+          },
+          "deep": {
+            "zh": "为什么 768 维更准？维度是表达容量——384 维装不下的细粒度区别（「审批」和「备案」是两个动作），768 维分得开。但容量要靠匹配的语料兑现：升级模型的训练分布里见过中文制度文本，你的业务话术它认识；旗舰的容量是在英文网页语料上练出来的，对你的库是「大房子没人住」。",
+            "en": "Why is 768 dims more accurate? Dimensions are expressive capacity — fine distinctions a 384-dim space cannot hold ('approval' and 'filing' are two different actions) come apart in 768. But capacity pays out only when the corpus matches: the upgraded model's training distribution has seen Chinese policy text and knows your business phrasing; the flagship's capacity was trained on English web text — for your library it is a big house nobody lives in."
+          }
+        },
+        {
+          "h": {
+            "zh": "为什么：成本由引用链决定",
+            "en": "Design: the citation chain sets the cost"
+          },
+          "p": {
+            "zh": "同样是数据层换件，切块花了 2 小时重标，嵌入换代只花 10 分钟核对——差别不在算力，在引用链。gold 标的是「这道题必须命中哪几块」，引用的是块：切块一动块就没了，40 题 gold 全部失效，必须逐题重指。嵌入换代不碰块：内容、边界、编号原样，gold 块号依然有效——抽 5 题核对块内容没变就放行，成本 10 分钟。真正要重建的是索引：768 维向量装进 HNSW，33→62MB、4 分钟。第 88 天排队排到的就是这个换件，选它正因为引用链最短——排队原则：先换下游没人引用的，攒点期其他参数全部冻结。",
+            "en": "Two data-layer swaps: chunking took 2 hours of re-labeling, re-embedding takes 10 minutes of spot-checking — the difference is not compute but the citation chain. Gold labels 'which chunks this question must hit', citing chunks: move the chunks and they're gone, all 40 gold labels die and must be re-pointed one by one. Re-embedding never touches chunks: contents, boundaries, numbers all stay — gold chunk ids remain valid, so spot-check 5 questions to confirm the chunks still hold the same text and release, 10 minutes. What really rebuilds is the index: 768-dim vectors into HNSW, 33→62MB, 4 minutes. This is the swap day 88 queued up, chosen precisely because its citation chain is shortest — the queueing rule: swap the parts nothing downstream cites first, and freeze every other parameter while points accumulate."
+          },
+          "deep": {
+            "zh": "为什么重排器 0 成本还要一圈一圈排队？因为宣判时钟：第 87 天重排器的新点刚开始攒 15 点，第 88 天切块一动清零重攒，今天嵌入再动又清零——换件排队不是效率问题，是让每一圈都有机会攒满证据。三个换件一层一层上，每圈 15 点攒够再动下一层。",
+            "en": "Why does the $0 reranker still queue turn by turn? Because of the verdict clock: day 87's reranker had just begun collecting its 15 points, day 88's chunking move zeroed the count, today's embedding move zeroes it again — queueing swaps is not an efficiency matter, it is giving each turn a chance to pile up full evidence. Three swaps go in layer by layer; each layer waits for its 15 points before the next one moves."
+          }
+        },
+        {
+          "h": {
+            "zh": "算一笔账：39→40 花 0.12 美元",
+            "en": "The math: what 39→40 costs"
+          },
+          "p": {
+            "zh": "先列分项再写总数。重嵌账：5000 块 2.0M token，升级模型 $0.06/1M ＝ 0.12 美元一次付清；索引重建 33→62MB、4 分钟；HNSW 扫描 3.8→5.6 毫秒，单问 810 毫秒仍在等待线内。人工账：gold 抽 5 题核对 10 分钟（块号有效，免重标）＋40 题对拍重跑 8 分钟，合计 18 分钟。对拍账：39/40（0.975，第 88 天基线）→ 40/40（1.000），捞回的第 40 问是中英混杂查询——「SOW 模板在哪」，旧模型的语料认不得缩写，升级模型的多语训练把它接住。p̄ 顶到 1.000，闸线上限截平（第 86 天的规则），宣判继续攒点。反事实：信榜单直接上大杯 3072 维，自建对拍 37/40（0.925）——上线即每天掉 2 问；按旧习惯不对拍就换，跌破发现要等 5 天＝200 问带伤 ≈ 6.7 小时补核。核对：0.12＝2.0×0.06；1.000＝40/40；0.925＝37/40；18 分钟＝10＋8。",
+            "en": "Itemize first, then total. The re-embedding ledger: 5,000 chunks ＝ 2.0M tokens at the upgraded model's $0.06/1M ＝ $0.12 paid once; index rebuild 33→62MB, 4 minutes; HNSW sweep 3.8→5.6 ms, 810 ms per question still inside the waiting line. The labor ledger: spot-check gold on 5 questions, 10 minutes (chunk ids valid, no re-labeling)＋re-run the 40-question face-off, 8 minutes — 18 minutes total. The face-off ledger: 39/40 (0.975, day 88's baseline) → 40/40 (1.000); the recovered 40th question is a mixed Chinese-English query — 'where is the SOW template': the old model's corpus couldn't parse the acronym, the upgraded model's multilingual training caught it. p̄ hits the ceiling at 1.000, the band's upper limit clamps (day 86's rule), and the verdict clock keeps accumulating. The counterfactual: trust the leaderboard and ship the 3072-dim giant — your own face-off reads 37/40 (0.925), two questions lost every day from day one; without a face-off, a drop takes 5 days to notice ＝ 200 wounded answers ≈ 6.7 hours of re-checking. Check: 0.12＝2.0×0.06; 1.000＝40/40; 0.925＝37/40; 18 minutes＝10＋8."
+          },
+          "deep": {
+            "zh": "为什么大杯反而掉分？3072 维的容量在你的分布上没有料可装——5000 块中文制度文本喂不出它要的多样性，向量挤在一个窄区域里、区分度反而下降；而且维度翻三倍，索引 62→245MB、扫描 5.6→8.2 毫秒。容量是税：分布吃不下的时候，它纯是负担。",
+            "en": "Why does the giant lose points? 3072 dims of capacity find nothing to hold in your distribution — 5,000 chunks of Chinese policy text can't feed the diversity it wants, vectors crowd into a narrow region and separation degrades; and with triple the dimensions the index grows 62→245MB and the sweep slows 5.6→8.2 ms. Capacity is a tax: when your distribution can't feed it, it is pure burden."
+          }
+        },
+        {
+          "h": {
+            "zh": "误区：榜单第一名不是你的第一名",
+            "en": "Misconception: the leaderboard's #1 is not your #1"
+          },
+          "p": {
+            "zh": "三个打破直觉的点。①「榜单第一名直接换」：MTEBB 那类榜单是几十个数据集的平均分——英文网页、代码、问答混在一起；你的库是 5000 块中文制度文本，平均分赢的是别人的分布，不是你的。②「维度越多越准」：3072 维在你的块数上过参数化——容量没有料可装，向量挤在窄区域、区分度反降，扫描还慢一倍。③「换代必须重标 gold」：重标规则的本义是「读数前核对 gold 指向的对象还在」——切块销毁了对象才要重指 2 小时，嵌入换代对象原样，抽 5 题 10 分钟就够。把「重标」当仪式照做，是在给不存在的风险付钱。",
+            "en": "Three intuition-breakers. (1) 'Just ship the leaderboard's #1': leaderboards like MTEBB average dozens of datasets — English web pages, code, Q&A mixed together; your library is 5,000 chunks of Chinese policy text, and the average win belongs to someone else's distribution, not yours. (2) 'More dimensions, more accuracy': 3072 dims are over-parameterized at your chunk count — capacity with nothing to fill it, vectors crowding into a narrow region with degraded separation, and a sweep twice as slow. (3) 'A swap always means re-labeling gold': the rule's real meaning is 'verify the objects gold points at still exist before reading' — chunking destroys them, hence 2 hours of re-pointing; re-embedding leaves them intact, hence 10 minutes for a 5-question spot-check. Treating re-labeling as ritual is paying for a risk that does not exist."
+          },
+          "deep": {
+            "zh": "为什么「更大更新更好」的直觉这么顽固？榜单随手可查，自建对拍要动手——可得性偏差让可见的证据压住更相关的证据。第 83 天「分数＝模型×题集×判分尺」的公式在这里再见效一次：官方榜单的题集不是你的题集，那个第一名从来不是发给你的。",
+            "en": "Why is the 'bigger and newer must be better' intuition so stubborn? Leaderboards are one search away; a face-off takes real work — availability bias lets visible evidence outweigh more relevant evidence. Day 83's formula 'score ＝ model × exam × grader' strikes again here: the official leaderboard's exam is not your exam, and that first place was never awarded to you."
+          }
+        },
+        {
+          "h": {
+            "zh": "延伸：换件队列与下一扇门",
+            "en": "Extension: the swap queue and the next gate"
+          },
+          "p": {
+            "zh": "嵌入换代是换件循环的第三圈：重排器换判据（第 87 天）、切块换边界（第 88 天）、嵌入换坐标（今天）——三层换件各付各的账，同一条纪律贯穿：改前抄基线、改后记新点、闸线算出不拍出、宣判攒 15 点。队列里下一个候选：双路检索（BM25＋向量各走一遍再合流）——专治第 85 天点名的专名编号盲区，「SOW-2024-07」这种 token 向量认不得、关键词一抓一个准；它动的是查询侧接线，不碰块也不碰向量，引用链和重排器一样短。40 题长到全量仍在第 112 天收官；宣判继续攒点，带内不动。",
+            "en": "Re-embedding is turn three of the swap loop: the reranker swapped the criterion (day 87), chunking swapped the boundaries (day 88), embeddings swapped the coordinates (today) — three layers pay their own bills under one discipline: copy the baseline before the change, record the new point after, compute the band instead of guessing, accumulate 15 points for the verdict. Next in the queue: hybrid retrieval (BM25 and vectors each run once, then merge) — the cure for day 85's named blind spot, tokens like 'SOW-2024-07' that vectors can't recognize but keywords catch first try; it rewires the query side only, touching neither chunks nor vectors, a citation chain as short as the reranker's. The 40-question exam grows to full coverage on day 112 as scheduled; the verdict keeps accumulating — in band, do nothing."
+          },
+          "deep": {
+            "zh": "为什么下一个候选是双路检索而不是继续换更大的嵌入模型？因为今天已经看到：同一份考卷上换件收益递减——39→40 捞回的最后一问不是「语义没分对」，是「缩写根本不在词表里」；这类失分向量再大也治不了，得换关键词那条路。排查给出的病名决定下一件换什么，不是榜单决定。",
+            "en": "Why is hybrid retrieval next rather than an even bigger embedding model? Because today already showed diminishing returns on the same exam — the last question 39→40 recovered was not 'semantics ranked it wrong' but 'the acronym was never in the vocabulary'; no vector size cures that class of miss, only the keyword route does. The diagnosis names the next swap, not the leaderboard."
+          }
+        }
+      ],
+      "action": {
+        "h": {
+          "zh": "动手（15 分钟）",
+          "en": "Hands-on (15 min)"
+        },
+        "p": {
+          "zh": "给你的库换一次嵌入模型：① 立候选清单——现役＋两代候选各记维度、价格、训练语料来源。（提示：语料来源比参数量重要，先看它见过你这类文本没有。）② 全库重嵌自建对拍——同 40 题、gold 块号不动，记各模型命中数。（提示：榜单名次和你的名次对不上的那几问，读一读问题原文——那是分布差异在说话。）③ 核对引用链——列出谁引用你要换的东西：gold 引块、索引引向量、模板引提示。（提示：引用链短的对象才值得频繁换——先换便宜的，攒满 15 点再动下一件。）",
+          "en": "Swap your library's embedding model once: (1) Build a candidate list — current model＋two candidates, each noted for dimensions, price, and training-corpus source. (Hint: the corpus source matters more than parameter count; first check whether it has seen your kind of text.) (2) Re-embed and face off — same 40 questions, gold chunk ids untouched, record each model's hits. (Hint: for questions where the leaderboard rank and your rank disagree, reread the question text — that is distribution mismatch talking.) (3) Audit the citation chain — list who cites what you're swapping: gold cites chunks, the index cites vectors, templates cite prompts. (Hint: only short-citation-chain parts deserve frequent swaps — swap the cheap ones first, and wait for 15 points before touching the next.)"
+        }
+      },
+      "takeaway": {
+        "zh": "嵌入换代是搬坐标系：两代向量不能混用，全库重嵌一遍、查询侧同换。成本由引用链决定——块没动 gold 免重标，重嵌 0.12 美元＋对拍 18 分钟，39→40 收官。榜单第一名照样垫底：换件读数只认自建对拍，容量吃不下就是纯负担。",
+        "en": "Re-embedding moves the coordinate system: vectors from two generations never mix — re-embed the whole library and switch the query side too. The citation chain sets the cost — chunks untouched means no gold re-labeling, $0.12 to re-embed＋18 minutes of face-off, closing out at 40/40. The leaderboard's #1 still lands last: swap readings come only from your own face-off, and capacity your distribution can't feed is pure burden."
+      },
+      "anim": {
+        "tpl": "bench",
+        "hook": {
+          "zh": "官方榜单是平均分，你的库是你的分布——换代读数只认自建对拍。",
+          "en": "The leaderboard is an average; your library is your distribution — swap readings come only from your own face-off."
+        },
+        "coverHook": {
+          "zh": "39→40：换坐标不换块，0.12 美元收官",
+          "en": "39→40: swap coordinates, not chunks — $0.12 closes it out"
+        },
+        "models": [
+          {
+            "k": "old",
+            "name": {
+              "zh": "现役 · 384 维小模型",
+              "en": "Incumbent · 384-dim small"
+            }
+          },
+          {
+            "k": "kin",
+            "name": {
+              "zh": "升级 · 768 维同家族",
+              "en": "Upgrade · 768-dim same family"
+            }
+          },
+          {
+            "k": "flag",
+            "name": {
+              "zh": "旗舰 · 1024 维新代",
+              "en": "Flagship · 1024-dim new gen"
+            }
+          },
+          {
+            "k": "huge",
+            "name": {
+              "zh": "大杯 · 3072 维",
+              "en": "Giant · 3072-dim"
+            }
+          }
+        ],
+        "recipes": [
+          {
+            "k": "list",
+            "tag": {
+              "zh": "配方 A · 官方榜单说了算：MTEBB 平均分",
+              "en": "Recipe A · leaderboard rules: MTEBB average"
+            },
+            "scores": [
+              84,
+              88,
+              91,
+              96
+            ]
+          },
+          {
+            "k": "own",
+            "tag": {
+              "zh": "配方 B · 自建 40 题重拍：gold 全中口径",
+              "en": "Recipe B · own 40-question face-off: all-gold"
+            },
+            "scores": [
+              89,
+              97,
+              93,
+              86
+            ]
+          }
+        ],
+        "readoutZh": {
+          "recipe": {
+            "num": "0.12 美元",
+            "cap": "重嵌 2.0M token · 一次付清"
+          },
+          "flip": {
+            "num": "39→40",
+            "cap": "捞回中英混杂那 1 问"
+          },
+          "noise": {
+            "num": "0 小时",
+            "cap": "块号有效 · gold 免重标"
+          }
+        },
+        "readoutEn": {
+          "recipe": {
+            "num": "$0.12",
+            "cap": "re-embed 2.0M tokens · paid once"
+          },
+          "flip": {
+            "num": "39→40",
+            "cap": "the mixed-language question recovered"
+          },
+          "noise": {
+            "num": "0 hours",
+            "cap": "chunk ids valid · no gold re-labeling"
+          }
+        },
+        "verdictZh": "榜单是平均分，对拍是你的分——换代读数只认自建 40 题；重标成本看引用链，块没动 gold 就有效。",
+        "verdictEn": "Leaderboards average, face-offs decide — swap readings come only from your own 40 questions; re-labeling cost follows the citation chain — chunks untouched, gold stays valid.",
+        "note": {
+          "zh": "示意：第 89 天 embedding 换代的成色（0–100，越高越接近「自建对拍可复算、命中可归因」）。官方榜单说了算（配方 A）：现役 384 维（84）；升级 768 维（88）；旗舰 1024 维（91）；大杯 3072 维（96）——MTEBB 平均分第一，但你的库不是它的分布。自建 40 题重拍（配方 B）：现役（89）——两年老将仍能打；升级 768 维（97）——中文制度语料近，对拍 39→40；旗舰（93）；大杯（86）——3072 维过参数化，扫描 8.2ms 还掉 2 问。重嵌 0.12 美元、gold 免重标 0 小时、索引重建 33→62MB 4 分钟、对拍 18 分钟。",
+          "en": "Illustrative: day 89's embedding swap, graded 0–100 (higher ＝ closer to 'face-off reproducible, hits attributable'). Leaderboard rules (recipe A): incumbent 384-dim (84); upgrade 768-dim (88); flagship 1024-dim (91); giant 3072-dim (96) — first on the MTEBB average, but your library is not its distribution. Own 40-question face-off (recipe B): incumbent (89) — the two-year veteran still fights; upgrade 768-dim (97) — close to your Chinese policy corpus, face-off 39→40; flagship (93); giant (86) — over-parameterized at 3072 dims, 8.2 ms sweeps and two questions lost. Re-embedding $0.12, gold re-labeling 0 hours, index rebuild 33→62MB in 4 minutes, face-off 18 minutes."
+        },
+        "viz": [
+          {
+            "routes": [
+              {
+                "tag": "两代向量混着用",
+                "cls": "",
+                "verdict": "✗ 坐标系不同",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "换代＝全库重映射",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "✓ 同空间才有余弦",
+                "vcls": ""
+              }
+            ],
+            "label": "嵌入是坐标系：换模型＝全库搬家",
+            "en": "An embedding is a coordinate system: new model ＝ the whole library moves"
+          },
+          {
+            "routes": [
+              {
+                "tag": "切块 · gold 被引用",
+                "cls": "",
+                "verdict": "重标 2 小时",
+                "vcls": ""
+              },
+              {
+                "tag": "嵌入 · 只有索引引用",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "✓ 重标 0 小时",
+                "vcls": ""
+              },
+              {
+                "tag": "重排器 · 配置层",
+                "cls": "",
+                "verdict": "0 美元 0 分钟",
+                "vcls": ""
+              }
+            ],
+            "label": "先换引用链短的：排队攒满 15 点",
+            "en": "Swap the shortest citation chain first: queue for full 15 points"
+          },
+          {
+            "bars": [
+              {
+                "tag": "重嵌入",
+                "val": 4,
+                "cls": "",
+                "txt": "2.0M token · $0.12"
+              },
+              {
+                "tag": "gold核对",
+                "val": 8,
+                "cls": "",
+                "txt": "抽 5 题 · 10 分钟"
+              },
+              {
+                "tag": "索引重建",
+                "val": 4,
+                "cls": "",
+                "txt": "33→62MB · 4 分钟"
+              },
+              {
+                "tag": "反事实",
+                "val": 100,
+                "cls": " materin-learn-viz__bar--en",
+                "txt": "不拍先上 · 6.7 小时补核"
+              }
+            ],
+            "label": "换代总账：0.12 美元＋18 分钟",
+            "en": "The swap's total: $0.12＋18 minutes"
+          },
+          {
+            "routes": [
+              {
+                "tag": "榜单第一名＝你的第一名",
+                "cls": "",
+                "verdict": "✗ 平均分≠你的分布",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "维度越多越准",
+                "cls": "",
+                "verdict": "✗ 扫描慢一倍还掉分",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "换代必须重标 gold",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "✗ 块没动就免重标",
+                "vcls": " materin-learn-viz__route-word--bad"
+              }
+            ],
+            "label": "平均分不是你的分：对拍才算数",
+            "en": "An average is not your score: only the face-off counts"
+          },
+          {
+            "routes": [
+              {
+                "tag": "第 88 天 · 切块",
+                "cls": "",
+                "verdict": "第二圈 · 换边界",
+                "vcls": ""
+              },
+              {
+                "tag": "第 89 天 · 嵌入",
+                "cls": "",
+                "verdict": "第三圈 · 换坐标",
+                "vcls": ""
+              },
+              {
+                "tag": "下一个 · 双路检索",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "治专名编号盲区",
+                "vcls": ""
+              }
+            ],
+            "label": "三层换完，下一件治专名盲区",
+            "en": "Three layers swapped; next up, the proper-noun blind spot"
+          }
+        ]
+      }
     }
   ]
 }
