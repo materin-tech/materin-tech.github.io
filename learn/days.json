@@ -22323,6 +22323,304 @@
           }
         ]
       }
+    },
+    {
+      "n": 90,
+      "stage": 4,
+      "week": 13,
+      "tpl": "duel",
+      "date": "2026-12-23",
+      "title": {
+        "zh": "混合检索：两路并联",
+        "en": "Hybrid retrieval: two roads, one rank"
+      },
+      "subtitle": {
+        "zh": "阶段四第六课。向量认语义，BM25 认字面：两路各扫全库，RRF 只按名次合流。命中率早已 1.000，粗排第一名却只有 27/40——混合把体质做实，重排救援 9→3，单问 818 毫秒、新增现金 0 美元。",
+        "en": "Stage four's sixth lesson. Vectors read meaning, BM25 reads letters: two roads sweep the library, and RRF merges by rank alone. The hit rate has sat at 1.000, yet the rough pass puts gold first only 27/40 — hybrid hardens the constitution, reranker rescues fall 9→3, 818 ms per question, $0 new cash."
+      },
+      "sections": [
+        {
+          "h": {
+            "zh": "机制：两路并行，RRF 按名次合流",
+            "en": "Mechanism: two roads in parallel, RRF merges by rank"
+          },
+          "p": {
+            "zh": "两条路各扫一遍库。向量路：问题编码成 1536 维向量，HNSW 扫 5000 块，5.6 毫秒出 top-100 名次——它认语义，「上限」能勾出「300 元/天」，但「SOW-2024-07」这种编号在它的语料里没有邻居，掉到第 14 名。倒排路：BM25 对 5000 块建倒排索引——每个词指向含它的块号；查询来时只扫含查询词的块，按词频×逆文档频率打分，12 毫秒出名次——它认字面，编号一抓一个准，但「上限」勾不出「300 元/天」，因为两句话不共享任何词。融合用 RRF（倒数排名融合）：每块得分＝各路名次倒数之和，1/(k＋名次)，k＝60。gold 块倒排第 1、向量第 14：0.0164＋0.0135＝0.0299；语义近邻块向量第 1、倒排无名次（不共享词就没有 BM25 分）：0.0164——gold 第一。缺一路不除零，只少加一项。",
+            "en": "Two roads, one library each. The vector road: encode the question into a 1536-dim vector, HNSW sweeps 5,000 chunks, 5.6 ms for a top-100 list — it reads meaning, 'cap' pulls in '¥300/day', but an ID like 'SOW-2024-07' has no neighbors in its training corpus and lands 14th. The inverted road: BM25 builds an inverted index over 5,000 chunks — every term points to the chunk IDs containing it; a query touches only chunks sharing its terms, scored by term frequency × inverse document frequency, 12 ms for its own list — it reads letters, IDs snap out instantly, but 'cap' never pulls '¥300/day' because the two sentences share no word. Fusion uses RRF (Reciprocal Rank Fusion): each chunk scores the sum of reciprocal ranks across roads, 1/(k＋rank), k＝60. The gold chunk ranks 1st on BM25, 14th on vector: 0.0164＋0.0135＝0.0299; the semantic neighbor ranks 1st on vector with no BM25 rank (no shared terms, no score): 0.0164 — gold wins. A missing road is no division by zero, just one term fewer."
+          },
+          "deep": {
+            "zh": "为什么 k＝60？名次每降一位，贡献只掉约 1/(k＋r)²——第 1 名和第 2 名差 0.0164−0.0161＝0.0003，比「进榜与否」的差距（0.0164）小 60 倍。k 是名次敏感度的旋钮：k 越大，名次细差越平，融合越看「几路共识」而不是「某一路的冠军」。这决定了 RRF 的性格：稳健、不问分数、只认名次——两路分数量纲完全不同也没关系，因为分数根本不进公式。",
+            "en": "Why k＝60? Each rank step down costs only about 1/(k＋r)² of contribution — 1st vs 2nd differs by 0.0164−0.0161＝0.0003, sixty times smaller than the gap between 'on the list' and 'off it' (0.0164). k is the rank-sensitivity dial: the larger it is, the flatter fine rank differences become, and fusion weighs 'how many roads agree' over 'either road's champion'. That sets RRF's character: robust, score-blind, rank-only — the two scores' units are wildly different and it does not matter, because the scores never enter the formula."
+          }
+        },
+        {
+          "h": {
+            "zh": "为什么并联：两条失败面互补",
+            "en": "Design: the two failure sets do not overlap"
+          },
+          "p": {
+            "zh": "并联不是叠加信仰，是失败面互补的几何。向量路的失败面是「字面唯一、语义无邻居」——编号、型号、人名缩写，训练语料里没见过就不认识；BM25 的失败面是「同义不同词」——「每晚报销上限」和「差旅标准 §3」不共享一个词，倒排直接交白卷（第 87 天余弦排第 37 名的那道题，BM25 同样排不进前 20——所以混合不是万能补丁，重排器照样留着）。两个失败面不重叠时，并联才产生真增益：40 题里专名编号题 3 道、同义换算题十几道，各归各的路管。这也回答「为什么不直接换更强的嵌入模型」——第 89 天刚看过：容量是税，分布吃不下就是负担；专名盲区不是容量问题，是「语料里根本没有这个 token 的邻居」，换 3072 维也治不了。",
+            "en": "Parallel roads are not faith in addition — they are the geometry of complementary failure sets. The vector road fails on 'unique letters, no semantic neighbors': IDs, model numbers, name abbreviations — unseen in training, unrecognized. BM25 fails on 'synonyms, different words': 'nightly reimbursement cap' and 'Travel Standard §3' share not one word, and the inverted road hands in a blank sheet (day 87's question where cosine ranked gold 37th — BM25 misses it too, so hybrid is not a universal patch; the reranker stays). When the failure sets do not overlap, parallel roads yield real gain: the 40 questions hold 3 ID questions and a dozen synonym-swap questions, each guarded by its own road. This also answers 'why not just a stronger embedding model' — day 89 showed capacity is a tax, pure burden when the distribution cannot fill it; and the ID blind spot is not a capacity problem but 'no neighbor for this token exists in any corpus', which 3072 dims cannot cure either."
+          },
+          "deep": {
+            "zh": "为什么 RRF 只用名次不用分数？BM25 分是 0–30 的开区间（词频×IDF 累加），余弦是 −1 到 1——两把尺子刻度不同、零点不同，直接加权等于让它们打架，还得养一组「权重玄学」参数。名次是各尺子内部的自排序，扔掉分值保住序，融合就从「校准问题」退化成「计票问题」——计票不需要校准。",
+            "en": "Why does RRF use ranks, never scores? BM25 scores run 0 to 30-plus (term frequency × IDF, unbounded), cosine runs −1 to 1 — different rulers, different zeros; weighting them directly means making the rulers fight, plus a family of mystical weight parameters to maintain. Rank is each ruler's internal ordering: drop the values, keep the order, and fusion degrades from a calibration problem to a vote-counting problem — votes need no calibration."
+          }
+        },
+        {
+          "h": {
+            "zh": "算一笔账：818 毫秒买体质",
+            "en": "The math: 818 ms buys constitution"
+          },
+          "p": {
+            "zh": "先列分项再写总数。构建账：5000 块分词建倒排，2 分钟一次付清，索引＋6 MB。延迟账（单问）：问题编码 5＋两路并行取 max（向量 5.6、BM25 12）＝12＋RRF 融合 1＋重排 800＝818 毫秒——比第 89 天的 810 多 8 毫秒，等待线内还剩 182 毫秒余量。现金账：BM25 是本地倒排索引，零 API 调用，新增现金 0 美元；月账 GPU 40 问×18 毫秒≈不变。对拍账（新口径：粗排第一名命中，重排前）：纯向量 27/40＝0.675，混合 34/40＝0.850，＋7 问——专名编号 3 道全部上第一名，词面题 4 道从第 8–14 名顶到 1–2 名。命中率口径不动：仍是 1.000（第 89 天），变的是体质——重排救援题从 9 道降到 3 道。核对：0.675＝27/40；0.850＝34/40；12＝max(5.6, 12)；818＝5＋12＋1＋800；7＝34−27。",
+            "en": "Itemize first, then total. Build ledger: tokenizing 5,000 chunks into an inverted index, 2 minutes once, index＋6 MB. Latency ledger (per question): question encoding 5＋parallel roads take the max (vector 5.6, BM25 12)＝12＋RRF fusion 1＋rerank 800＝818 ms — 8 ms over day 89's 810, with 182 ms still spare inside the waiting line. Cash ledger: BM25 is a local inverted index, zero API calls, $0 new cash; monthly GPU, 40 questions × 18 ms, unchanged. Face-off ledger (new gauge: rough-pass top-1 hit, before rerank): pure vector 27/40＝0.675, hybrid 34/40＝0.850,＋7 questions — all 3 ID questions rise to 1st, and 4 wording questions climb from ranks 8–14 into 1–2. The hit-rate gauge does not move: still 1.000 (day 89); what changes is constitution — reranker rescues fall from 9 questions to 3. Check: 0.675＝27/40; 0.850＝34/40; 12＝max(5.6, 12); 818＝5＋12＋1＋800; 7＝34−27."
+          },
+          "deep": {
+            "zh": "为什么口径要新开「第一名命中」而不继续读命中率？因为命中率已经顶到 1.000、闸线上限截平（第 89 天）——刻度饱和的表盘读不出新换件的效应，得换一支更细的表：命中率问「进没进窗口」，名次问「窗口里排第几」。同一份考卷、同一套 gold，只把读数放大一档——这正是第 86 天「量纲跟着换件走」的续集：换件越往细处走，判据越要放大倍率。",
+            "en": "Why open a new gauge, 'rough-pass top-1 hit', instead of reading the hit rate again? Because the hit rate topped out at 1.000 and the band's upper edge went flat (day 89) — a saturated dial cannot read a new swap's effect, so swap to a finer one: the hit rate asks 'did it enter the window', the rank asks 'where does it sit inside the window'. Same exam, same gold, only the gauge's magnification steps up — day 86's 'units follow the swap', sequenced: the finer the swap, the higher the magnification."
+          }
+        },
+        {
+          "h": {
+            "zh": "误区：分数不能直接加权",
+            "en": "Misconception: scores must not be weighted"
+          },
+          "p": {
+            "zh": "三个打破直觉的点。①「两路分数加权相乘相加都行」：BM25 分不封顶、余弦有负值，加权权重每换一个库都要重调——RRF 扔掉分数只保名次，融合从校准问题变成计票问题，这是它能零参数上线的原因（k＝60 是敏感性不是准确率，基本不用调）。②「BM25 过时了、向量全能」：编号盲区是语料问题不是容量问题——「SOW-2024-07」在你的库里是一个孤 token，向量空间里没有邻居；而同义换算是倒排的盲区。两把尺子各守一面，谁的失败面都不空。③「命中率 1.000 就不用混合」：命中率是结果、名次是体质——专名题此前靠重排 800 毫秒的 ICU 救援硬拉进窗口，救援依赖 9→3 才是混合买到的体质；哪天重排器换型或延迟预算收紧，体质厚的系统才扛得住。",
+            "en": "Three intuition-breakers. (1) 'Weighted sums of the two scores must work': BM25 scores are unbounded, cosines go negative, and the weights must be retuned for every new library — RRF throws away scores and keeps only ranks, turning fusion from calibration into vote-counting, which is why it ships with zero tuning (k＝60 sets sensitivity, not accuracy). (2) 'BM25 is a relic; vectors are everything': the ID blind spot is a corpus problem, not a capacity problem — 'SOW-2024-07' is a lone token in your library with no vector neighbor; and synonym swaps are the inverted road's blind spot. Each ruler guards its own face; neither face is empty. (3) 'Hit rate 1.000 means no need for hybrid': the hit rate is the outcome, the rank is the constitution — ID questions were being hauled into the window by the reranker's 800 ms ICU; rescue dependence falling 9→3 is the constitution hybrid buys. The day the reranker swaps or the latency budget tightens, only a thick-constitution system holds."
+          },
+          "deep": {
+            "zh": "为什么「结果健康」的表象最危险？因为它把负债藏进流程里：救援依赖 9 道意味着这 9 题的命中挂在高成本环节上——账面 1.000，成本表里每题多付一次 800 毫秒和一次「重排必须准」的依赖。第 86 天排查单教过「主口径跌、次口径不跌」的读法；今天是它的镜像：主口径满格时，主动去看更细的次口径——饱和的表盘不会报警，换表才能看见。",
+            "en": "Why is 'healthy outcomes' the most dangerous appearance? Because it hides debt inside the process: 9 rescue questions mean those hits hang on a high-cost stage — the ledger reads 1.000 while the cost sheet quietly pays 800 ms and a 'reranker must be right' dependency per question. Day 86 taught 'primary falls, secondary holds' reading; today is its mirror image: when the primary gauge reads full, go read a finer secondary gauge — a saturated dial never alarms; only a new dial can see."
+          }
+        },
+        {
+          "h": {
+            "zh": "延伸：下一件换查询改写",
+            "en": "Extension: next swap, query rewriting"
+          },
+          "p": {
+            "zh": "双路检索是换件循环的第四圈：重排器换判据（第 87 天）、切块换边界（第 88 天）、嵌入换坐标（第 89 天）、今天接线（查询侧并联一路）——四圈共用同一条纪律：改前抄基线、改后记新点、闸线算出不拍出、宣判攒 15 点；命中率判据照读、闸线不动，新口径第一名命中单独记账。队列下一件：查询改写——把「这个报销咋弄」先改写成「每晚报销上限是多少」再进两条路：口语问句词面散、BM25 接不住，改写动的是问题的形状、不碰库也不碰索引，引用链和今天一样短。40 题长到全量仍在第 112 天收官；专名题的 gold 里如果含编号块，改写时要把编号原样保留——改写是换问法，不是换问题。",
+            "en": "Hybrid retrieval is the swap loop's fourth turn: the reranker swapped the criterion (day 87), chunking swapped boundaries (day 88), embedding swapped coordinates (day 89), today wires the query side (one road added in parallel) — four turns share one discipline: copy the baseline before the change, record the new point after, compute the band but never shoot it, and let the verdict accumulate 15 points; the hit-rate criterion reads as before, the band stays put, and the new top-1 gauge keeps its own ledger. Next in queue: query rewriting — turn 'how does reimbursement work' into 'what is the nightly reimbursement cap' before the two roads run: colloquial questions scatter their wording and BM25 cannot catch them; rewriting changes the question's shape, touches neither library nor index, and its reference chain is as short as today's. The exam grows to full coverage on day 112; and when a question's gold contains ID chunks, rewriting must keep the ID verbatim — rewriting changes the asking, never the question."
+          },
+          "deep": {
+            "zh": "为什么改写排在双路之后？顺序由失败面决定：先并联让「词面」这条路跑起来，改写才有收益——口语问句在纯向量下还能靠语义兜底，并联后 BM25 的问题暴露出来（词面散、倒排交白卷），排查单给出病名，换件才动。先改写后并联也说得通，但那是在没有读数的情况下凭空排队——四扇门的语法不允许没有病名的手术。",
+            "en": "Why does rewriting queue behind hybrid? Order follows the failure sets: parallel roads first put the 'wording' road on its feet; only then does rewriting pay — a colloquial question could lean on semantic backup under pure vectors, and only after hybrid does BM25's weakness surface (scattered wording, a blank sheet from the inverted road), the sweep sheet names the disease, and the swap moves. 'Rewrite first, hybrid second' also reads plausibly — but that queues surgery with no named disease, which the four-gate grammar forbids."
+          }
+        }
+      ],
+      "action": {
+        "h": {
+          "zh": "动手（15 分钟）",
+          "en": "Hands-on (15 min)"
+        },
+        "p": {
+          "zh": "给你的库并一条倒排路：① 建索引——对全库分词建倒排，和向量索引并联跑同一份 40 题。（提示：只加一路，切块和向量不动——差值才归因得干净。）② 换读数——命中率已满格就改读「粗排第一名命中」，两个口径各记一遍。（提示：饱和的表盘读不出效应，这次的账记在新口径的 27→34 上。）③ 找互补对——挑一道专名编号题和一道同义换算题，分别读两路各自的名次。（提示：一道题两路都进 top-5 才是共识，只有一路认识它就是依赖——依赖要记账。）",
+          "en": "Add an inverted road to your library: (1) Build the index — tokenize the whole library into an inverted index and run the same 40 questions in parallel with the vector index. (Hint: add one road only — chunking and vectors stay frozen, or the delta attributes to nothing.) (2) Swap the gauge — once the hit rate saturates, read 'rough-pass top-1 hit' instead, recording both gauges. (Hint: a saturated dial cannot read the effect; this swap's ledger is the 27→34 on the new gauge.) (3) Find a complementary pair — pick one ID question and one synonym-swap question, and read each road's rank on both. (Hint: both roads in the top-5 is consensus; only one road recognizing it is dependence — and dependence gets booked.)"
+        }
+      },
+      "takeaway": {
+        "zh": "混合检索＝向量认语义＋BM25 认字面，RRF 只按名次合流：k＝60 压名次细差，缺路不除零。命中率不动，粗排第一名 27→34、重排救援 9→3——体质做实，单问 818 毫秒、新增现金 0 美元。",
+        "en": "Hybrid retrieval ＝ vectors read meaning ＋ BM25 reads letters, merged by rank alone: k＝60 flattens fine rank differences, a missing road is no zero. The hit rate holds, the rough top-1 moves 27→34, reranker rescues 9→3 — constitution hardened, 818 ms per question, $0 new cash."
+      },
+      "anim": {
+        "tpl": "duel",
+        "hook": {
+          "zh": "向量认语义，BM25 认字面——按名次合流，编号不再是盲区。",
+          "en": "Vectors read meaning, BM25 reads letters — merge by rank, and IDs stop being blind spots."
+        },
+        "prompt": {
+          "zh": "问：SOW-2024-07 是谁签的？",
+          "en": "Q: Who signed SOW-2024-07?"
+        },
+        "rounds": [
+          {
+            "a": {
+              "zh": "年度报告 §2：SOW 通常由项目负责人签署（无编号）",
+              "en": "Annual Report §2: SOWs are usually signed by the project lead (no ID mentioned)"
+            },
+            "b": {
+              "zh": "SOW-2024-07 签署页：项目负责人王××，2024-07-12（BM25 第 1 名，token 精确命中）",
+              "en": "SOW-2024-07 signature page: project lead Wang, 2024-07-12 (BM25 rank 1, exact token)"
+            },
+            "win": "b"
+          },
+          {
+            "a": {
+              "zh": "报销流程第 4 节提到发票与审批（「上限」一词未出现）",
+              "en": "Reimbursement process §4 mentions invoices and approval — the word 'cap' never appears"
+            },
+            "b": {
+              "zh": "差旅标准 §3：每晚住宿上限 300 元（向量第 1＋BM25 第 6，RRF 合流第 1）",
+              "en": "Travel Standard §3: nightly lodging cap ¥300 (vector rank 1＋BM25 rank 6, RRF 1st)"
+            },
+            "win": "b"
+          },
+          {
+            "a": {
+              "zh": "gold 第 14 名——靠重排 800 毫秒救援拉进窗口",
+              "en": "Gold ranked 14th — hauled into the window by the reranker's 800 ms rescue"
+            },
+            "b": {
+              "zh": "gold 粗排第 1 名——两路共识，重排只需盖章",
+              "en": "Gold ranked 1st on the rough pass — both roads agree, the reranker only stamps"
+            },
+            "win": "b"
+          }
+        ],
+        "winrates": [
+          68,
+          80,
+          85
+        ],
+        "meterLabel": {
+          "zh": "粗排第一名命中（40 题 · 重排前）",
+          "en": "rough-pass top-1 hit (40 questions · before rerank)"
+        },
+        "note": {
+          "zh": "示意：40 题检索集（gold 命中 1.000，第 89 天基线）。向量路 HNSW 5.6 毫秒、倒排路 BM25 12 毫秒并行，RRF（k＝60）按名次合流，重排 800 毫秒——单问 818 毫秒、新增现金 0 美元、索引＋6 MB。新口径「粗排第一名命中」：纯向量 27/40＝0.675，混合 34/40＝0.850——专名编号题 3 道全部上第一，重排救援题 9→3。命中率不变，变的是体质：以前靠重排 ICU 救援，现在两路共识自己能站。RRF 示例：gold 倒排第 1＋向量第 14＝0.0164＋0.0135＝0.0299，压过纯向量冠军的 0.0164。",
+          "en": "Illustrative: 40-question retrieval set (gold hit 1.000, day 89 baseline). Vector road HNSW 5.6 ms, inverted road BM25 12 ms in parallel, RRF (k＝60) merges by rank, rerank 800 ms — 818 ms per question, $0 new cash, index＋6 MB. New gauge 'rough-pass top-1': pure vector 27/40＝0.675, hybrid 34/40＝0.850 — all 3 ID questions rise to 1st, reranker rescues 9→3. The hit rate never moved; the constitution did: hits used to lean on the reranker's ICU, now two-road agreement stands on its own. RRF example: gold BM25 1st＋vector 14th＝0.0164＋0.0135＝0.0299, over the pure-vector champion's 0.0164."
+        },
+        "coverHook": {
+          "zh": "27→34：一条倒排索引补上编号盲区",
+          "en": "27→34: one inverted index fills the ID blind spot"
+        },
+        "viz": [
+          {
+            "routes": [
+              {
+                "tag": "向量路 · 余弦",
+                "cls": "",
+                "verdict": "认语义不认编号",
+                "vcls": ""
+              },
+              {
+                "tag": "倒排路 · BM25",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "认字面一抓一个准",
+                "vcls": ""
+              },
+              {
+                "tag": "RRF · k＝60",
+                "cls": "",
+                "verdict": "只认名次不认分数",
+                "vcls": ""
+              }
+            ],
+            "label": "两路独立扫库，名次合流不碰分数",
+            "en": "Two roads sweep independently; rank fusion never touches scores"
+          },
+          {
+            "routes": [
+              {
+                "tag": "同义换算题",
+                "cls": "",
+                "verdict": "✓ 向量路赢",
+                "vcls": ""
+              },
+              {
+                "tag": "专名编号题",
+                "cls": "",
+                "verdict": "✗ 向量路盲",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "失败面不重叠",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "✓ 并联才增益",
+                "vcls": ""
+              }
+            ],
+            "label": "互补才有增益：一面一尺",
+            "en": "Complementary faces are what parallelism buys"
+          },
+          {
+            "bars": [
+              {
+                "tag": "基线第一名",
+                "val": 67.5,
+                "cls": "",
+                "txt": "27/40 · 0.675"
+              },
+              {
+                "tag": "混合第一名",
+                "val": 85,
+                "cls": " materin-learn-viz__bar--en",
+                "txt": "34/40 · 0.850"
+              },
+              {
+                "tag": "重排救援",
+                "val": 22.5,
+                "cls": "",
+                "txt": "9→3 道/40"
+              },
+              {
+                "tag": "单问延迟",
+                "val": 81.8,
+                "cls": "",
+                "txt": "810→818 毫秒"
+              }
+            ],
+            "label": "体质 27→34，命中率不动",
+            "en": "Constitution 27→34, hit rate untouched"
+          },
+          {
+            "routes": [
+              {
+                "tag": "两路分数加权",
+                "cls": "",
+                "verdict": "✗ 量纲打架",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "BM25 过时",
+                "cls": "",
+                "verdict": "✗ 失败面互补",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "1.000 就够了",
+                "cls": "",
+                "verdict": "✗ 命中≠体质",
+                "vcls": " materin-learn-viz__route-word--bad"
+              }
+            ],
+            "label": "三条直觉，各错在哪一步",
+            "en": "Three intuitions, where each one breaks"
+          },
+          {
+            "routes": [
+              {
+                "tag": "第 87 天 · 重排",
+                "cls": "",
+                "verdict": "换判据",
+                "vcls": ""
+              },
+              {
+                "tag": "第 88 天 · 切块",
+                "cls": "",
+                "verdict": "换边界",
+                "vcls": ""
+              },
+              {
+                "tag": "第 89 天 · 嵌入",
+                "cls": "",
+                "verdict": "换坐标",
+                "vcls": ""
+              },
+              {
+                "tag": "今天 · 双路",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "查询侧接线",
+                "vcls": ""
+              }
+            ],
+            "label": "换件队列第四圈：下一件查询改写",
+            "en": "Swap loop, turn four: next up, query rewriting"
+          }
+        ]
+      }
     }
   ]
 }
