@@ -22621,6 +22621,335 @@
           }
         ]
       }
+    },
+    {
+      "n": 91,
+      "stage": 4,
+      "week": 13,
+      "tpl": "chain",
+      "date": "2026-12-24",
+      "title": {
+        "zh": "查询改写：先把问题问对",
+        "en": "Query rewriting: fix the question first"
+      },
+      "subtitle": {
+        "zh": "阶段四第七课。口语问句词面散，BM25 接不住——先改写再检索：改的是问题的形状，不碰库也不碰索引，粗排第一名 34→38，单问只多 380 毫秒。改写是换问法，不是换问题。",
+        "en": "Stage four's seventh lesson. Colloquial questions scatter their wording and BM25 can't catch them — rewrite first, retrieve second: change the question's shape, touch neither library nor index, rough top-1 climbs 34→38, 380 ms more per question. Rewriting changes the asking, never the question."
+      },
+      "sections": [
+        {
+          "h": {
+            "zh": "机制：改写器怎么改一句话",
+            "en": "Mechanism: what the rewriter actually does"
+          },
+          "p": {
+            "zh": "改写器是检索前的第一个小模型：它不查库、不打分，只做一件事——把用户的话翻译成「库会说的话」。第一步补全指代：对话里说「那它的门槛呢」，改写器读前文知道「它」是供应商入围，改成「供应商入围的资质门槛是多少」——独立成句，不带悬空指代。第二步补词面：口语说「报销咋弄」，库里写「每晚报销上限」——改写器把口语词换成文档词。第三步拆长句：一句话里两个问题，拆成两条子查询分别进两路检索。改写完成后原句丢弃，改写句进第 90 天的双路：向量路编码它的语义，BM25 对齐它的词面。改写器本体很小，本地 0.6B 就够——任务封闭（输入一句问话、输出一句问话），输出长度恒定在 30 token 上下。",
+            "en": "The rewriter is a small model that runs before retrieval: it never queries the library and never scores anything — it does one thing, translate what the user said into what the library can say. Step one, resolve references: 'what about its bar?' becomes 'what is the qualification bar for vendor shortlisting?' — a standalone sentence, no dangling pronoun. Step two, align wording: colloquial 'how do I get reimbursed' becomes the document's 'nightly reimbursement cap'. Step three, split long questions: one sentence holding two questions becomes two sub-queries, each running through both roads. After rewriting the original is dropped; the rewrite enters day 90's twin roads — the vector road encodes its meaning, BM25 aligns its letters. The rewriter itself is tiny, a local 0.6B suffices — the task is closed (one question in, one question out), output pinned around 30 tokens."
+          },
+          "deep": {
+            "zh": "为什么 0.6B 就够？改写是「封闭任务」：输入输出同型（问句→问句）、没有开放生成的风险、正确答案就藏在对话上下文里。第 22 天批次账的结论在这里复用：模型选型不看参数量看任务形状——形状越封闭，小模型越贴；开放生成的活才轮到大模型。这也是为什么改写器不值得上 API：封闭任务用本地小模型，380 毫秒换 4 个百分点，账才能算平。",
+            "en": "Why is 0.6B enough? Rewriting is a closed task: input and output are the same shape (question→question), there is no open-ended generation risk, and the right answer already sits in the dialogue context. Day 22's batch-ledger lesson applies: model choice reads task shape, not parameter count — the more closed the shape, the smaller the model that fits; only open-ended drafting deserves the big model. That is also why the rewriter should never be an API call: a closed task runs on a local small model, and 380 ms for 4 points is the only way the ledger balances."
+          }
+        },
+        {
+          "h": {
+            "zh": "为什么排在双路之后",
+            "en": "Design: why rewriting queues behind hybrid"
+          },
+          "p": {
+            "zh": "顺序由失败面决定。第 90 天并联后，排查单给出新病名：40 题里 4 道口语问句题，纯向量时代靠语义兜底还能进 top-5，并联之后 BM25 对散词面交白卷，两路共识反而稀释——粗排第一名卡在 34/40。病名在「问题的形状」，不在库也不在索引：库没变、索引没变、两路没变，换件只能动问题本身。这就是改写排在双路之后的原因：先让词面这条路跑起来，改写才有收益——在纯向量时代改写，BM25 还没上路，改出来的词面没人接。四扇门的语法不允许没有病名的手术：第 86 天的排查单先给病名，换件才动刀。",
+            "en": "Order follows the failure sets. After day 90's parallel roads, the sweep sheet named a new disease: 4 colloquial questions in the 40 — under pure vectors, semantic backup still carried them into the top-5, but after hybrid, BM25 hands in a blank sheet on scattered wording and two-road consensus dilutes — rough top-1 stuck at 34/40. The disease is 'the question's shape', not the library and not the index: library unchanged, index unchanged, both roads unchanged — so the only part left to swap is the question itself. That is why rewriting queues behind hybrid: get the wording road on its feet first, and only then does rewriting pay — rewrite in the pure-vector era and nobody receives the aligned wording. The four-gate grammar forbids surgery without a named disease: day 86's sweep sheet names it first, the swap cuts second."
+          },
+          "deep": {
+            "zh": "为什么「病名在问题侧」值得专门讲？因为换件循环走到第四圈，前三圈都动库侧（判据、边界、坐标、接线），人的本能是继续在库侧找答案。排查单读法教过：症状→环节→病名。症状是「口语题掉名次」，环节定位在检索前而不是检索中——库侧三件都健康，问题侧才剩一个嫌疑人。换件思维的纪律就是：病名定在哪一侧，刀就落在哪一侧，不因为库侧顺手就抄近路。",
+            "en": "Why does 'the disease sits on the question side' deserve its own paragraph? Because by the swap loop's fourth turn, the first three turns all touched the library side (criterion, boundaries, coordinates, wiring), and instinct says keep looking there. The sweep sheet's reading taught: symptom → stage → named disease. The symptom is 'colloquial questions lose rank'; the stage localizes before retrieval, not inside it — all three library-side parts are healthy, and only one suspect remains on the question side. Swap-thinking discipline: the disease names the side, the knife falls on that side — no shortcuts because the library side is more familiar."
+          }
+        },
+        {
+          "h": {
+            "zh": "算一笔账：380 毫秒买 4 个百分点",
+            "en": "The math: 380 ms buys 4 points"
+          },
+          "p": {
+            "zh": "先列分项再写总数。延迟账（单问）：改写器 380＋问题编码 5＋两路并行取 max（5.6、12）＝12＋RRF 1＋重排 800＝1198 毫秒——比第 90 天的 818 多 380，等待线 1000 毫秒已超，下面算回补。改写收益账：口语问句题 4 道，改写后 3 道上第一名，粗排第一名 34→38/40＝0.950；重排救援题 3→1 道。现金账：改写器本地 0.6B，零 API 调用，新增现金 0 美元；月账 GPU 40 问×380 毫秒≈15 秒/天，占现役 GPU 不到 2%。回补账：救援题省 2 道，每道少付一次 800 毫秒重排，折回 1600 毫秒——排队均值拉回 1038 毫秒，仍超 38 毫秒，记入台账下周复查（第 92 天重排账）。核对：1198＝380＋5＋12＋1＋800；0.950＝38/40；38＝34＋3＋1（3 道口语题上第一＋1 道拆句题）。",
+            "en": "Itemize first, then total. Latency ledger (per question): rewriter 380＋question encoding 5＋parallel roads take the max (5.6, 12)＝12＋RRF 1＋rerank 800＝1198 ms — 380 over day 90's 818, past the 1000 ms waiting line; the payback below. Rewrite gain ledger: of 4 colloquial questions, 3 rise to 1st after rewriting; rough top-1 moves 34→38/40＝0.950; reranker rescues fall 3→1. Cash ledger: the rewriter is a local 0.6B, zero API calls, $0 new cash; monthly GPU, 40 questions × 380 ms ≈ 15 s/day, under 2% of the working GPU. Payback ledger: 2 fewer rescue questions, each saving one 800 ms rerank, refunding 1600 ms — the queue mean pulls back to 1038 ms, still 38 over, booked for next week's review (day 92, the rerank ledger). Check: 1198＝380＋5＋12＋1＋800; 0.950＝38/40; 38＝34＋3＋1 (3 colloquial questions to 1st＋1 split-question)."
+          },
+          "deep": {
+            "zh": "为什么预算超了 38 毫秒还要留下这个换件？因为预算账要读「净账」不是「毛账」：毛账 1198 超线，净账（重排救援 3→1 的回补后）1038 只超 38 毫秒，且换件买到的 4 个百分点是不可逆收益——第 92 天重排器换型（假设延迟 800→450）会把整条线拉回预算内。台账记超线不等于立即回滚：先判断超线是「换件本身太贵」还是「下一件换件能收回」——排队系统的账要整条队列一起读。",
+            "en": "Why keep the swap when the budget runs 38 ms over? Because the budget ledger reads 'net', not 'gross': gross 1198 crosses the line, net (after the 3→1 rerank rescue payback) is 1038, only 38 over — and the 4 points the swap buys are irreversible gains. Day 92's reranker swap (assume latency 800→450) pulls the whole line back under budget. A booked overage does not mean an instant rollback: first decide whether the overage is 'this swap is too expensive' or 'the next swap recovers it' — a queue's ledger reads the whole queue at once."
+          }
+        },
+        {
+          "h": {
+            "zh": "误区：改写是换问法不是换问题",
+            "en": "Misconception: rewriting changes the asking, not the question"
+          },
+          "p": {
+            "zh": "三个打破直觉的点。①「改写会改变语义」：改写器被约束成「只翻译不改意」——衡量标准是改写前后的 gold 页码集合必须一致，40 题跑一遍对拍，改写句的 gold 全集不变才算通过；语义漂移的题记为改写事故。②「改写器越大越好」：改写是封闭任务，0.6B 和 7B 的改写通过率差不到 1 个百分点，代价却是 380→900 毫秒和一笔 API 账——第 22 天的形状结论：封闭任务小模型贴。③「原句也一起留着检索」：原句词面散、BM25 对它交白卷，两路共识反而稀释名次——留原句等于把刚治好的病再接回去；原句只进日志，不进检索。",
+            "en": "Three intuition-breakers. (1) 'Rewriting drifts the meaning': the rewriter is constrained to 'translate, never reinterpret' — the acceptance test is that the gold chunk set must be identical before and after; run all 40 questions head-to-head, and only a day whose rewrites preserve every gold set passes; any drifted question is booked as a rewrite incident. (2) 'A bigger rewriter is better': rewriting is a closed task — 0.6B vs 7B differ by under 1 point in rewrite pass rate, at the cost of 380→900 ms and an API bill; day 22's shape lesson: closed tasks fit small models. (3) 'Keep the original too, retrieve with both': the original's wording is scattered, BM25 hands in a blank sheet on it, and two-road consensus dilutes the rank — keeping the original re-attaches the disease you just cured; the original goes to logs, never to retrieval."
+          },
+          "deep": {
+            "zh": "为什么「gold 页码对拍」是改写器的验收点？因为改写器的失败模式不是「改得差」而是「改得不像原问题」——模型自作主张补了用户没问的东西（幻觉扩展），或丢掉了用户问的限定词。正确性的唯一外部锚点是 gold：改写句检索出来的 gold 页码集合必须和原句一致，这是第 85 天「gold 页码判分」的直接复用——判分的锚点跟着环节走：环节在检索前，锚点就挂在 gold 上，不挂在人评上。",
+            "en": "Why is the 'gold-set head-to-head' the rewriter's acceptance gate? Because the rewriter's failure mode is not 'rewrites poorly' but 'rewrites into a different question' — the model helpfully adds what the user never asked (hallucinated expansion), or drops a qualifier the user asked. The only external anchor for correctness is gold: the rewrite's retrieved gold set must equal the original's — day 85's 'gold pages grade the exam', reused verbatim. The grading anchor follows the stage: the stage sits before retrieval, so the anchor hangs on gold, not on human review."
+          }
+        },
+        {
+          "h": {
+            "zh": "延伸：下一件重排换型",
+            "en": "Extension: next swap, the reranker"
+          },
+          "p": {
+            "zh": "查询改写是换件循环的第五圈：重排换判据（第 87 天）、切块换边界（第 88 天）、嵌入换坐标（第 89 天）、双路接线（第 90 天）、今天改写换问题形状——五圈把检索流水线从库侧走到问题侧，一圈一侧。队列下一件：重排器换型——交叉编码器 800 毫秒是流水线最贵的一段，38/40 的粗排基线变厚之后，「重排必须这么重吗」第一次有资格上排查单。第 92 天算它的账。40 题全量收官仍在第 112 天；改写器上线的配套纪律：改写事故单独记账、gold 对拍每换一版改写器重跑一遍——对拍是改写器的体检，不能只做一次。",
+            "en": "Query rewriting is the swap loop's fifth turn: the reranker swapped the criterion (day 87), chunking swapped boundaries (day 88), embedding swapped coordinates (day 89), twin roads wired the query side (day 90), today's rewrite swaps the question's shape — five turns walk the pipeline from the library side to the question side, one turn one side. Next in queue: the reranker swap — the cross-encoder's 800 ms is the pipeline's priciest stage, and with a thicker 38/40 rough baseline, 'must the rerank be this heavy?' finally earns a spot on the sweep sheet. Day 92 runs its ledger. Full exam coverage still lands on day 112; the rewrite launch carries its own discipline: rewrite incidents booked separately, and the gold head-to-head reruns with every rewriter version — the head-to-head is the rewriter's physical exam, never a one-off."
+          },
+          "deep": {
+            "zh": "为什么「重排该不该这么重」今天才第一次有资格问？因为排查单的读法是「先治大病」：粗排 34/40 的时代，救援题 3 道、重排是救命环节，动它等于动命脉；粗排 38/40 之后救援只剩 1 道，重排从「救命」降级成「盖章」——依赖变薄，换件的风险才降下来。这就是第 86 天「次口径读数」的顺序学问：换件顺序不只看病名大小，还看依赖厚度——依赖厚时刀不能落，依赖薄时才轮到它。",
+            "en": "Why does 'must the rerank be this heavy?' only become askable today? Because the sweep sheet reads 'treat the big disease first': at a rough 34/40, rescue questions numbered 3 and the reranker was life support — touching it touched the lifeline. At 38/40 only 1 rescue remains, and the reranker demotes from 'life support' to 'stamping' — the dependence thins, and the swap's risk falls with it. That is day 86's secondary-gauge sequencing: swap order reads not just disease size but dependence thickness — the knife waits while dependence is thick, and only a thin dependence earns its turn."
+          }
+        }
+      ],
+      "action": {
+        "h": {
+          "zh": "动手（15 分钟）",
+          "en": "Hands-on (15 min)"
+        },
+        "p": {
+          "zh": "给你的流水线加一台改写器：① 挑口语题——从 40 题里挑 3 道你平时口头会那么问的题（如「报销咋弄」）。（提示：书面化的题改写没收益，挑词面和库差得最远的。）② gold 对拍——原句和改写句各跑一遍检索，比对 gold 页码集合是否一致。（提示：集合变了就是改写事故，先收紧改写提示再谈收益。）③ 记两本账——粗排第一名和单问延迟各记改写前后两笔。（提示：延迟毛账必超线，要和救援题回补一起读净账——超线多少、谁来收，写进台账。）",
+          "en": "Add a rewriter to your pipeline: (1) Pick colloquial questions — take 3 from your 40 that you would actually say out loud ('how do I get reimbursed'). (Hint: formal questions gain nothing from rewriting; pick the ones whose wording sits farthest from the library.) (2) Gold head-to-head — run retrieval on the original and the rewrite, compare the gold chunk sets. (Hint: a changed set is a rewrite incident; tighten the rewrite prompt before counting any gain.) (3) Book two ledgers — rough top-1 and per-question latency, before and after. (Hint: gross latency always crosses the line; read the net ledger with the rescue payback — how far over, and who recovers it, goes in the log.)"
+        }
+      },
+      "takeaway": {
+        "zh": "查询改写＝检索前把口语译成库语：补指代、补词面、拆长句，0.6B 本地模型 380 毫秒，新增现金 0 美元。粗排第一名 34→38，重排救援 3→1；验收靠 gold 页码对拍——改写换问法，不换问题。",
+        "en": "Query rewriting ＝ translating colloquial speech into library language before retrieval: resolve references, align wording, split long questions — a local 0.6B at 380 ms, $0 new cash. Rough top-1 moves 34→38, reranker rescues 3→1; the acceptance gate is the gold head-to-head — rewriting changes the asking, never the question."
+      },
+      "anim": {
+        "tpl": "chain",
+        "hook": {
+          "zh": "检索接不住你的口语——先改写，再进两路。",
+          "en": "Retrieval can't catch your colloquial words — rewrite first, then the two roads."
+        },
+        "coverHook": {
+          "zh": "34→38：改写器 380 毫秒买 4 个百分点",
+          "en": "34→38: 380 ms of rewriting buys 4 points"
+        },
+        "question": {
+          "zh": "用户问：报销咋弄？",
+          "en": "User asks: how do I get reimbursed?"
+        },
+        "steps": [
+          {
+            "k": "shape",
+            "tagZh": "改写 · 补词面",
+            "tagEn": "Rewrite · align",
+            "capZh": "口语译库语，不改意",
+            "capEn": "colloquial to library language, no drift",
+            "inZh": "报销咋弄？",
+            "inEn": "how do I get reimbursed?",
+            "outZh": "每晚报销上限是多少",
+            "outEn": "what is the nightly cap",
+            "tok": "380ms"
+          },
+          {
+            "k": "price",
+            "tagZh": "检索 · 双路",
+            "tagEn": "Retrieve · twin roads",
+            "capZh": "BM25 接住词面了",
+            "capEn": "BM25 catches the wording now",
+            "inZh": "改写句进两路",
+            "inEn": "rewrite into twin roads",
+            "outZh": "倒排第 1＋向量第 3",
+            "outEn": "inverted 1st＋vector 3rd",
+            "tok": "18ms"
+          },
+          {
+            "k": "residue",
+            "tagZh": "重排 · 盖章",
+            "tagEn": "Rerank · stamp",
+            "capZh": "粗排已对，重排盖章",
+            "capEn": "rough pass right, rerank stamps",
+            "inZh": "top-5 名次",
+            "inEn": "top-5 ranks",
+            "outZh": "gold 稳坐第 1",
+            "outEn": "gold sits 1st",
+            "tok": "800ms"
+          }
+        ],
+        "retry": {
+          "link": 0,
+          "failZh": "✗ 改写漂移——gold 集合变了",
+          "failEn": "✗ rewrite drifted — gold set changed",
+          "okZh": "✓ gold 对拍一致 · 0.6B 通过",
+          "okEn": "✓ gold sets match · 0.6B passes"
+        },
+        "mergeZh": "三段合计 1198 毫秒 · 粗排第一名 34→38 · 新增现金 0 美元",
+        "mergeEn": "3 stages ≈ 1198 ms · rough top-1 34→38 · $0 new cash",
+        "readoutZh": [
+          {
+            "num": "34→38",
+            "cap": "粗排第一名（40 题）"
+          },
+          {
+            "num": "1198ms",
+            "cap": "单问毛延迟 · 净账 1038"
+          },
+          {
+            "num": "$0",
+            "cap": "新增现金 · 0.6B 本地跑"
+          }
+        ],
+        "readoutEn": [
+          {
+            "num": "34→38",
+            "cap": "rough top-1 (of 40)"
+          },
+          {
+            "num": "1198ms",
+            "cap": "gross latency · net 1038"
+          },
+          {
+            "num": "$0",
+            "cap": "new cash · local 0.6B"
+          }
+        ],
+        "note": {
+          "zh": "示意：40 题检索集（第 90 天基线，粗排第一名 34/40）。改写器本地 0.6B，380 毫秒，输入输出同型、输出 ≈30 token；改写句进双路（向量 5.6 毫秒、BM25 12 毫秒并行），RRF 合流后重排 800 毫秒。4 道口语题 3 道上第一、1 道拆句题补进，粗排第一名 34→38＝0.950；重排救援 3→1 道。毛延迟 1198 毫秒超等待线 1000，净账（救援回补 1600 毫秒折回）1038，超 38 毫秒记台账，第 92 天重排换型收口。验收：gold 页码对拍，改写前后集合一致——改写换问法，不换问题。",
+          "en": "Illustrative: 40-question retrieval set (day 90 baseline, rough top-1 34/40). The rewriter is a local 0.6B, 380 ms, same-shape in/out, output ≈30 tokens; the rewrite enters the twin roads (vector 5.6 ms, BM25 12 ms in parallel), RRF merges, rerank 800 ms. Of 4 colloquial questions 3 rise to 1st, 1 split question joins: rough top-1 34→38＝0.950; reranker rescues 3→1. Gross latency 1198 ms crosses the 1000 ms line; net (rescue payback 1600 ms folded back) is 1038 — 38 over, booked, day 92's rerank swap closes it. Acceptance: gold head-to-head, identical sets before and after — rewriting changes the asking, never the question."
+        },
+        "viz": [
+          {
+            "routes": [
+              {
+                "tag": "补指代",
+                "cls": "",
+                "verdict": "它→供应商入围",
+                "vcls": ""
+              },
+              {
+                "tag": "补词面",
+                "cls": "",
+                "verdict": "咋弄→报销上限",
+                "vcls": ""
+              },
+              {
+                "tag": "拆长句",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "一问变两路两查询",
+                "vcls": ""
+              }
+            ],
+            "label": "改写三步：翻译不改意",
+            "en": "Three rewrite moves: translate, never reinterpret"
+          },
+          {
+            "routes": [
+              {
+                "tag": "纯向量时代改写",
+                "cls": "",
+                "verdict": "✗ 词面没人接",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "病名在问题侧",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "✓ 库侧三件都健康",
+                "vcls": " materin-learn-viz__route-word--ok"
+              },
+              {
+                "tag": "先双路后改写",
+                "cls": "",
+                "verdict": "✓ 顺序由失败面定",
+                "vcls": " materin-learn-viz__route-word--ok"
+              }
+            ],
+            "label": "先让词面路上路，改写才有收益",
+            "en": "Put the wording road on its feet first; only then does rewriting pay"
+          },
+          {
+            "bars": [
+              {
+                "tag": "粗排第一名",
+                "val": 95,
+                "cls": " materin-learn-viz__bar--en",
+                "txt": "34→38/40 · 0.950"
+              },
+              {
+                "tag": "重排救援",
+                "val": 2.5,
+                "cls": "",
+                "txt": "3→1 道/40"
+              },
+              {
+                "tag": "单问毛延迟",
+                "val": 100,
+                "cls": "",
+                "txt": "818→1198 毫秒"
+              },
+              {
+                "tag": "单问净延迟",
+                "val": 86.5,
+                "cls": "",
+                "txt": "1038 毫秒 · 超 38"
+              }
+            ],
+            "label": "0.950 逼近顶部：救援只剩 1 道",
+            "en": "0.950 near the top: one rescue left"
+          },
+          {
+            "routes": [
+              {
+                "tag": "改写会漂移",
+                "cls": "",
+                "verdict": "✗ gold 对拍把关",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "越大越好",
+                "cls": "",
+                "verdict": "✗ 封闭任务小模型贴",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "原句一起检索",
+                "cls": "",
+                "verdict": "✗ 病接回去了",
+                "vcls": " materin-learn-viz__route-word--bad"
+              }
+            ],
+            "label": "三条直觉，各错在哪一步",
+            "en": "Three intuitions, where each one breaks"
+          },
+          {
+            "routes": [
+              {
+                "tag": "第 87 天 · 重排",
+                "cls": "",
+                "verdict": "换判据",
+                "vcls": ""
+              },
+              {
+                "tag": "第 88–90 天",
+                "cls": "",
+                "verdict": "边界·坐标·接线",
+                "vcls": ""
+              },
+              {
+                "tag": "今天 · 改写",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "换问题形状",
+                "vcls": ""
+              },
+              {
+                "tag": "明天 · 重排换型",
+                "cls": "",
+                "verdict": "800 毫秒该轻了吗",
+                "vcls": ""
+              }
+            ],
+            "label": "换件队列第五圈：从库侧走到问题侧",
+            "en": "Swap loop, turn five: library side to question side"
+          }
+        ]
+      }
     }
   ]
 }
