@@ -22950,6 +22950,337 @@
           }
         ]
       }
+    },
+    {
+      "n": 92,
+      "stage": 4,
+      "week": 14,
+      "tpl": "bench",
+      "date": "2026-12-25",
+      "title": {
+        "zh": "重排器换型：换刀不换位",
+        "en": "Reranker swap: lighter blade, same seat"
+      },
+      "subtitle": {
+        "zh": "阶段四第八课。重排 800 毫秒占流水线三分之二，净账超线 38 毫秒——换型号不换位置：大杯换中杯，质量 39 不变、救援 1→1，毛账省 350、净账 688 落回线内。换型买省，不买好。",
+        "en": "Stage four's eighth lesson. The 800 ms rerank is two-thirds of the pipeline and the net ledger runs 38 ms over — swap the model, not the seat: big blade to mid, quality 39 unchanged, rescue 1→1, gross saves 350 ms, net 688 back under the line. A swap buys cheaper, never better."
+      },
+      "sections": [
+        {
+          "h": {
+            "zh": "机制：贵刀只切五下",
+            "en": "Mechanism: the costly blade cuts only five times"
+          },
+          "p": {
+            "zh": "重排器是流水线最贵的一段，贵有贵的道理。粗排（第 90 天的双路＋RRF）用便宜的分数从 5 万段里选出 top-5，重排器把这 5 条候选逐条和问题拼在一起过交叉编码器——问题和段落进同一个 Transformer，attention 跨序列互相看见，精度比双塔高一截。代价是每条候选都要完整跑一遍模型：5 条 × 160 毫秒 ＝ 800 毫秒，占整条流水线（1198 毫秒）的三分之二。今天换的型：同家族中杯，层数减半、隐层收窄，单条 90 毫秒 × 5 ＝ 450 毫秒。粗排不动、库不动、索引不动、改写器不动——只换 top-5 之后那把判分的刀。",
+            "en": "The reranker is the pipeline's priciest stage, and the price buys something. Rough ranking (day 90's twin roads ＋ RRF) picks a top-5 from 50,000 chunks using cheap scores; the reranker joins each of the 5 candidates with the question and runs them through a cross-encoder — question and chunk enter the same Transformer, attention crosses the sequences and each sees the other, one notch more precise than twin towers. The cost: every candidate runs the full model — 5 × 160 ms ＝ 800 ms, two-thirds of the whole pipeline (1198 ms). Today's swap: a mid-size blade from the same family, half the layers, narrower hidden width, 90 ms each × 5 ＝ 450 ms. Rough rank untouched, library untouched, index untouched, rewriter untouched — only the grading blade after top-5 changes."
+          },
+          "deep": {
+            "zh": "为什么交叉编码器这么贵还要留？因为双塔把问题和段落各自编码、再算余弦，两者「没见过面」，段落向量还得离线预计算；交叉编码器让两者在同一个前向里互相修正，判分误差显著更小。所以流水线的分工是「双塔粗选、交叉精判」：粗排把 5 万段砍到 5 条，贵的那把刀只切 5 下——贵是单价，不是总价。换型换的是刀的重量（单价 160→90 毫秒），不是刀的位置（top-5 之后精判）；把位置也换掉（砍重排）是另一门手术，不是换型。",
+            "en": "Why keep a cross-encoder at all when it costs this much? Twin towers encode question and chunk separately and meet only at cosine — they never see each other, and chunk vectors must be precomputed offline; the cross-encoder lets both correct each other inside one forward pass, with markedly lower grading error. So the pipeline divides labor: twin towers shortlist, cross-encoder judges — rough rank cuts 50,000 chunks to 5, and the costly blade swings only 5 times. The price is unit cost, not total cost. Swapping the model changes the blade's weight (160→90 ms per swing), not its seat (precision judging after top-5); changing the seat too — cutting the rerank — is different surgery, not a swap."
+          }
+        },
+        {
+          "h": {
+            "zh": "为什么现在才敢动刀",
+            "en": "Design: why today the knife may fall"
+          },
+          "p": {
+            "zh": "换件的顺序学问（第 86 天）是双门槛：病名明确＋依赖变薄，两个都过才动刀。病名：第 91 天台账记着净账 1038 毫秒、超等待线 38 毫秒，单问毛延迟的分项里最贵的一段就是重排 800 毫秒——病名直接指向它。依赖：粗排 34/40 的时代救援 3 道、重排是救命环节，动它等于动命脉；改写上线路粗排爬到 38/40、救援只剩 1 道，重排从「救命」降级成「盖章」。两个门槛今天同时满足，换型才第一次有资格上排查单——这就是第 91 天预告的「重排必须这么重吗」的答案时刻。手术本身极轻：配置层换件，不动库不动索引，回滚只是把配置改回去。",
+            "en": "The swap-loop sequencing (day 86) has two gates: a named disease and a thinned dependence — both must pass before the knife falls. Disease: day 91's ledger books a net 1038 ms, 38 over the waiting line, and the priciest item in the gross breakdown is the 800 ms rerank — the disease points straight at it. Dependence: in the 34/40 era three rescues hung on the rerank — life support, untouchable; after rewriting lifted rough top-1 to 38/40 only 1 rescue remains, and the rerank demotes from life support to stamping. Both gates pass today, so the swap finally earns its place on the sweep sheet — the moment day 91 promised for 'must the rerank be this heavy?'. The surgery itself is feather-light: a config-layer swap, library and index untouched, rollback is one config edit."
+          },
+          "deep": {
+            "zh": "为什么「依赖变薄」比「病名明确」更关键？因为换件的真正风险不是「修不好」而是「换坏了塌多大」：救援 3 道时换坏重排，3 道题同时塌方，排查面大、回滚压力大；救援 1 道时换坏，塌方面只有 1 道，回滚只需改回配置。刀能不能落，看的不是病名大小，是塌方面积——这是换件循环走到第六圈才攒出的自由度。前五圈（判据、边界、坐标、接线、问法）都没敢碰重排，不是没想到，是当时塌不起。",
+            "en": "Why does the thinned dependence matter more than the named disease? Because the real risk of a swap is not 'can it be fixed' but 'how big is the collapse if it goes wrong': with 3 rescues, a botched rerank drops three questions at once — wide blast radius, heavy rollback pressure; with 1 rescue the blast radius is one question, and rollback is a config edit. Whether the knife may fall reads the blast radius, not the disease's size — a freedom earned only by the swap loop's sixth turn. The first five turns (criterion, boundaries, coordinates, wiring, asking) never dared touch the rerank — not because nobody thought of it, but because the collapse was unaffordable then."
+          }
+        },
+        {
+          "h": {
+            "zh": "算一笔账：省 350 收口超线",
+            "en": "The math: 350 saved closes the overage"
+          },
+          "p": {
+            "zh": "先列分项再写总数。延迟账（单问毛）：改写 380＋编码 5＋两路取 max（12）＋RRF 1＋重排 450＝848 毫秒，比 1198 省 350。净账（与第 91 天同口径回补）：救援 1 道不变、回补额度不变，1038−350＝688 毫秒，落回等待线 1000 以内——超线 38 毫秒收口，台账清零。质量账（换型验收三条）：40 题对拍，gold 全中 39→39 不变、救援 1→1 不增、0 题降级——三条全过。现金账：中杯本地跑，新增现金 0 美元；换型成本＝对拍重跑 40 题（重排 40×450 毫秒≈18 秒）＋3 分钟配置，合计 21 分钟。核对：848＝380＋5＋12＋1＋450；688＝1038−350；39→39 且 1→1 且 0 降级。",
+            "en": "Itemize first, then total. Latency ledger (gross, per question): rewrite 380＋encoding 5＋parallel roads max (12)＋RRF 1＋rerank 450＝848 ms — 350 saved off 1198. Net ledger (same payback convention as day 91): rescues stay 1, the payback line is unchanged, 1038−350＝688 ms — back under the 1000 ms waiting line, the 38 ms overage closes, the ledger zeroes out. Quality ledger (the swap's three gates): 40-question face-off, gold all-hits 39→39 unchanged, rescues 1→1 no increase, 0 questions demoted — all three pass. Cash ledger: the mid blade runs locally, $0 new cash; the swap's cost ＝ re-running the face-off (rerank 40×450 ms ≈ 18 s)＋3 minutes of config — 21 minutes total. Check: 848＝380＋5＋12＋1＋450; 688＝1038−350; 39→39, 1→1, 0 demoted."
+          },
+          "deep": {
+            "zh": "为什么质量账的验收口径是「不变」而不是「变好」？因为这次换件的目标是收口延迟超线，不是追质量——口径定成「不变」，对拍才有明确的通过线（39 不变、救援不增、0 降级三条全过才算过）；若口径定成「变好」，任何一次换型都能讲出「提升了」的故事，验收就失去否决权。这是第 86 天门表逻辑的复用：先定判据再动手，判据必须能判「不通过」。判分尺只在一个地方松口：质量口径三条全过是换型的必要条件，延迟收口是充分奖励——两者缺一，换型就不上。",
+            "en": "Why is the quality gate 'unchanged' rather than 'better'? Because this swap's goal is closing a latency overage, not chasing quality — with 'unchanged' as the gate, the face-off has a crisp pass line (39 holds, rescues don't grow, none demoted — all three or it fails). Set the gate to 'better' and any swap can be narrated as an improvement, and acceptance loses its veto. Day 86's gate-table logic, reused: fix the criterion before the cut, and the criterion must be able to say 'no pass'. The criterion yields in exactly one place: quality-unchanged is the swap's necessary condition, latency closure is the bonus — miss either and the swap doesn't ship."
+          }
+        },
+        {
+          "h": {
+            "zh": "误区：换型买省不买好",
+            "en": "Misconception: a swap buys cheaper, not better"
+          },
+          "p": {
+            "zh": "三个打破直觉的点。①「换型要换更强的」：大杯交叉编码器榜单 NDCG 更高（94 对 91），但你的净账口径里它 800 毫秒把毛账顶回 1198、净账超线 38——榜单第一的换型是倒退；换型买的是「同样质量、更省的延迟」。②「越小越省为什么不选最小的」：蒸馏小杯 280 毫秒确实更快，但对拍掉 1 题（39→38）——省 170 毫秒换 1 道 gold 全中下降，质量口径一票否决；换型的下界由质量口径定，不由价格定。③「干脆砍掉重排最省」：免检方案 0 毫秒，但粗排 38/40 封顶、救援 1→3 道——毛账虽降，救援回补消失，净账反而恶化；重排要等救援归零才谈下岗。",
+            "en": "Three intuition-breakers. (1) 'Swap to something stronger': the big cross-encoder tops the leaderboard NDCG (94 vs 91), but on your net ledger its 800 ms pushes gross back to 1198 and the net 38 over — the leaderboard-first swap is a regression; a swap buys the same quality for less latency. (2) 'Why not the smallest, since smaller is cheaper': the distilled tiny blade at 280 ms is indeed faster, but the face-off drops a question (39→38) — 170 ms saved for one lost gold hit; the quality gate vetoes it in one vote. The swap's floor is set by the quality gate, not the price. (3) 'Just cut the rerank, cheapest of all': the no-rerank option costs 0 ms, but rough rank caps at 38/40 and rescues jump 1→3 — gross falls, yet the rescue payback vanishes and the net ledger worsens; the rerank talks retirement only when rescues hit zero."
+          },
+          "deep": {
+            "zh": "为什么三个误区其实是同一个病？——把「换型」读成「优化单变量」。换件循环里每个部件压着两条线：质量口径是下界、延迟预算是上界，换型是在两条线之间找「净账最小」的型号——大杯撞上界、小杯破下界、免检既破下界又拆掉回补。单看一条线选型必然错：榜单读数只看质量线（漏了上界），价格直觉只看延迟线（漏了下界）。第 86 天的「次口径读数」教的就是两条线一起读：主口径定病名，次口径定边界，换型在边界内挑型号。",
+            "en": "Why are the three misconceptions one disease? — reading 'swap' as 'optimize a single variable'. Every part in the swap loop sits between two lines: the quality gate is the floor, the latency budget the ceiling; a swap picks the model with the smallest net ledger between them — the big blade hits the ceiling, the tiny blade breaks the floor, and no-rerank breaks the floor while demolishing the payback. Choosing on one line alone always errs: leaderboard readings see only the quality line (blind to the ceiling), price instinct sees only the latency line (blind to the floor). Day 86's secondary-gauge lesson is precisely reading both lines together: the primary gauge names the disease, the secondary gauge marks the boundary, and the swap picks a model inside the boundary."
+          }
+        },
+        {
+          "h": {
+            "zh": "延伸：救援归零才谈下岗",
+            "en": "Extension: retirement waits for zero rescues"
+          },
+          "p": {
+            "zh": "重排器换型是换件循环的第六圈：重排换判据（第 87 天装刀）、切块换边界、嵌入换坐标、双路接线、改写换问法、今天换刀的型号——六圈把流水线从库侧走到问题侧，再回到最贵的一段把延迟债还清。台账现状：净账 688 在线内、毛账 848 在线内、新增现金 0 美元——第 90 天以来积累的延迟债全部收口。队列下一件：第 93 天按预案看哨——灰带占比哨、判分尺哨，第 82 天的反事实账已算过（出界比兜底贵 150 分钟），哨响才动手。重排器的远期问题「救援归零后能不能砍」今天写进台账：触发条件＝救援连续两周为 0；到那天重排才真正下岗。40 题全量收官仍在第 112 天。",
+            "en": "The reranker swap is the swap loop's sixth turn: rerank swapped the criterion (blade installed day 87), chunking swapped boundaries, embedding swapped coordinates, twin roads wired the query, rewriting swapped the asking, and today swaps the blade's weight — six turns walk the pipeline from the library side to the question side, then return to the priciest stage to pay off the latency debt. Ledger now: net 688 under the line, gross 848 under the line, $0 new cash — the debt accumulated since day 90 is fully closed. Next in queue: day 93 reads the guards per the playbook — the gray-band share guard and the grader guard; day 82's counterfactual already priced it (an excursion costs 150 minutes more than the manual fallback), and the knife moves only when a guard whistles. The rerank's long-term question — 'can it be cut once rescues hit zero?' — enters the ledger today with its trigger: rescues at 0 for two straight weeks; only that day the blade truly retires. Full exam coverage still lands on day 112."
+          },
+          "deep": {
+            "zh": "为什么「下岗条件」要今天写进台账，而不是等那天再想？因为撤件和换件是同一套纪律：撤件也需要病名（依赖归零）＋验收（gold 不变）＋回滚预案（配置加回）。台账写的不是愿望，是触发条件——「救援连续两周为 0」是可复核的读数，不是「感觉重排没用了」的印象。第 84 天验收会的三份证据各管一问：控制图管变化、门表管水平、排查记录管「为什么敢这么改」；台账管的是第四问——「什么时候可以不改」。一台流水线的成熟标志不是没有换件，而是每件都有明确的在岗理由和下岗条件。",
+            "en": "Why write the retirement condition into the ledger today instead of figuring it out later? Because removal and swap are the same discipline: removal also needs a named disease (dependence at zero), an acceptance gate (gold unchanged), and a rollback plan (config restored). The ledger records a trigger, not a wish — 'rescues at 0 for two straight weeks' is an auditable reading, not the impression that 'the rerank feels useless'. Of the day 84 acceptance meeting's three evidences, the control chart handles change, the gate table handles level, the sweep log handles 'why we dared change'; the ledger handles the fourth question — 'when may we stop changing'. A pipeline's maturity is not the absence of swaps: every part carries a clear reason to hold its seat and a written condition to leave it."
+          }
+        }
+      ],
+      "action": {
+        "h": {
+          "zh": "动手（15 分钟）",
+          "en": "Hands-on (15 min)"
+        },
+        "p": {
+          "zh": "给你的重排段算一次换型账：① 量重排账——把重排延迟单列一行：单条延迟 × 候选条数。（提示：交叉编码器是「每条候选完整跑一遍模型」，总延迟＝单条×条数，不是共享一次前向。）② 定质量口径——先写下换型验收三条：gold 全中不变、救援题数不增、0 题降级。（提示：先写「不通过」长什么样再动手；口径定成「变好」就失去否决权。）③ 跑一次对拍——换 450 毫秒中杯跑 40 题，毛账和净账各记一笔。（提示：净账扣救援回补要同口径折算；毛账在线内也要看净账，两本账各守各的线。）",
+          "en": "Run a swap ledger on your rerank stage: (1) Measure the rerank line — list rerank latency separately: per-candidate cost × candidate count. (Hint: a cross-encoder runs the full model per candidate — total ＝ unit × count, not one shared forward.) (2) Fix the quality gate — write the three acceptance rules first: gold all-hits unchanged, rescues not growing, none demoted. (Hint: write what 'fail' looks like before touching anything; a gate defined as 'better' has no veto.) (3) Run one face-off — swap in the 450 ms mid blade over your 40 questions, and book gross and net separately. (Hint: fold the rescue payback into net with the same convention; even an in-line gross needs its net read — each ledger guards its own line.)"
+        }
+      },
+      "takeaway": {
+        "zh": "重排器换型＝换刀的型号，不换刀的位置：大杯 800→中杯 450 毫秒，毛账 1198→848、净账 1038→688 落回线内；质量口径 39→39、救援 1→1 一票通过，新增现金 0 美元。病名＋依赖双门槛过刀才落——换型买省，不买好。",
+        "en": "Reranker swap ＝ change the blade's weight, not its seat: big 800→mid 450 ms, gross 1198→848, net 1038→688 back under the line; quality gate 39→39 and rescue 1→1 pass in one vote, $0 new cash. The knife falls only when disease and dependence both clear — a swap buys cheaper, never better."
+      },
+      "anim": {
+        "tpl": "bench",
+        "hook": {
+          "zh": "重排 800 毫秒占流水线三分之二——换型号不换位置，净账 688 落回线内。",
+          "en": "The 800 ms rerank is two-thirds of the pipeline — swap the model, not the seat, and net 688 slips back under the line."
+        },
+        "coverHook": {
+          "zh": "1198→848：换刀型号，净账 688 收口",
+          "en": "1198→848: swap the blade, net 688 closes"
+        },
+        "models": [
+          {
+            "k": "big",
+            "name": {
+              "zh": "现役 · 大杯交叉编码器",
+              "en": "Incumbent · big cross-encoder"
+            }
+          },
+          {
+            "k": "mid",
+            "name": {
+              "zh": "中杯 · 同家族瘦身",
+              "en": "Mid · slimmed same family"
+            }
+          },
+          {
+            "k": "tiny",
+            "name": {
+              "zh": "小杯 · 蒸馏两层",
+              "en": "Tiny · distilled 2-layer"
+            }
+          },
+          {
+            "k": "none",
+            "name": {
+              "zh": "免检 · 砍掉重排",
+              "en": "None · rerank cut"
+            }
+          }
+        ],
+        "recipes": [
+          {
+            "k": "board",
+            "tag": {
+              "zh": "配方 A · 官方榜单说了算：NDCG 平均分",
+              "en": "Recipe A · leaderboard rules: NDCG average"
+            },
+            "scores": [
+              94,
+              91,
+              86,
+              78
+            ]
+          },
+          {
+            "k": "net",
+            "tag": {
+              "zh": "配方 B · 自建 40 题净账口径",
+              "en": "Recipe B · own 40-question net ledger"
+            },
+            "scores": [
+              82,
+              95,
+              88,
+              74
+            ]
+          }
+        ],
+        "readoutZh": {
+          "recipe": {
+            "num": "0 美元",
+            "cap": "中杯本地跑 · 换型 21 分钟"
+          },
+          "flip": {
+            "num": "1198→848",
+            "cap": "毛延迟 · 净账 1038→688"
+          },
+          "noise": {
+            "num": "39→39",
+            "cap": "gold 全中不变 · 救援 1→1"
+          }
+        },
+        "readoutEn": {
+          "recipe": {
+            "num": "$0",
+            "cap": "local mid blade · 21-min swap"
+          },
+          "flip": {
+            "num": "1198→848",
+            "cap": "gross latency · net 1038→688"
+          },
+          "noise": {
+            "num": "39→39",
+            "cap": "gold hits hold · rescue 1→1"
+          }
+        },
+        "verdictZh": "换型不是换更好，是换更省：质量三条全过、毛账省 350 毫秒、净账 688 落回线内——病名和依赖双门槛过，刀才落。",
+        "verdictEn": "A swap buys cheaper, not better: all three quality gates pass, gross saves 350 ms, net 688 slips under the line — the knife falls only when disease and dependence both clear.",
+        "note": {
+          "zh": "示意：第 92 天重排器换型的成色（0–100，越高越接近「质量口径不破、净账落回线内」）。配方 A 官方榜单：大杯 94——NDCG 平均分第一，榜单说别动；中杯 91；小杯 86；免检 78。配方 B 自建 40 题净账口径：中杯 95——39→39 不变、救援 1→1、毛账 848 净账 688 双落线内；大杯 82——质量满分但毛账 1198 超线 198；小杯 88——280 毫秒更省但 39→38 掉 1 题，质量口径一票否决；免检 74——救援 1→3、回补消失、净账反恶化。换型成本：对拍 40 题 18 秒重排＋3 分钟配置＝21 分钟，新增现金 0 美元。",
+          "en": "Illustrative: day 92's reranker swap, graded 0–100 (higher ＝ closer to 'quality gate intact, net ledger under the line'). Recipe A leaderboard: big 94 — first on NDCG average, the board says don't touch; mid 91; tiny 86; none 78. Recipe B own 40-question net ledger: mid 95 — 39→39 holds, rescue 1→1, gross 848 and net 688 both under the line; big 82 — perfect quality but gross 1198 runs 198 over; tiny 88 — 280 ms is cheaper yet 39→38 drops a question, one-vote veto; none 74 — rescues 1→3, the payback vanishes, the net worsens. Swap cost: face-off 40×450 ms ≈ 18 s＋3 min config ＝ 21 minutes, $0 new cash."
+        },
+        "viz": [
+          {
+            "bars": [
+              {
+                "tag": "双塔粗排",
+                "val": 12,
+                "cls": "",
+                "txt": "5 万段→5 条 · 并行 12 毫秒"
+              },
+              {
+                "tag": "大杯重排",
+                "val": 100,
+                "cls": "",
+                "txt": "5 条×160 毫秒 · 占三分之二"
+              },
+              {
+                "tag": "中杯换型",
+                "val": 56,
+                "cls": " materin-learn-viz__bar--en",
+                "txt": "5 条×90＝450 毫秒"
+              }
+            ],
+            "wide": true,
+            "label": "贵刀只切五下：换型号，不换位置"
+          },
+          {
+            "routes": [
+              {
+                "tag": "粗排 34 · 救援 3 道",
+                "cls": "",
+                "verdict": "✗ 命脉塌不起",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "改写后 · 救援 1 道",
+                "cls": "",
+                "verdict": "✓ 依赖已变薄",
+                "vcls": " materin-learn-viz__route-word--ok"
+              },
+              {
+                "tag": "病名 · 净账超 38 毫秒",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "✓ 直指重排 800",
+                "vcls": ""
+              }
+            ],
+            "label": "刀落不落看塌方面积：救援 1 道才轮到重排"
+          },
+          {
+            "bars": [
+              {
+                "tag": "毛延迟",
+                "val": 85,
+                "cls": "",
+                "txt": "1198→848 · 省 350"
+              },
+              {
+                "tag": "净延迟",
+                "val": 69,
+                "cls": " materin-learn-viz__bar--en",
+                "txt": "1038→688 · 落回线内"
+              },
+              {
+                "tag": "质量",
+                "val": 97,
+                "cls": "",
+                "txt": "39→39 · 救援 1→1"
+              },
+              {
+                "tag": "现金",
+                "val": 2,
+                "cls": "",
+                "txt": "0 美元 · 21 分钟"
+              }
+            ],
+            "wide": true,
+            "label": "分项核对：848＝380＋5＋12＋1＋450"
+          },
+          {
+            "routes": [
+              {
+                "tag": "换型要换更强",
+                "cls": "",
+                "verdict": "✗ 榜单第一是倒退",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "越小越省越好",
+                "cls": "",
+                "verdict": "✗ 39→38 破下界",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "干脆砍掉重排",
+                "cls": "",
+                "verdict": "✗ 救援 1→3 反恶化",
+                "vcls": " materin-learn-viz__route-word--bad"
+              }
+            ],
+            "label": "两条线一起读：质量下界＋延迟上界"
+          },
+          {
+            "routes": [
+              {
+                "tag": "第 87 天 · 装刀",
+                "cls": "",
+                "verdict": "换判据"
+              },
+              {
+                "tag": "第 88–91 天",
+                "cls": "",
+                "verdict": "边界·坐标·接线·问法"
+              },
+              {
+                "tag": "今天 · 换型号",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "净账 688 收口"
+              },
+              {
+                "tag": "第 93 天 · 看哨",
+                "cls": "",
+                "verdict": "哨响才动手"
+              }
+            ],
+            "label": "六圈走完：延迟债清零，哨管下一件"
+          }
+        ]
+      }
     }
   ]
 }
