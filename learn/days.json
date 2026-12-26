@@ -23281,6 +23281,325 @@
           }
         ]
       }
+    },
+    {
+      "n": 93,
+      "stage": 4,
+      "week": 14,
+      "tpl": "think",
+      "date": "2026-12-26",
+      "title": {
+        "zh": "看哨日：安静也是读数",
+        "en": "Guard day: quiet is a reading"
+      },
+      "subtitle": {
+        "zh": "阶段四第九课。换件六圈后队列第一件是「不做」：日巡 8 分钟＋盲区自查 10 分钟——第 82 天反事实里的出界今天到期，没来；安静只有在探头活着、瞄准、灵敏时才算证据，15 点时钟记到第 2 点。",
+        "en": "Stage four's ninth lesson. After six swap turns the queue's first item is 'do nothing': 8 minutes of daily readings＋10 minutes of blind-zone audit — day 82's counterfactual breach falls due today and never arrives; quiet counts as evidence only when the detector is alive, aimed, and sensitive. The 15-point clock books point 2 of 15."
+      },
+      "sections": [
+        {
+          "h": {
+            "zh": "机制：看哨读的是四行账",
+            "en": "Mechanism: a guard day reads four lines"
+          },
+          "p": {
+            "zh": "今天不换件——换件六圈走完，队列第一件是「不做」：按预案看哨。四行读数逐行过：① 命中率 39/40＝0.975，带 0.758–1.000 内偏上——第 92 天换型动了刀，按第 88 天的纪律时钟清零重攒，昨天对拍是第 1 点，今天记第 2 点；② 灰带占比哨读数 1.8%——比哨响那天（第 82 天）的 2.4% 继续退潮，同侧计数清零，缓爬止住；③ 判分尺哨——歧义登记零新增，引用对读抽 1 条、逐句对上；④ 延迟台账——毛 848、净 688 毫秒，都在等待线内。四行全带内，预案零启用，判决只有两个字：不动。",
+            "en": "No swap today — six swap turns are done, and the queue's first item is \"do nothing\": read the guards per the playbook. Four lines, one by one: (1) hit rate 39/40＝0.975, upper side of the 0.758–1.000 band — day 92's swap touched the pipeline, so per day 88's rule the clock reset; yesterday's face-off was point 1, today books point 2. (2) The gray-band share whistle reads 1.8% — still ebbing from 2.4% on the day it fired (day 82); the same-side count cleared, the creep has stopped. (3) The grader whistle — zero new ambiguity entries, and the citation spot-check (1 slip) reads true. (4) The latency ledger — gross 848, net 688 ms, both under the waiting line. All four in band, the plan never fired, and the verdict is one word: hold."
+          },
+          "deep": {
+            "zh": "为什么「不动」也要逐行抄下来？因为安静是四条独立证据的和，不是一条：命中率在带内只证明检索层没变坏，灰带退潮证明输入侧漂移被处置住了，判分尺零歧义证明量它的尺子没漂，延迟在线内证明第 92 天的换型收益还在——少抄一行，安静就从读数退化成印象。台账记的是四行账，不是一行「正常」；第 84 天验收会管过「为什么敢改」，台账管的是「为什么敢不改」。",
+            "en": "Why transcribe \"hold\" line by line? Because quiet is the sum of four independent evidences, not one: in-band hit rate proves only that the retrieval layer didn't decay; the ebbing gray band proves the input-side drift was handled; zero ambiguity proves the ruler didn't drift; the in-line latency proves day 92's swap still pays. Miss one line and quiet degrades from a reading into an impression. The ledger books four lines, not one \"normal\" — day 84's acceptance answered \"why we dared change\"; the ledger answers \"why we dare not change\"."
+          }
+        },
+        {
+          "h": {
+            "zh": "为什么今天排队的是不做",
+            "en": "Design: why \"do nothing\" queues today"
+          },
+          "p": {
+            "zh": "第 82 天的反事实账里写着一个到期日：占比 2.4% 若静默爬两周，第 93 天附近按 3% 档期望错配 8.6 条、z≈＋3.2 出界——触发单点停发，150 分钟人工兜底＋当天积压回流。今天就是那个到期日，出界没来。不是运气：哨在第 82 天响、17 分钟拿到 2.4% 的直接读数、当天把灰带抽样从 8 条抬到 12 条对准源头，缓爬第 5 天就被举牌——反事实里的那两周静默根本没发生。今天安静，是那次 17 分钟处置的收益兑现；看哨日把它写进台账：安静不是白等，是哨在工作的证据。",
+            "en": "Day 82's counterfactual carried a due date: had the 2.4% share crept silently for two weeks, near day 93 the 3% tier expects 8.6 mismatches, z≈＋3.2 — a breach, single-point halt, 150 minutes of manual fallback＋backlog flowing back. Today is that due date, and the breach never came. Not luck: the whistle fired on day 82, direct readings landed in 17 minutes, sampling doubled 8→12 the same day at the source, and the creep was flagged on day 5 — the counterfactual's silent two weeks never happened. Today's quiet is the payoff of those 17 minutes; the guard day books it: quiet is not waiting idly, it is evidence the whistle works."
+          },
+          "deep": {
+            "zh": "为什么反事实要写「到期日」而不是「大概会更贵」？因为可复核的预言才能被检验：第 82 天把出界推算到「第 93 天附近、z≈＋3.2、期望错配 8.6 条」，今天翻开台账就能对——没出界，预言落空，落空的原因（处置及时）也在台账里可查。预警系统的信用就是这么攒的：每一次「说到且拦住」都留痕，下次哨响时，「这次是真的」才有历史可引；没有到期日的预警永远不能被证明有效，也不能被证明多余。",
+            "en": "Why write a due date, not just \"it would cost more\"? Because only a checkable prediction can be tested: day 82 pinned the breach to \"near day 93, z≈＋3.2, 8.6 expected mismatches\" — open the ledger today and compare: no breach, the prediction failed, and the reason (timely disposition) is also on record. That is how an early-warning system earns credit: every \"called and intercepted\" leaves a trace, so the next whistle can cite history for \"this one is real\". A warning without a due date can never be proven effective — or redundant."
+          }
+        },
+        {
+          "h": {
+            "zh": "算一笔账：18 分钟买安静",
+            "en": "The math: 18 minutes buy a checkable quiet"
+          },
+          "p": {
+            "zh": "先列分项再写总数。时间账：日巡 8 分钟（40 问重跑 4＋两行打点 2＋引用对读 2）＋盲区自查 10 分钟（探头三问）＝18 分钟，一次性。现金账：40 问判分 0.48 美元（既有，月账 14.4）＋灰带 12 条判分 0.36 美元（其中 0.12 是第 82 天加倍的新增）＝0.84 美元/天，新增现金 0.12 美元/天。三问都有答：活着——今晨两行读数落盘、无缺点；瞄准——12 条灰带里 3 条来自改写问句，第 91 天改写上线后灰带定义跟着问句走，没脱靶；灵敏——主口径 0.975 离带上限还有 1 问的分辨力，次口径粗排第一名 38/40 已挂成新刻度（第 90 天的教训）。对照反事实：150 分钟兜底＋积压回流，18 分钟买的是「不用付那笔」。核对：18＝8＋10；0.84＝0.48＋0.36；8＝4＋2＋2。",
+            "en": "Itemize first, then total. Time: daily patrol 8 minutes (rerun 4＋two-line logging 2＋citation spot-check 2)＋blind-zone audit 10 minutes (the detector's three questions)＝18 minutes, one-off. Cash: 40-question grading $0.48 (existing, $14.4 monthly)＋gray-band 12 slips $0.36 (of which $0.12 is day 82's doubling)＝$0.84/day, $0.12/day new. All three questions answer: alive — this morning's two lines landed, no missing points; aimed — 3 of the 12 gray-band slips came from rewritten questions, the definition followed day 91's rewrite, not off-target; sensitive — the primary gauge at 0.975 still has one question of resolution below the 1.000 cap, and the secondary gauge (rough top-1 38/40) is hung as the new dial (day 90's lesson). Against the counterfactual — 150 minutes＋backlog — 18 minutes buys \"never paying that\". Check: 18＝8＋10; 0.84＝0.48＋0.36; 8＝4＋2＋2."
+          },
+          "deep": {
+            "zh": "为什么盲区自查问的是「还灵敏吗」，不是「响没响」？因为探头退化是静默的：主口径 39/40＝0.975，带上限 1.000——读数常年贴顶的探头等于量程用完，真出事时它只会说「在带内」（第 90 天：饱和的刻度永远不会响）。今天主口径还没哑（0.975 到 1.000 还有 1 问的分辨力），但次口径已经挂起来当新刻度——换刻度要在探头活着的时候做，等它哑了再换，中间的窗口就是盲飞；这和第 82 天「哨要在出界前响」是同一条纪律，只不过这次盯的是哨本身。",
+            "en": "Why does the audit ask \"still sensitive\", not \"did it fire\"? Because decay is silent: the primary gauge reads 39/40＝0.975 against a 1.000 cap — a dial pinned near its ceiling has used up its range and will only ever say \"in band\" when trouble comes (day 90: a saturated dial never alarms). Today the primary still has one question of resolution left, and the secondary is already hung as the next dial — re-scale while the detector is alive; wait until it goes mute and the window in between is blind flight. Same discipline as day 82's \"the whistle must fire before the breach\" — only this time the whistle watches the whistle."
+          }
+        },
+        {
+          "h": {
+            "zh": "误区：没哨声就当没事",
+            "en": "Misconception: no whistle means all clear"
+          },
+          "p": {
+            "zh": "三个打破直觉的点。①「四行全带内，看哨可以跳过」——安静是四行独立读数的和，跳过一天就少一行证据；更贵的是攒点时钟断一天，连续 15 点的宣判顺延一天，带内的点必须每天亲手记、不能补记。②「哨没响说明哨没用，预算该砍」——第 82 天反事实的 150 分钟今天到期没付，就是哨的产出；哨的价值记在反事实账里，不在当天日志里，砍掉省 8 分钟、赔 150 分钟。③「探头对着就行，不用管量程」——探头会饱和（0.975 贴 1.000）、会脱靶（改写上线问句变型）、会断流（判分失败不留点）——三种死法都安静，只有盲区自查能区分「安静」和「死了的安静」。",
+            "en": "Three intuition-breakers. (1) \"All four in band — skip the patrol\": quiet is the sum of four independent readings; skip a day and you lose a line of evidence — worse, the point clock breaks for a day, the 15-point verdict slips a day, and in-band points must be booked live, never backfilled. (2) \"No whistle means the whistle is useless, cut the budget\": day 82's counterfactual 150 minutes fell due today and went unpaid — that is the whistle's output; its value lives in the counterfactual ledger, not the day's log: cutting it saves 8 minutes and repays 150. (3) \"The detector points the right way, never mind its range\": detectors saturate (0.975 against 1.000), drift off-target (day 91's rewrite reshaped the questions), and starve (failed grading leaves no point) — all three deaths are quiet, and only the blind-zone audit can tell \"quiet\" from \"dead quiet\"."
+          },
+          "deep": {
+            "zh": "为什么三种死法里「断流」最危险？因为饱和（读数贴顶）和脱靶（对象变型）至少还在出数——可疑的读数能被复盘抓出来；断流是数据根本不进来，控制图上只表现为「缺点」，而缺点在攒点逻辑里最常见的错误处理是「跳过继续攒」——时钟照走，证据是空的。今天的纪律：缺点当天留痕、当天补跑，攒点只认真实读数；「连续 15 点」的「连续」必须是真的连续，否则宣判宣的是空气。",
+            "en": "Why is starvation the deadliest of the three? Saturation (pinned readings) and off-target (reshaped objects) still emit numbers — suspicious readings can be caught in review; starvation means no data arrives at all, showing on the chart only as a missing point, and the most common way the point-accumulation logic mishandles a gap is \"skip it and keep counting\" — the clock advances on empty evidence. Today's rule: a missing point is flagged and re-run the same day; the clock counts only real readings. The \"continuous\" in \"15 continuous points\" must be truly continuous — otherwise the verdict pronounces air."
+          }
+        },
+        {
+          "h": {
+            "zh": "延伸：宣判最早第 106 天",
+            "en": "Extension: verdict day lands on day 106 at the earliest"
+          },
+          "p": {
+            "zh": "看哨日把时钟摆回正轨：第 92 天换型清零重攒，昨天第 1 点、今天第 2 点，连续 15 点在带内的宣判最早落在第 106 天；攒点期队列冻结——检索层六圈走完（判据、边界、坐标、接线、问法、型号），没有排着的换件，时钟第一次有机会攒满。宣判之后的两道门不变：第 112 天考卷从 40 题长到全量收官。更远的一件今天挂上队列：检索层读完，量纲转向阅读层——第 85 天拆开的「检索＋阅读理解」两步，后半步还没有自己的哨，答案忠实度（引对了块、答非所问）是命中率看不见的另一条错路，第 94 天给阅读层装刻度。重排器的下岗条件（救援连续两周为 0）继续按周读。",
+            "en": "The guard day puts the clock back on rails: day 92's swap reset it, yesterday was point 1, today point 2, and the verdict — 15 continuous points in band — lands on day 106 at the earliest; the queue is frozen while points accumulate — retrieval's six turns are done (criterion, boundaries, coordinates, wiring, asking, model weight), nothing is queued, and the clock finally gets to fill. After the verdict, two gates unchanged: day 112 grows the exam from 40 questions to full coverage. One more item joins the queue today: with the retrieval layer read out, the dial turns to the reading layer — of day 85's two steps, \"retrieval＋reading comprehension\", the second half has no whistle of its own: faithfulness (right chunk, wrong answer) is the error path the hit rate cannot see, and day 94 fits the reading layer with its own dial. The reranker's retirement condition (rescues at 0 for two straight weeks) keeps its weekly read."
+          },
+          "deep": {
+            "zh": "为什么阅读层的哨今天挂上、不是第 94 天再想？因为看哨日的盲区自查刚证明了「探头要跟着被测对象走」——检索层六圈把问句、库、刀全换了一遍，阅读层还是第 85 天的两行旧读数：被测对象长了一圈，探头没长。忠实度失分在现有口径里是隐形的（gold 块命中了、答案却答非所问），命中率哨结构上看不见它；探头缺口要在安静的日子里补，等哨响那天再补，补的还是第 82 天那笔 150 分钟的账。",
+            "en": "Why queue the reading layer's whistle today rather than figure it out on day 94? Because today's blind-zone audit just proved \"the detector must follow its object\" — retrieval's six turns rewrote the questions, the library, and the blade, while the reading layer still runs day 85's two old lines: the object grew a ring and the detector didn't. Faithfulness losses are invisible to the current gauge (the gold chunk is hit, the answer still misses the question) — a structural blind spot. Patch detector gaps on quiet days; patch them on whistle day and you are paying day 82's 150-minute lesson again."
+          }
+        }
+      ],
+      "action": {
+        "h": {
+          "zh": "动手（15 分钟）",
+          "en": "Hands-on (15 min)"
+        },
+        "p": {
+          "zh": "给你的流水线排一个看哨日：① 列哨清单——把在跑的哨写成三列：哨名、探头对着什么、多久读一次。（提示：写不出探头对象的哨是装饰，先补定义再谈值不值。）② 盲区自查 10 分钟——活着（最近打点是什么时候）、瞄准（被测对象改版后哨跟了吗）、灵敏（读数是不是常年贴顶）。（提示：贴顶的哨先挂次口径刻度，别等它哑。）③ 记「安静」这笔账——哨没响也写四行：读数几条、哨几声、时钟第几点、下一件排队什么。（提示：「那天没哨声」和「那天没记录」必须是两回事。）",
+          "en": "Schedule a guard day for your pipeline: (1) List the whistles — three columns each: name, what the detector points at, how often it is read. (Hint: a whistle whose object you can't name is decoration; define it before debating its worth.) (2) Blind-zone audit, 10 minutes — alive (when did the last reading land), aimed (did the detector follow when its object changed), sensitive (do readings sit pinned at the ceiling). (Hint: re-scale a pinned whistle to the secondary gauge now; don't wait for it to go mute.) (3) Book the quiet — even with no whistle, write four lines: how many readings, how many whistles, which clock point, what queues next. (Hint: in the ledger, \"no whistle that day\" and \"no record that day\" must be two different things.)"
+        }
+      },
+      "takeaway": {
+        "zh": "看哨日＝换件六圈后的第一件「不做」：四行读数全带内（0.975／灰带 1.8%／歧义 0／净账 688），第 82 天反事实的出界今天到期没来；安静要过探头三问（活着、瞄准、灵敏）才算证据——15 点时钟记到 2/15，宣判最早第 106 天。",
+        "en": "Guard day＝the first \"do nothing\" after six swap turns: four readings all in band (0.975 / gray band 1.8% / 0 ambiguity / net 688), day 82's counterfactual breach fell due today and never came; quiet counts as evidence only after the detector's three questions (alive, aimed, sensitive) — the clock books 2/15, verdict no earlier than day 106."
+      },
+      "anim": {
+        "tpl": "think",
+        "hook": {
+          "zh": "没哨声不等于没事：安静要先过探头三问，才算证据。",
+          "en": "No whistle isn't no problem: quiet counts as evidence only after the detector passes alive, aimed, sensitive."
+        },
+        "coverHook": {
+          "zh": "第 82 天反事实今天到期——出界没来",
+          "en": "Day 82's counterfactual falls due today — no breach"
+        },
+        "question": {
+          "zh": "哨没响的那天：读什么、怎么证明安静不是盲区？",
+          "en": "A day with no whistle: what do you read, and how do you prove the quiet isn't a blind spot?"
+        },
+        "fastTagZh": "单看今天 · 没哨声＝没事",
+        "fastTagEn": "today alone · no whistle, all clear",
+        "fastTokens": [
+          "今天：四行全带内",
+          "→ 跳过看哨"
+        ],
+        "fastVerdictZh": "✗ 只看哨声：攒点断一天",
+        "fastVerdictEn": "✗ whistle-only: the clock breaks a day",
+        "thinkTagZh": "盲区自查 · 探头三问",
+        "thinkTagEn": "blind-zone audit · three detector questions",
+        "thinkTokens": [
+          {
+            "w": "①活着：今晨落盘"
+          },
+          {
+            "w": "②瞄准：改写脱靶？",
+            "bad": true
+          },
+          {
+            "w": "抽 12 条对拍"
+          },
+          {
+            "w": "3 条改写——在靶"
+          },
+          {
+            "w": "③灵敏：0.975 贴顶"
+          },
+          {
+            "w": "主口径已哑？",
+            "bad": true
+          },
+          {
+            "w": "还剩 1 问分辨力"
+          },
+          {
+            "w": "次口径挂新刻度"
+          },
+          {
+            "w": "安静成立：第 2 点",
+            "ans": true
+          }
+        ],
+        "slowVerdictZh": "✓ 四行全带内：安静可复核",
+        "slowVerdictEn": "✓ four lines in band: quiet is checkable",
+        "readoutZh": {
+          "fast": {
+            "num": "0 声",
+            "cap": "今天哨响次数 · 预案零启用"
+          },
+          "think": {
+            "num": "2/15",
+            "cap": "15 点时钟 · 宣判最早 106 天"
+          },
+          "aime": {
+            "num": "18分钟",
+            "cap": "看哨＋自查 · 新增 0.12 美元/天"
+          }
+        },
+        "readoutEn": {
+          "fast": {
+            "num": "0",
+            "cap": "whistles fired today · plan unused"
+          },
+          "think": {
+            "num": "2/15",
+            "cap": "point clock · verdict ≥ day 106"
+          },
+          "aime": {
+            "num": "18 min",
+            "cap": "patrol＋audit · $0.12/day new"
+          }
+        },
+        "note": {
+          "zh": "示意：第 93 天看哨日的四行读数。命中率 39/40＝0.975 在带内（0.758–1.000），15 点时钟记到第 2 点；灰带占比 1.8%，较第 82 天的 2.4% 继续退潮；歧义登记零新增、引用对读 1/1；毛 848、净 688 毫秒都在等待线内。盲区自查三问：探头活着（今晨落盘无缺点）、还瞄准（12 条灰带里 3 条来自改写问句，定义已跟着走）、还灵敏（0.975 贴上限还剩 1 问分辨力，次口径粗排第一名 38/40 挂成新刻度）。第 82 天反事实的出界（第 93 天附近 z≈＋3.2）没有发生——哨提前 11 天截住了它，今天 18 分钟是那次处置的收益兑现。",
+          "en": "Illustrative: day 93's guard-day readings. Hit rate 39/40＝0.975, in band (0.758–1.000), point 2 of the 15-point clock; gray-band share 1.8%, still ebbing from day 82's 2.4%; zero new ambiguities, citation spot-check 1/1; gross 848, net 688 ms, both under the line. The audit's three answers: alive (this morning's readings landed, no missing points), aimed (3 of the 12 gray-band slips came from rewritten questions — the definition followed), sensitive (0.975 near the cap with one question of resolution left; the secondary gauge, rough top-1 38/40, hung as the new dial). Day 82's counterfactual breach (z≈＋3.2 near day 93) never happened — the whistle flagged the creep 11 days early, and today's 18 minutes are that disposition paying off."
+        },
+        "viz": [
+          {
+            "bars": [
+              {
+                "tag": "命中率",
+                "val": 98,
+                "cls": "",
+                "txt": "39/40 · 0.975 带内"
+              },
+              {
+                "tag": "灰带哨",
+                "val": 18,
+                "cls": " materin-learn-viz__bar--en",
+                "txt": "1.8% · 较 2.4% 退潮"
+              },
+              {
+                "tag": "判分尺",
+                "val": 3,
+                "cls": "",
+                "txt": "歧义 0 · 对读 1/1"
+              },
+              {
+                "tag": "延迟账",
+                "val": 85,
+                "cls": "",
+                "txt": "毛 848 · 净 688"
+              }
+            ],
+            "wide": true,
+            "label": "四行全带内：预案零启用，判决不动"
+          },
+          {
+            "routes": [
+              {
+                "tag": "没哨：93 天出界",
+                "cls": "",
+                "verdict": "✗ 150 分钟兜底",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "有哨：82 天截住",
+                "cls": "",
+                "verdict": "✓ 提前 11 天举牌",
+                "vcls": " materin-learn-viz__route-word--ok"
+              },
+              {
+                "tag": "今天：到期日出账",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "✓ 兜底 0 分钟",
+                "vcls": ""
+              }
+            ],
+            "label": "安静不是白等：是处置的收益兑现"
+          },
+          {
+            "bars": [
+              {
+                "tag": "日巡",
+                "val": 5,
+                "cls": "",
+                "txt": "8＝4＋2＋2 分钟"
+              },
+              {
+                "tag": "自查",
+                "val": 6,
+                "cls": " materin-learn-viz__bar--en",
+                "txt": "10 分钟 · 三问有答"
+              },
+              {
+                "tag": "反事实",
+                "val": 100,
+                "cls": "",
+                "txt": "150 分钟兜底没付"
+              }
+            ],
+            "wide": true,
+            "label": "18 分钟买安静：分项 8＋10"
+          },
+          {
+            "routes": [
+              {
+                "tag": "哨响才值钱",
+                "cls": "",
+                "verdict": "✗ 价值在反事实",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "跳过一天看哨",
+                "cls": "",
+                "verdict": "✗ 攒点断一天",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "探头对着就行",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "✗ 三种死法都安静",
+                "vcls": " materin-learn-viz__route-word--bad"
+              }
+            ],
+            "label": "安静和死了的安静，靠自查区分"
+          },
+          {
+            "routes": [
+              {
+                "tag": "第 92 天 · 第 1 点",
+                "cls": "",
+                "verdict": "换型清零重攒"
+              },
+              {
+                "tag": "今天 · 第 2 点",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "15 点记 2/15"
+              },
+              {
+                "tag": "第 106 天 · 宣判",
+                "cls": "",
+                "verdict": "最早连续 15 点"
+              },
+              {
+                "tag": "第 94 天 · 阅读层",
+                "cls": "",
+                "verdict": "忠实度装刻度"
+              }
+            ],
+            "label": "时钟回正轨：宣判最早第 106 天"
+          }
+        ]
+      }
     }
   ]
 }
