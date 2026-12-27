@@ -23600,6 +23600,384 @@
           }
         ]
       }
+    },
+    {
+      "n": 94,
+      "stage": 4,
+      "week": 14,
+      "tpl": "bench",
+      "date": "2026-12-27",
+      "title": {
+        "zh": "忠实度：答案逐句对表",
+        "en": "Faithfulness: trace every sentence"
+      },
+      "subtitle": {
+        "zh": "阶段四第十课。判分细则长出第二问：答案逐句回链引用块——39 个命中里 38 全忠实、1 条半忠实（引对了块、漏了半个条件），旧尺同卷照读 0.975 全绿；新尺 0 美元、日巡多 1 分钟，把命中率看不见的错路抓了出来。",
+        "en": "Stage four's tenth lesson. The rubric grows a second question: trace every answer sentence back to its cited chunk — of 39 hits, 38 are fully faithful and 1 is half-faithful (right chunk, half a condition dropped), while the old ruler reads the same sheet a clean 0.975; the new dial costs $0 and one patrol minute — the error path the hit rate cannot see surfaces on its first day."
+      },
+      "sections": [
+        {
+          "h": {
+            "zh": "机制：忠实度是逐句对表",
+            "en": "Mechanism: faithfulness is sentence-by-sentence tracing"
+          },
+          "p": {
+            "zh": "今天给阅读层装哨。判分细则从一问长出两问：第一问照旧——答对没，对照 gold；第二问是新尺——引得实没，答案逐句回链所引块，每个论断都要在块里找到对应句。找不到出处的论断分三类：半忠实——块里有、答案漏，今天抓到的这条就是：引用 §3 引对了，「住宿上限 300 元」还在，「超出需事前审批」这半个条件被压没了——数字全对、边界缺半句；张冠李戴——块里有、结论歪，综合时自由发挥；无中生有——块里根本没有，数字是编的。三类难度递增：编造的会撞 gold，旧尺也抓得住；漏掉的不产生错误答案，产生「在一种情况下对」的答案——只有逐句对表看得见「这句没有出处」。首读：39 个命中里 38 全忠实、1 条半忠实；同一份卷旧尺照读 0.975，全绿。",
+            "en": "Today the reading layer gets its whistle. The rubric grows from one question to two: the first as always — is it right, checked against gold; the second is the new dial — is it faithfully sourced, tracing every answer sentence back to its cited chunk, each claim matched to a corresponding sentence in the chunk. Unbacked claims come in three classes: half-faithful — in the chunk, missing from the answer, and today's catch is exactly that: §3 cited correctly, 'lodging capped at ¥300' survives, but the half-condition 'above it needs pre-approval' got compressed away — every number right, half the boundary gone; misattributed — in the chunk, conclusion bent, free-styling at synthesis time; invented — not in the chunk at all, the number is made up. Difficulty rises in that order: inventions collide with gold, so even the old ruler catches them; omissions produce no wrong answer, only an answer that is right in one case — only sentence-by-sentence tracing can see 'this sentence has no source'. First read: of 39 hits, 38 fully faithful, 1 half-faithful; the old ruler reads the same sheet 0.975, all green."
+          },
+          "deep": {
+            "zh": "为什么是逐句对表、不是整体打印象分？因为印象分会把「缺了」读成「大概有」——判分模型扫一遍觉得「说得通」就给分，漏掉的条件根本不进它的注意力。逐句对表把「缺了」变成可点名的缺口：第 3 句在块里没有对应行，这条登记才立得住。这也是第 90 天教训的应用：探头要能产生可复核的读数，忠实度尺的读数单位是「句」，不是「卷」。",
+            "en": "Why sentence-by-sentence tracing rather than an overall impression score? Because an impression reads 'missing' as 'probably there' — the judge skims, finds it plausible, scores it, and the dropped condition never enters its attention. Tracing turns 'missing' into a nameable gap: sentence 3 has no matching line in the chunk, and only then does the entry stand. This is day 90's lesson applied: a detector must produce checkable readings, and the faithfulness dial's unit of reading is the sentence, not the sheet."
+          }
+        },
+        {
+          "h": {
+            "zh": "为什么：命中率哨看不见它",
+            "en": "Design: the hit-rate whistle cannot see it"
+          },
+          "p": {
+            "zh": "为什么命中率哨看不见它？两把尺量的是两步：命中率管检索层——gold 有没有落进窗口，今天 39/40＝0.975，在带；忠实度管阅读层——答案有没有贴着检索到的东西说。两条错路互相正交：检索全对、照样可以答得比证据多——半忠实就是「答得比证据少」的兄弟，方向相反、同样隐形。为什么今天挂？第 93 天看哨日的延伸写得明白：检索层六圈把问句、库、刀全换了一遍，阅读层还是第 85 天的两行旧读数——被测对象长了一圈，探头没长。为什么只长一行细则、0 美元？判分模型本来就读答案＋引用，同一遍里多问一句不增加调用——新能力搭旧流水线的便车，这是探头经济学里最便宜的一档。",
+            "en": "Why can't the hit-rate whistle see it? The two dials measure two steps: hit rate watches the retrieval layer — did gold land in the window (today 39/40＝0.975, in band); faithfulness watches the reading layer — does the answer stick to what was retrieved. The two error paths are orthogonal: retrieval can be perfect and the answer still outruns the evidence — half-faithful is the sibling of 'answering beyond the evidence', opposite direction, equally invisible. Why hang it today? Day 93's extension said it plainly: retrieval's six turns rewrote the questions, the library, and the blade, while the reading layer still runs day 85's two old lines — the object grew a ring and the detector didn't. Why one rubric line at $0? The judge already reads answer＋citations; one more question in the same pass adds no call — the new capability rides the existing pipeline, the cheapest tier in the economics of detectors."
+          },
+          "deep": {
+            "zh": "为什么不再开一路判分调用专门查忠实度？两个理由。钱：第二路调用判分 0.48→0.96 美元/天，月账多 14.4 美元；更重要的是尺：两把尺会打架——同一份答案一路说忠实、一路说不忠实，台账信谁？单一事实来源是判分台账的命根子，新尺必须和旧尺生在同一张纸上，对拍才有「同卷」可比性。0 美元不是抠门，是结构选择。",
+            "en": "Why not spin up a second judging call dedicated to fidelity? Two reasons. Money: a second call takes grading from $0.48 to $0.96/day, ＋$14.4 on the monthly ledger. More important, the ruler: two rulers fight — the same sheet judged faithful by one and unfaithful by the other, and which does the ledger trust? A single source of truth is the grading ledger's lifeline; the new dial must be born on the same sheet as the old one, or the face-off loses its same-exam comparability. The $0 is not stinginess — it is a structural choice."
+          }
+        },
+        {
+          "h": {
+            "zh": "算一笔账：0 美元买一把新尺",
+            "en": "The math: a new dial for zero dollars"
+          },
+          "p": {
+            "zh": "先列分项再写总数。钱账：判分 0.48 美元/天不变——细则＋1 行不加调用，新增现金 0 美元。时间账：引用对读 2→3 分钟（答案逐句回链多 1 分钟），日巡 9＝4＋2＋3。抓到账：39 个命中里 1 条半忠实，1/39≈2.6%——每天有 1 问答案带着「漏半句」出门，旧口径上它记在 0.975 的全绿里。假象带账：同一份卷，这条半忠实旧尺给 91、新尺给 58，差 33 分——差值就是旧尺替它遮住的成色。反事实：不挂这把尺，这条错路永远隐形，直到某个用户拿着「上限 300 元」去报销被驳回——信任损失不进任何台账，但每天都在付。核对：0.48＝40×0.012；9＝4＋2＋3；33＝91−58；2.6%≈1/39。",
+            "en": "Itemize first, then total. Cash: grading $0.48/day unchanged — one more rubric line adds no call, $0 new. Time: the citation spot-check 2→3 minutes (sentence tracing adds one), patrol 9＝4＋2＋3. Catches: 1 half-faithful among 39 hits, 1/39≈2.6% — one answer a day walks out with half a condition missing, booked inside 0.975's all-green under the old gauge. The illusion band: same sheet, the old ruler gives this half-faithful answer 91, the new one 58 — a 33-point gap, which is exactly the grade the old ruler was masking. The counterfactual: without this dial the error path stays invisible until a user books travel on 'capped at ¥300' and gets reimbursal denied — trust damage books into no ledger, yet is paid daily. Check: 0.48＝40×0.012; 9＝4＋2＋3; 33＝91−58; 2.6%≈1/39."
+          },
+          "deep": {
+            "zh": "为什么半忠实比答错更贵？答错的会被第二道防线拦住——无中生有的数字撞 gold，旧尺也给它 45 分，复核能抓；半忠实的答案「数字对、边界缺」，复核的人也会点头——它骗过的是第二道防线。于是三道旧防线在它身上全部绿灯：命中率哨说在带、旧判分尺说答对、引用抽检说引对了。这就是「看不见」的机制含义：不是没有哨，是所有哨的朝向都错过了它。",
+            "en": "Why is half-faithful costlier than wrong? Wrong gets caught by the second line of defense — an invented number collides with gold, even the old ruler scores it 45, and review can catch it; a half-faithful answer has 'right numbers, missing boundary', so the reviewer nods too — it deceives the second line. All three old defenses show green: the hit-rate whistle says in band, the old ruler says right, the citation spot-check says cited. That is what 'invisible' means mechanically: not an absence of whistles, but every whistle pointing away from it."
+          }
+        },
+        {
+          "h": {
+            "zh": "误区：答对就是答实",
+            "en": "Misconception: right means faithfully sourced"
+          },
+          "p": {
+            "zh": "三个打破直觉的点。①「答对就是答实」：正确性和忠实度是两把尺——答案可以每个数字都对、同时漏掉适用的边界条件；漏掉的条件不产生错误答案，产生「在一种情况下对」的答案。②「忠实度低是模型笨，换大模型解决」：半忠实多半是生成时的压缩惯性——把长条件句压成短结论，换模型只改变概率、不改变结构；对症的是判分细则和逐句对读，不是参数量，何况换模型的账是全链路重对拍（第 89 天嵌入换代的教训）。③「等用户投诉再补这把尺」：投诉只覆盖「用户发现」的子集，而带伤答案被用户发现的前提是用户本来就知道完整条件——他要是知道就不来问了。盲区按定义无投诉；第 82 天的纪律原样适用：哨要在出界前响。",
+            "en": "Three intuition-breakers. (1) 'Right means faithfully sourced': correctness and faithfulness are two rulers — an answer can get every number right and still drop an applicable boundary condition; the dropped condition produces no wrong answer, only one that is right in one case. (2) 'Low fidelity means a dumb model — upgrade it': half-faithful is mostly a compression habit at generation time — long conditionals squeezed into short conclusions; a new model changes the probability, not the structure, and what treats structure is the rubric and sentence tracing, not parameter count — besides, swapping models re-prices the whole pipeline (day 89's embedding-swap lesson). (3) 'Wait for user complaints, then add the dial': complaints cover only what users notice, and noticing requires already knowing the full condition — if they knew, they wouldn't ask. Blind spots by definition draw no complaints; day 82's rule applies unchanged: the whistle must fire before the breach."
+          },
+          "deep": {
+            "zh": "为什么①最顽固？因为在单轮演示里正确≈忠实——答案短、条件少，一切都看得见；忠实度错误随答案长度和条件层数增长：条件句每多一层，压缩惯性的漏斗就多一层。生产里的答案平均三四个条件句，逐句对表才能看见漏斗底。这也是为什么 demo 里从不翻车、上线后翻车——不是模型变了，是句子的形状变了。",
+            "en": "Why is (1) the stubbornest? Because in one-turn demos right≈faithful — short answers, few conditions, everything visible; fidelity errors grow with answer length and condition depth: each extra conditional layer adds a stage to the compression funnel. Production answers average three to four conditionals, and only sentence tracing sees the funnel's bottom. Which is why demos never fail and production does — the model didn't change, the shape of the sentences did."
+          }
+        },
+        {
+          "h": {
+            "zh": "延伸：排查单上新的一行",
+            "en": "Extension: a new line on the sweep sheet"
+          },
+          "p": {
+            "zh": "新尺上岗第一天就开工：1 条半忠实进歧义登记——阅读层首条，明天（第 95 天）走标准排查：先定位层——这半句是块里没有（数据层，重标 2 小时起）还是块里有、生成时压掉（细则层，改一行 0 美元）？判错层就付错价，第 86 天的语法原样复用：先定位，再动手。时钟不动：命中率 0.975 照旧在带，15 点时钟今天记第 3 点，宣判最早仍是第 106 天。忠实度自己的带要等基线攒起来（首读 38/39 是第 1 个点，连续 15 点在带内才宣判）——两把尺两份台账，互不借用。远处的门不变：第 112 天考卷从 40 题长到全量，忠实度随卷同长。",
+            "en": "The new dial starts work on day one: the 1 half-faithful enters the ambiguity ledger — the reading layer's first entry, and tomorrow (day 95) walks the standard sweep: locate the layer first — is the missing half not in the chunk (data layer, re-labeling from 2 hours) or in the chunk and compressed away at generation (rubric layer, one line at $0)? Mislocate and you pay the wrong price; day 86's grammar applies as-is: locate, then act. The clock doesn't move: 0.975 still in band, the 15-point clock books point 3 today, verdict still no earlier than day 106. The faithfulness dial earns its own band (first read 38/39 is point 1; 15 continuous in band before any verdict) — two rulers, two ledgers, no borrowing. The far gate unchanged: day 112 grows the exam from 40 questions to full coverage, and fidelity grows with it."
+          },
+          "deep": {
+            "zh": "为什么忠实度尺也要攒自己的 15 点、不直接借用旧尺的宣判？因为带是按尺算的：命中率带 0.758–1.000 是检索读数的分布，忠实度首读 0.974（38/39）落在哪个带、方差多大，一天一个点说不清——借用别人的带等于拿别人的方差给自己背书。两把尺、两份台账、两个时钟，看着慢，实际是最快的路：每个宣判都有自己尺子的历史可引。",
+            "en": "Why must the fidelity dial pile up its own 15 points instead of inheriting the old ruler's verdict? Because bands are per-ruler: the hit-rate band 0.758–1.000 is the distribution of retrieval readings; where a first fidelity read of 0.974 (38/39) sits, and with what variance, cannot be told from one point — borrowing someone's band is endorsing yourself with their variance. Two rulers, two ledgers, two clocks looks slow and is actually the fastest route: every verdict can cite its own ruler's history."
+          }
+        }
+      ],
+      "action": {
+        "h": {
+          "zh": "动手（15 分钟）",
+          "en": "Hands-on (15 min)"
+        },
+        "p": {
+          "zh": "给你的判分尺长出第二问：① 细则加一行——判分提示写明「每个论断须能在所引块中找到对应句，找不到即登记、注明句号」。（提示：要求输出「句号→出处行」对照，不许只给印象分。）② 抽 10 条命中答案做忠实度首读——逐句回链，按全忠实／半忠实／张冠李戴／无中生有登记。（提示：盯条件句——「仅当／超出／需审批」最容易被压掉。）③ 算假象带——同一条带伤答案按两把尺各打一次分，记差值。（提示：差值最大的就是你旧口径里最「干净」的答案。）",
+          "en": "Grow a second question on your grading ruler: (1) One rubric line — write into the judge prompt: 'every claim in the answer must match a sentence in the cited chunk; unmatched claims are logged as half-faithful or invented, with the sentence number'. (Hint: require a claim→source-line mapping, never an impression score — impressions read 'missing' as 'probably there'.) (2) First fidelity read on 10 sampled hits — trace sentence by sentence, logging each as fully faithful / half-faithful / misattributed / invented. (Hint: hunt conditionals — boundary words like 'only if / exceeds / requires approval' are the first to be compressed away.) (3) Measure the illusion band — grade one wounded answer both ways, 'right only' vs 'right＋faithful', and record the gap. (Hint: the biggest gap is the answer your old gauge calls cleanest — it walks out every day.)"
+        }
+      },
+      "takeaway": {
+        "zh": "忠实度＝答案逐句能在引用块里对上：判分细则＋1 行（0 美元）长出第二问，首读 39 命中里 38 全忠实、1 条半忠实——旧尺同卷照读 0.975 全绿。命中率管找没找到，忠实度管说得实不实，两把尺各管一条错路。",
+        "en": "Faithfulness＝every answer sentence traces to its cited chunk: one rubric line ($0) grows the second question, and the first read finds 38 of 39 hits fully faithful, 1 half-faithful — the old ruler reads the same sheet a green 0.975 and scores the half-faithful 91 (a 33-point illusion band). Hit rate watches whether you found it, fidelity whether you said it straight: two rulers, two error paths, each piling up its own 15 points."
+      },
+      "anim": {
+        "tpl": "bench",
+        "hook": {
+          "zh": "答对不是答实：漏掉的半个条件，命中率哨永远看不见。",
+          "en": "Right isn't faithful: the dropped half-condition is invisible to the hit-rate whistle."
+        },
+        "coverHook": {
+          "zh": "旧尺把 58 分的答案读成 91",
+          "en": "The old ruler read 58 as 91"
+        },
+        "question": {
+          "zh": "同一份卷：旧尺为什么把半忠实读成干净？",
+          "en": "Same sheet: why does the old ruler read half-faithful as clean?"
+        },
+        "fastTagZh": "单看命中率 · 全绿出门",
+        "fastTagEn": "hit rate only · all green",
+        "fastTokens": [
+          "今天：0.975 在带",
+          "→ 引用抽检 1/1"
+        ],
+        "fastVerdictZh": "✗ 只问答对没：半句漏了没人知",
+        "fastVerdictEn": "✗ 'right' only: the missing half goes unseen",
+        "thinkTagZh": "新尺 · 逐句回链",
+        "thinkTagEn": "new ruler · trace every sentence",
+        "thinkTokens": [
+          {
+            "w": "①引对块：§3 ✓"
+          },
+          {
+            "w": "②逐句回链"
+          },
+          {
+            "w": "句 1 句 2 有出处"
+          },
+          {
+            "w": "句 3 出处？",
+            "bad": true
+          },
+          {
+            "w": "块里有 · 卷面没有"
+          },
+          {
+            "w": "半忠实：漏半条件"
+          },
+          {
+            "w": "旧尺：0.975 全绿",
+            "bad": true
+          },
+          {
+            "w": "歧义登记 ＋1"
+          },
+          {
+            "w": "38/39：新尺上岗",
+            "ans": true
+          }
+        ],
+        "slowVerdictZh": "✓ 忠实度 38/39：错路现形",
+        "slowVerdictEn": "✓ fidelity 38/39: the error path surfaces",
+        "readoutZh": {
+          "recipe": {
+            "num": "＋1 行",
+            "cap": "判分细则长出第二问 · 0 美元"
+          },
+          "flip": {
+            "num": "1 条",
+            "cap": "半忠实首读即抓 · 2.6%"
+          },
+          "noise": {
+            "num": "33 分",
+            "cap": "旧尺把 58 读成 91"
+          }
+        },
+        "readoutEn": {
+          "recipe": {
+            "num": "+1 line",
+            "cap": "the rubric grows a second question — $0"
+          },
+          "flip": {
+            "num": "1 slip",
+            "cap": "half-faithful caught on first read · 2.6%"
+          },
+          "noise": {
+            "num": "33 pts",
+            "cap": "the old ruler read 58 as 91"
+          }
+        },
+        "note": {
+          "zh": "示意：第 94 天新尺首读。判分细则＋1 行——答案逐句回链所引块，0 美元新增（判分 0.48 美元/天不变），日巡 8→9 分钟（引用对读 2→3）。39 个命中逐句对表：38 全忠实、1 条半忠实——答案引对了 §3、「住宿上限 300 元」还在、「超出需事前审批」被压没，1/39≈2.6%。同一份卷旧尺（只问答对没）照读 0.975 全绿；假象带：半忠实旧尺 91、新尺 58，差 33 分。歧义登记＋1（阅读层首条），第 95 天先定位层再动手。命中率哨照旧在带，15 点时钟记 3/15，宣判最早第 106 天；忠实度尺开始攒自己的 15 点。第 90 天教训兑现：换刻度要在探头活着时挂。",
+          "en": "Illustrative: day 94's first read on the new dial. One rubric line — every answer sentence traced to its cited chunk, $0 new (grading stays $0.48/day), patrol 8→9 minutes (citation spot-check 2→3). Of 39 hits traced sentence by sentence: 38 fully faithful, 1 half-faithful — §3 cited correctly, 'lodging capped at ¥300' survives, 'needs pre-approval above that' compressed away, 1/39≈2.6%. The old ruler ('right' only) reads the same sheet a green 0.975; the illusion band: the half-faithful answer scores 91 old, 58 new — a 33-point gap. Ambiguity ledger ＋1 (the reading layer's first entry); day 95 locates the layer before acting. The hit-rate whistle stays in band, the 15-point clock books 3/15, verdict no earlier than day 106; the fidelity dial starts piling up its own points. Day 90's lesson cashed in: re-scale while the detector is alive."
+        },
+        "models": [
+          {
+            "k": "faithful",
+            "name": {
+              "zh": "全忠实",
+              "en": "Faithful"
+            }
+          },
+          {
+            "k": "partial",
+            "name": {
+              "zh": "半忠实",
+              "en": "Half-faithful"
+            }
+          },
+          {
+            "k": "wrong",
+            "name": {
+              "zh": "张冠李戴",
+              "en": "Misattributed"
+            }
+          },
+          {
+            "k": "invent",
+            "name": {
+              "zh": "无中生有",
+              "en": "Invented"
+            }
+          }
+        ],
+        "recipes": [
+          {
+            "k": "old",
+            "tag": {
+              "zh": "配方 A · 旧尺：只问「答对没」",
+              "en": "Recipe A · old ruler: 'is it right' only"
+            },
+            "scores": [
+              97,
+              91,
+              62,
+              45
+            ]
+          },
+          {
+            "k": "new",
+            "tag": {
+              "zh": "配方 B · 新尺：「答对没」＋「引得实没」",
+              "en": "Recipe B · new ruler: right＋faithfully sourced"
+            },
+            "scores": [
+              97,
+              58,
+              31,
+              22
+            ]
+          }
+        ],
+        "verdictZh": "名次不变，诚实变了——旧尺把 58 分的答案读成 91；忠实度新尺 0 美元，只长一行判分细则。",
+        "verdictEn": "The ranks hold; the honesty moves — the old ruler read a 58-grade answer as 91; the faithfulness dial costs $0, one more rubric line.",
+        "viz": [
+          {
+            "routes": [
+              {
+                "tag": "答案逐句回链",
+                "cls": "",
+                "verdict": "✓ 有出处才计实",
+                "vcls": " materin-learn-viz__route-word--ok"
+              },
+              {
+                "tag": "引对块 · 漏半条件",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "✗ 半忠实 · 旧尺不见",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "块里没有的数字",
+                "cls": "",
+                "verdict": "✗ 无中生有 · 必抓",
+                "vcls": " materin-learn-viz__route-word--bad"
+              }
+            ],
+            "label": "忠实度＝答案逐句能在引用块里对上",
+            "en": "Faithfulness: every sentence traces to a cited chunk"
+          },
+          {
+            "chips": [
+              {
+                "tag": "判分已在跑 · $0.48/天"
+              },
+              {
+                "tag": "细则 ＋1 行 · $0"
+              },
+              {
+                "tag": "探头要趁活着挂"
+              }
+            ],
+            "label": "同一张纸上的第二问，不要第二把尺",
+            "en": "A second question on the same sheet, not a second ruler"
+          },
+          {
+            "bars": [
+              {
+                "tag": "判分账",
+                "val": 48,
+                "cls": "",
+                "txt": "0.48 美元/天 · 不变"
+              },
+              {
+                "tag": "日巡账",
+                "val": 30,
+                "cls": "",
+                "txt": "9＝4＋2＋3 分钟"
+              },
+              {
+                "tag": "假象带",
+                "val": 33,
+                "cls": " materin-learn-viz__bar--en",
+                "txt": "91→58 · 差 33"
+              },
+              {
+                "tag": "半忠实",
+                "val": 3,
+                "cls": "",
+                "txt": "1/39 ≈ 2.6%"
+              }
+            ],
+            "wide": true,
+            "label": "0 美元买一条看不见错路的读数",
+            "en": "Zero dollars buys a reading of an invisible error path"
+          },
+          {
+            "routes": [
+              {
+                "tag": "答对就是答实",
+                "cls": "",
+                "verdict": "✗ 对 ≠ 实",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "换大模型解决",
+                "cls": "",
+                "verdict": "✗ 概率不治结构",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "等投诉再补尺",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "✗ 盲区无投诉",
+                "vcls": " materin-learn-viz__route-word--bad"
+              }
+            ],
+            "label": "三条直觉都在替看不见辩护",
+            "en": "Three intuitions defending the blind spot"
+          },
+          {
+            "routes": [
+              {
+                "tag": "第 94 天 · 挂尺",
+                "cls": "",
+                "verdict": "✓ 首读 38/39",
+                "vcls": " materin-learn-viz__route-word--ok"
+              },
+              {
+                "tag": "第 95 天 · 排查",
+                "cls": "",
+                "verdict": "半句出处走流程",
+                "vcls": ""
+              },
+              {
+                "tag": "时钟 · 第 3 点",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "宣判最早 106 天",
+                "vcls": ""
+              },
+              {
+                "tag": "第 112 天 · 全量",
+                "cls": "",
+                "verdict": "忠实度随卷同长",
+                "vcls": ""
+              }
+            ],
+            "label": "新尺上岗第一天就开工",
+            "en": "The new dial starts work on day one"
+          }
+        ]
+      }
     }
   ]
 }
