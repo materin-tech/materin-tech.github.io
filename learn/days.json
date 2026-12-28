@@ -23978,6 +23978,334 @@
           }
         ]
       }
+    },
+    {
+      "n": 95,
+      "stage": 4,
+      "week": 14,
+      "tpl": "think",
+      "date": "2026-12-28",
+      "title": {
+        "zh": "排查日：半句走流程",
+        "en": "Sweep day: the missing half walks the flow"
+      },
+      "subtitle": {
+        "zh": "阶段四第十一课。忠实度首条歧义走标准排查：三处嫌疑按引用链从下游往上游排——重排最便宜先读、块在没删的中间、改写最贵最后读；10 分钟定位在生成压缩层：§3 里「超出需事前审批」一直都在，答案是生成时压掉的——判分细则加一行出处句、0 美元，改库重标 2 小时一次都没付。",
+        "en": "Stage four's eleventh lesson. The fidelity ledger's first entry walks the standard sweep: three suspects ordered down the citation chain from downstream to upstream — read the reranker first (cheapest), the chunk second (it's still there, unedited), the rewrite last (most expensive); ten minutes locates the generation-compression layer: §3 still contains 'needs pre-approval above the cap', the answer dropped it while compressing — one rubric line ($0) records source sentences, and the 2-hour re-label was never paid once."
+      },
+      "sections": [
+        {
+          "h": {
+            "zh": "机制：排查按引用链走",
+            "en": "Mechanism: the sweep walks the citation chain"
+          },
+          "p": {
+            "zh": "今天不给流水线加任何东西——昨天新尺抓到的 1 条半忠实进排查单，走第 86 天预写的语法：先定位，再动手。排查单三行，每行一个嫌疑层，顺序不按嫌疑大小排、按读数成本排：① 重排层——第 87 天换刀后救援只剩 1 道，最便宜的嫌疑是「引用块被换错」：对拍日志查这条问句的 top-5 名次，gold §3 是否被挤掉过——翻两分钟日志，读到的是「§3 三轮全在第 1」，排除；② 数据层——「超出需事前审批」是不是根本不在块里、切切块时被切走：翻 §3 原文逐句找，读到的是「整句都在 §3 第 4 行，块没动过」——排除；③ 生成层——答案自己把条件压没了：把答案 4 个句子拆开逐句对块，第 1 句「住宿上限 300 元」对上 §3 第 3 行，第 2 句「无需其他手续」在块里找不到对应行——§3 第 4 行明明写着「超出需事前审批」，答案把它压成了否定句的反面。定位完成：10 分钟，病在生成压缩层，不在库。逐层排除靠的是一层一个直接读数，不是「感觉不像」。",
+            "en": "Today nothing is added to the pipeline — the 1 half-faithful entry caught by yesterday's new dial walks the sweep sheet, day 86's pre-written grammar: locate first, then act. The sheet lists three suspects, ordered not by likelihood but by reading cost: (1) Rerank layer — after day 87's blade swap, the cheapest suspect is 'the cited chunk got swapped out': the face-off log shows this question's top-5 ranks, whether gold §3 was ever pushed out — two minutes of log-reading returns '§3 sat 1st in all three rounds', ruled out; (2) Data layer — is 'needs pre-approval above the cap' simply absent from the chunk, sliced away at chunking: the §3 source text read sentence by sentence returns 'the whole line sits at §3 line 4, the chunk was never touched' — ruled out; (3) Generation layer — the answer compressed the condition away itself: splitting the answer into four sentences and tracing each to the chunk, sentence 1 'lodging capped at ¥300' matches §3 line 3, and sentence 2 'no other procedures needed' has no matching line — §3 line 4 plainly says 'pre-approval required above the cap', which the answer compressed into its opposite. Location complete: ten minutes, the disease is generation-side compression, not the library. Each ruling is a direct reading, never a feeling."
+          },
+          "deep": {
+            "zh": "为什么嫌疑顺序是「重排→块→生成」而不是反过来？因为排查沿引用链走：块是重排的输出、答案的输入——先验便宜端（重排日志就在手边，2 分钟）再验贵端（生成层没有日志，只能逐句对读）。还有一层：第 86 天预写预案时写过「次口径跌了主口径没跌，切块怀疑减半」——今天主口径在带、忠实度才报，检索层先天减半，剩三处里重排又是检索侧，实际嫌疑权重不高，但仍按成本顺序读：排查的可贵不在猜得准，在每一步排除都有读数可引——下一次同病直接跳到第 ③ 行，10 分钟折成 4 分钟。",
+            "en": "Why order suspects rerank→chunk→generation and not the reverse? Because the sweep walks the citation chain: the chunk is the reranker's output and the answer's input — verify the cheap end first (rerank logs are at hand, 2 minutes), the expensive end last (the generation layer keeps no logs; only sentence-by-sentence tracing can read it). One more layer: day 86's pre-written plan says 'when the primary gauge holds and the secondary drops, chunking suspicion halves' — today the primary held and only fidelity flagged, so retrieval is already half-exonerated; the rerank suspect inside those three carries low real weight, yet is still read in cost order. The value of a sweep is not guessing right — it is that every ruling cites a reading — so the next identical case skips straight to line (3) and ten minutes fold into four."
+          }
+        },
+        {
+          "h": {
+            "zh": "为什么：判错层就付错价",
+            "en": "Design: mislocate the layer and you pay its price"
+          },
+          "p": {
+            "zh": "为什么花 10 分钟定位，而不是直接动手修？因为三个层各有各的价目表，判错层付的就是那一层的全价：① 当成数据层修——重切重标：重嵌 2.0M token 0.04 美元是小头，真成本是 40 题 gold 逐题重指 2 小时（第 88 天的账），而且 §3 原文根本没病，重标 2 小时买 0 提升；② 当成重排层修——调刀或换刀：救援读数本来就只剩 1 道，动刀等于把第 92 天刚收口的 688 毫秒净账重新拆包，换来的还是 0 提升；③ 生成层对症修——成本几乎为零：判分细则加一行「论断须引出处句，压缩致漏按半忠实登记」，答案生成提示加一句「条件句逐条保留，不得合并改写」。为什么这是最便宜的一层反而最后验？不是排错——是读数成本和修复成本是两张表：重排 2 分钟可读但修起来最贵，生成 6 分钟才读到但修起来一行提示就够。排查单排的是「读」的顺序，修的账单按「定位结果」开——两张表分开记，才不会为了省几分钟读数去预付几小时的修复。",
+            "en": "Why spend ten minutes locating instead of immediately fixing? Because each layer carries its own price list, and mislocating pays that layer's full price: (1) treated as data-layer — re-chunk and re-label: re-embedding 2.0M tokens at $0.04 is the small part; the real cost is 2 hours of per-question gold re-pointing (day 88's ledger), and §3's source was never sick — two hours buy zero improvement; (2) treated as rerank-layer — retune or swap the blade: rescue already reads 1, touching the blade re-opens the 688 ms net account day 92 just closed, for zero improvement; (3) the generation-layer fix — near-zero cost: one rubric line ('every claim must cite its source sentence; compression-caused drops log as half-faithful') plus one generation-prompt line ('keep every conditional verbatim; never merge or paraphrase them'). Why verify the cheapest-to-fix layer last? Not a mistake — reading cost and fixing cost are two different tables: the rerank layer reads in 2 minutes but fixes dearest; the generation layer takes 6 minutes to reach but fixes with one prompt line. The sweep sheet orders reading; the repair bill is written by the located result — keep the two tables separate, or you will pre-pay hours of repair to save minutes of reading."
+          },
+          "deep": {
+            "zh": "为什么「每一处排除要有读数」比「猜中层」更重要？因为排查单是可复算资产：今天的 10 分钟写成三行记录（名次日志行号、§3 行 4 原文、句 2 无出处），下次同病发生时不用重新猜——直接引用第 ③ 行的读数法。第 82 天的哨响排查就是这么变成第 93 天「18 分钟买安静」的：同一张清单第二次跑只剩执行。猜得准的人换一个流水线就归零，留下读数法的人把每次排查折旧成下一次的速度。",
+            "en": "Why does 'every ruling cites a reading' beat 'guessing the right layer'? Because the sweep sheet is a re-computable asset: today's ten minutes become a three-line record (the rank-log line, §3 line 4 verbatim, sentence 2 unmatched), and the next identical case re-guesses nothing — it cites line (3)'s reading method directly. Day 82's whistle sweep became day 93's '18 minutes buy quiet' the same way: the same checklist's second run is pure execution. A good guesser resets to zero on a new pipeline; whoever leaves behind the reading method depreciates every sweep into speed for the next."
+          }
+        },
+        {
+          "h": {
+            "zh": "算一笔账：10 分钟定位省 2 小时",
+            "en": "The math: ten minutes of locating spare two hours"
+          },
+          "p": {
+            "zh": "先列分项再写总数。排查账：重排日志对拍 2 分钟＋块原文对读 2 分钟＋答案逐句对块 6 分钟＝10 分钟，一次性，新增现金 0 美元。修复账：判分细则＋1 行（0 美元）＋生成提示＋1 句（0 美元）＝当天修完；回归账：次日 40 问照跑，忠实度读数预期 39/39——细则和提示都是改文案，不碰库不碰索引，回归只看新读数不重对拍。省下的账：如果判成数据层，重标 2 小时＋重嵌 0.04 美元＋攒点期时钟清零（第 88 天纪律：数据层一动 15 点重攒）——三样全是白付；判成生成层修，时钟一次都没清。假象带收窄账：同一条带伤答案，昨天新尺给 58、今天修复后按同尺重打 91——差 33 分里收回的是被压掉的那半个条件，38/39 的下一读预期走到 39/39。核对：10＝2＋2＋6；58＋33＝91；修复 0 美元＝细则行 0＋提示句 0；重标省 120 分钟。",
+            "en": "Itemize first, then total. Sweep: rerank log check 2＋chunk source read 2＋answer-to-chunk tracing 6＝10 minutes, one-time, $0 new cash. Fix: one rubric line ($0)＋one generation-prompt line ($0)＝same-day; regression: tomorrow's 40 questions run as usual with fidelity expected 39/39 — rubric and prompt are prose edits, touching neither library nor index, so regression reads the new dial without a re-labeling round. What was spared: judged as data-layer, the bill is a 2-hour re-label＋$0.04 re-embed＋the point clock reset to zero (day 88's rule: any data-layer touch restarts the 15 points) — all three paid for nothing; judged as generation-layer, the clock never reset. The illusion band narrows: the same wounded answer scored 58 on yesterday's new dial and re-scores 91 today after the fix — of the 33-point gap, what is recovered is the half-condition that was compressed away; the next fidelity read is expected to walk 38/39 to 39/39. Check: 10＝2＋2＋6; 58＋33＝91; fix $0＝rubric 0＋prompt 0; 120 minutes of re-labeling spared."
+          },
+          "deep": {
+            "zh": "为什么修完不重跑对拍、只看新读数？对拍（改前抄基线、改后记新点）是给「动了流水线部件」的换件准备的——细则行和提示句改的是判分与生成的文案，不碰检索链路，命中率读数的分布不变；真正要重新攒点的是忠实度尺自己：昨天 38/39 是第 1 个点，今天修复是刻度校准、不产生新点，39/39 从明天起才是第 2 个点。什么动清零、什么动不清零，这条边界第 88 天就画好了——排查的最后一行永远要回答「这次动了哪一层」，时钟跟层走，不跟动作走。",
+            "en": "Why re-run the patrol but not the face-off? The face-off (baseline before, new point after) is for pipeline part swaps — the rubric line and prompt line edit judging and generation prose, touching no retrieval link, so the hit-rate distribution doesn't move; what must re-accumulate is the fidelity dial's own clock: yesterday's 38/39 was point 1, today's fix is a scale calibration producing no new point, and 39/39 becomes point 2 starting tomorrow. Which touches reset the clock and which don't was drawn on day 88 — the sweep's last line always answers 'which layer was touched', and the clock follows the layer, not the action."
+          }
+        },
+        {
+          "h": {
+            "zh": "误区：有病就动库",
+            "en": "Misconception: something's wrong, so touch the library"
+          },
+          "p": {
+            "zh": "三个打破直觉的点。①「答案漏了条件＝库缺内容」：RAG 管线的错路五条，库侧只有两条（切块切走、块缺内容），生成侧还有压缩惯性和改写合并两条——第 91 天改写器上线后多出的「改写把条件并没了」这一条，让它成为新生嫌疑；先动库等于把五条错路按最贵的那条先修。②「排查要等到出了大事故才值得做」：这条半忠实每天记在 0.975 的全绿里，单看无害——但压缩惯性是概率行为，今天压掉的是「需事前审批」，明天换个问句压掉的就可能是报销时限；10 分钟排查买的是把 2.6% 的隐性错路在变成用户损失前关掉，跟哨响当天就排查是同一笔账（第 82 天：哨要在出界前响）。③「修复要彻底：把生成提示写成逐字复述」：把「条件句逐条保留」写成「逐字复述引用块」，忠实度上去了、答案可读性塌了——用户要的是答案不是复读机；对症的约束是「条件不合并」，不是「字不改」。修过头和修错层一样贵。",
+            "en": "Three intuition-breakers. (1) 'The answer dropped a condition, so the library is missing content': a RAG pipeline's error paths number five, only two on the library side (chunked away, never in the chunk); the generation side holds compression habit plus rewrite merging — the second one is new since day 91's rewriter went live, making it a fresh suspect. Touching the library first means repairing five error paths starting from the dearest. (2) 'Sweeps are only worth it after a big incident': this half-faithful entry books daily inside 0.975's all-green and looks harmless alone — but compression is probabilistic: today it squeezed away 'needs pre-approval', tomorrow a different question squeezes away the filing deadline. Ten minutes buys closing a 2.6% hidden error path before it becomes user damage — the same ledger as sweeping on whistle day (day 82: the whistle must fire before the breach). (3) 'Fix it thoroughly: make the prompt recite verbatim': turning 'keep every conditional' into 'recite the chunk word for word' raises fidelity while collapsing readability — the user wants an answer, not a复读机; the targeted constraint is 'conditions never merge', not 'words never change'. Over-fixing costs as much as mislocated fixing."
+          },
+          "deep": {
+            "zh": "为什么①最顽固？因为「库是根、答案是叶」的直觉太顺：叶子黄了先查根。但 RAG 的因果方向恰好要沿引用链反向读——答案的每个论断都声明了出处，出处块本身是证据：块在、句在，病就不可能在根上。第 88 天切块换件的教训是同一条的另一面：那次真是库的病（刀口切走了答案句），判据是「gold 两半都投了票」——库病有库病的读数，生成病有生成病的读数，「先查根」不是纪律，「先读最近的直接读数」才是。",
+            "en": "Why is (1) the stubbornest? Because 'library is the root, answer is the leaf' reads too smoothly: yellow leaf, check the root first. But a RAG pipeline's causality must be read backwards along the citation chain — every claim in the answer declares its source, and the cited chunk is itself evidence: chunk present, sentence present, the disease cannot be at the root. Day 88's chunking swap was the other face of the same rule: that really was a library disease (the blade cut through answer sentences), and the criterion was 'both halves of gold voted' — library diseases have library readings, generation diseases have generation readings; 'check the root first' is not the discipline, 'read the nearest direct reading first' is."
+          }
+        },
+        {
+          "h": {
+            "zh": "延伸：排查单收进运行手册",
+            "en": "Extension: the sweep sheet enters the runbook"
+          },
+          "p": {
+            "zh": "今天的 10 分钟沉淀成一张可复用排查单，写进运行手册的阅读层小节——第 48 天的三层结构今天长出第二份分诊表：忠实度歧义三行排查（重排名次日志→块原文逐句→答案逐句对块），每行带「翻什么、读什么、几分钟」和判例（本条：生成层，句 2 无出处）。台账动作：歧义登记这条半忠实由「待排查」改「已定位 · 生成层 · 已修 · 复核次日」；忠实度时钟今天不计点——昨天 38/39 是第 1 点，今天是刻度校准、修复不产生新读数，明天 39/39 才是第 2 点，连续 15 点在带内、忠实度自己的宣判最早第 110 天。命中率时钟不受影响，今天记第 4 点，宣判最早仍是第 106 天。队列下一件：第 112 天考卷 40 题长到全量之前，忠实度尺要跟着考卷长——全量卷的半忠实登记会从每天 1 条变成每天几十条，人工逐句对读撑不住，第 96 天给忠实度配自动逐句对读（判分模型已经读答案＋引用，对读逻辑搭现有调用的便车，还是 0 美元）。",
+            "en": "Today's ten minutes settle into a reusable sweep sheet filed in the runbook's reading-layer section — day 48's three-layer structure grows its second triage table: the fidelity sweep in three lines (rerank rank log→chunk source sentence by sentence→answer traced to chunk), each line carrying 'what to open, what to read, how many minutes' and a precedent (this entry: generation layer, sentence 2 unmatched). Ledger actions: the half-faithful entry moves from 'open' to 'located · generation layer · fixed · re-check tomorrow'; the fidelity clock books no point today — yesterday's 38/39 was point 1, today is a scale calibration, tomorrow's 39/39 becomes point 2, so the fidelity dial's own verdict lands no earlier than day 110 on 15 continuous in-band points. The hit-rate clock is untouched, booking point 4 today, verdict still no earlier than day 106. Queue next: before day 112 grows the exam from 40 questions to full coverage, the fidelity dial must grow with it — at full volume the half-faithful ledger turns from 1 entry a day to dozens, and manual sentence tracing cannot carry it; day 96 gives fidelity an automatic sentence tracer (the judge already reads answer＋citations — the tracing logic rides the existing call, again $0)."
+          },
+          "deep": {
+            "zh": "为什么排查单要写「判例」而不只是「步骤」？步骤告诉下次怎么走，判例告诉下次为什么敢直接跳到第 ③ 行——第 82 天的三处清单要是没有当天的读数留痕，第 93 天看哨日就没法只花 18 分钟复用。判例还是排查单的边界声明：写明「本判例适用于答案声明了出处、出处块完整」的情形，超出边界（块本身缺句）要回第 ① 行重走——判例让排查单从清单长成知识库，这是第 48 天「活层养手艺」的延续。",
+            "en": "Why does the sweep sheet record a precedent, not just steps? Steps tell the next run how to walk; the precedent tells the next run why it may jump straight to line (3) — without day 82's readings on file, day 93's guard day could not have reused the checklist in 18 minutes. The precedent is also the sheet's boundary declaration: it states 'applies when the answer declared a source and the cited chunk is complete', and beyond that boundary (a chunk missing the sentence) the walk restarts at line (1) — precedents grow the sweep sheet from a checklist into a knowledge base, continuing day 48's 'the living layer grows the craft'."
+          }
+        }
+      ],
+      "action": {
+        "h": {
+          "zh": "动手（15 分钟）",
+          "en": "Hands-on (15 min)"
+        },
+        "p": {
+          "zh": "给你的一条忠实度歧义走一遍标准排查：① 写三行排查单——按引用链从下游到上游排：重排名次日志（2 分钟）→ 块原文逐句（2 分钟）→ 答案逐句对块（6 分钟），每行写「翻什么、读到什么算排除」。（提示：顺序按读数成本排，不按嫌疑大小排——便宜的读数先拿。）② 执行并留痕——每行排除时记下行号或原文，最后定位层并写一句判例。（提示：定位句要写「病在哪一层、证据是哪一行」，不写「大概在生成」。）③ 开修复账——对症层的修复写两行（改哪个文件、预期回归读数），再写一行「省下的价目」。（提示：省下的一栏要写当时最贵的错层修复价——写不出价目说明价目表还没建。）",
+          "en": "Walk one fidelity ambiguity through the standard sweep: (1) Write the three-line sheet — ordered down the citation chain, downstream first: rerank rank log (2 min)→chunk source sentence by sentence (2 min)→answer traced to chunk (6 min); each line states 'what to open, what reading rules it out'. (Hint: order by reading cost, not by suspicion — take the cheap readings first.) (2) Execute and leave traces — record the line number or verbatim source for every ruling, then locate the layer and write a one-sentence precedent. (Hint: the locating sentence must say 'which layer, which line of evidence' — never 'probably generation'.) (3) Open the repair ledger — the targeted layer's fix in two lines (which file changes, expected regression reading), plus one line for the spared price. (Hint: the spared column must carry the dearest mislocated repair's price — if you can't write it, the price list doesn't exist yet.)"
+        }
+      },
+      "takeaway": {
+        "zh": "排查沿引用链走：重排名次（2 分钟）→ 块原文（2 分钟）→ 答案逐句（6 分钟），10 分钟定位在生成压缩层——「超出需事前审批」一直在 §3 里，答案是生成时压掉的。对症修 0 美元：细则＋1 行、提示＋1 句；错判成库病白付 2 小时重标＋时钟清零。每处排除留读数，下次同病直接跳第 ③ 行。",
+        "en": "The sweep walks the citation chain: rerank ranks (2 min)→chunk source (2 min)→answer traced sentence by sentence (6 min); ten minutes locate the generation-compression layer — §3 always contained 'needs pre-approval above the cap', and the answer compressed it away. The targeted fix is /usr/bin/bash — one rubric line, one prompt line; mislocating as data-layer pre-pays a 2-hour re-label plus a clock reset."
+      },
+      "anim": {
+        "tpl": "think",
+        "hook": {
+          "zh": "判错层就付错价：这条半句，错判成库病要白付 2 小时。",
+          "en": "Mislocate the layer and you pay its price: judging this half-line a library disease pre-pays two hours."
+        },
+        "coverHook": {
+          "zh": "10 分钟定位省下 2 小时重标",
+          "en": "10 minutes of locating spared a 2-hour re-label"
+        },
+        "question": {
+          "zh": "半句丢了：先翻库还是先翻日志？",
+          "en": "Half a condition went missing: check the library first, or the logs first?"
+        },
+        "fastTagZh": "直接动库 · 重切重标",
+        "fastTagEn": "touch the library · re-chunk, re-label",
+        "fastTokens": [
+          "重标 40 题 · 2 小时",
+          "重嵌 2.0M · 0.04 美元",
+          "→ §3 原文没病"
+        ],
+        "fastVerdictZh": "✗ 修在最贵的层：白付 2 小时＋时钟清零",
+        "fastVerdictEn": "✗ fixed the dearest layer: 2 hours plus a clock reset, for nothing",
+        "thinkTagZh": "沿引用链 · 三行排查",
+        "thinkTagEn": "walk the citation chain · three-line sweep",
+        "thinkTokens": [
+          {
+            "w": "①重排：§3 三轮第 1"
+          },
+          {
+            "w": "排除 · 2 分钟"
+          },
+          {
+            "w": "②块：行 4 原文在",
+            "bad": true
+          },
+          {
+            "w": "句在块里 · 排除"
+          },
+          {
+            "w": "③答案逐句对块"
+          },
+          {
+            "w": "句 1 对上行 3"
+          },
+          {
+            "w": "句 2 无出处",
+            "bad": true
+          },
+          {
+            "w": "生成时压掉了条件"
+          },
+          {
+            "w": "细则＋提示 · 0 美元",
+            "ans": true
+          }
+        ],
+        "slowVerdictZh": "✓ 生成层定位：10 分钟 · 2 小时没付",
+        "slowVerdictEn": "✓ generation layer located: 10 minutes · the 2 hours never paid",
+        "readoutZh": {
+          "fast": {
+            "num": "2 小时",
+            "cap": "错判库病 · 重标＋清零"
+          },
+          "think": {
+            "num": "10分钟",
+            "cap": "三行排查 · 2＋2＋6"
+          },
+          "aime": {
+            "num": "0 美元",
+            "cap": "对症修复 · 细则＋提示"
+          }
+        },
+        "readoutEn": {
+          "fast": {
+            "num": "2 hrs",
+            "cap": "misjudged as data · re-label＋reset"
+          },
+          "think": {
+            "num": "10 min",
+            "cap": "three-line sweep · 2＋2＋6"
+          },
+          "aime": {
+            "num": "$0",
+            "cap": "targeted fix · rubric＋prompt"
+          }
+        },
+        "note": {
+          "zh": "示意：第 95 天忠实度首条歧义的标准排查。三行按引用链排：① 重排名次日志——该问句三轮 top-1 都是 §3，排除（2 分钟）；② 块原文——「超出需事前审批」在 §3 第 4 行原文里，块没动过，排除（2 分钟）；③ 答案逐句对块——句 1「住宿上限 300 元」对上第 3 行，句 2「无需其他手续」无对应行，病在生成压缩（6 分钟）。合计 10 分钟、新增现金 0 美元。修复走对症层：判分细则＋1 行「论断须引出处句」＋生成提示＋1 句「条件句逐条保留」，不碰库不碰索引，命中率时钟不清零（今天记第 4 点）；忠实度时钟今天为刻度校准不计点，明天 39/39 起记第 2 点，自己的宣判最早第 110 天。省下的账：错判数据层＝重标 2 小时＋重嵌 0.04 美元＋15 点清零；排查单带判例收进运行手册，下次同病 10 分钟折成 4 分钟。",
+          "en": "Illustrative: day 95's standard sweep of the fidelity ledger's first entry. Three lines down the citation chain: (1) rerank rank log — §3 sat 1st in all three rounds for this question, ruled out (2 min); (2) chunk source — 'needs pre-approval above the cap' sits verbatim at §3 line 4, the chunk untouched, ruled out (2 min); (3) the answer traced sentence by sentence — sentence 1 'lodging capped at ¥300' matches line 3, sentence 2 'no other procedures needed' has no matching line: generation-side compression (6 min). Ten minutes total, $0 new cash. The fix stays on the targeted layer: one rubric line ('every claim cites its source sentence')＋one prompt line ('conditionals kept verbatim'), touching neither library nor index — the hit-rate clock doesn't reset (point 4 today); the fidelity clock books no point today (a scale calibration), and 39/39 tomorrow starts point 2, its own verdict no earlier than day 110. What was spared: a data-layer misjudgment＝2-hour re-label＋$0.04 re-embed＋a 15-point reset. The sweep sheet, precedent included, files into the runbook — the next identical case folds ten minutes into four."
+        },
+        "viz": [
+          {
+            "routes": [
+              {
+                "tag": "①重排名次日志",
+                "cls": "",
+                "verdict": "✓ 三轮第 1 · 排除",
+                "vcls": " materin-learn-viz__route-word--ok"
+              },
+              {
+                "tag": "②块原文行 4",
+                "cls": "",
+                "verdict": "✓ 句在块里 · 排除",
+                "vcls": " materin-learn-viz__route-word--ok"
+              },
+              {
+                "tag": "③答案逐句对块",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "✗ 句 2 无出处",
+                "vcls": " materin-learn-viz__route-word--bad"
+              }
+            ],
+            "label": "三行排查：便宜的读数先拿",
+            "en": "Three lines: take the cheap readings first"
+          },
+          {
+            "routes": [
+              {
+                "tag": "错判成库病",
+                "cls": "",
+                "verdict": "✗ 2 小时＋时钟清零",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "错判成重排病",
+                "cls": "",
+                "verdict": "✗ 拆包 688 净账",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "定位在生成层",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "✓ 一行细则一行提示",
+                "vcls": " materin-learn-viz__route-word--ok"
+              }
+            ],
+            "label": "判错层就付错价，两张表分开记",
+            "en": "Mislocate and you pay that layer's price: reading and fixing are two tables"
+          },
+          {
+            "wide": true,
+            "bars": [
+              {
+                "tag": "重标账",
+                "val": 100,
+                "cls": "",
+                "txt": "120 分钟 · 白付"
+              },
+              {
+                "tag": "排查账",
+                "val": 8,
+                "cls": " materin-learn-viz__bar--en",
+                "txt": "10 分钟 · 2＋2＋6"
+              },
+              {
+                "tag": "修复账",
+                "val": 3,
+                "cls": "",
+                "txt": "细则＋提示 · 0 美元"
+              },
+              {
+                "tag": "假象带",
+                "val": 33,
+                "cls": " materin-learn-viz__bar--en",
+                "txt": "58→91 · 条件收回"
+              }
+            ],
+            "label": "10 分钟定位，120 分钟不用付",
+            "en": "Ten minutes of locating spare 120"
+          },
+          {
+            "routes": [
+              {
+                "tag": "答案漏条件＝库缺内容",
+                "cls": "",
+                "verdict": "✗ 五条错路两条在库",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "等大事故再排查",
+                "cls": "",
+                "verdict": "✗ 压缩是概率行为",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "提示改成逐字复述",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "✗ 可读性塌了",
+                "vcls": " materin-learn-viz__route-word--bad"
+              }
+            ],
+            "label": "三条直觉，各替一个错层辩护",
+            "en": "Three intuitions, each defending a mislocated fix"
+          },
+          {
+            "routes": [
+              {
+                "tag": "第 94 天 · 挂尺",
+                "cls": "",
+                "verdict": "首读 38/39",
+                "vcls": ""
+              },
+              {
+                "tag": "今天 · 定位修复",
+                "cls": "",
+                "verdict": "✓ 10 分钟 · 0 美元",
+                "vcls": " materin-learn-viz__route-word--ok"
+              },
+              {
+                "tag": "第 96 天 · 自动对读",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "全量前配齐",
+                "vcls": ""
+              },
+              {
+                "tag": "第 112 天 · 全量",
+                "cls": "",
+                "verdict": "忠实度随卷同长",
+                "vcls": ""
+              }
+            ],
+            "label": "排查单收进手册：判例让下次更快",
+            "en": "The sweep sheet files into the runbook: precedents speed the next run"
+          }
+        ]
+      }
     }
   ]
 }
