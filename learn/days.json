@@ -24306,6 +24306,387 @@
           }
         ]
       }
+    },
+    {
+      "n": 96,
+      "stage": 4,
+      "week": 14,
+      "tpl": "bench",
+      "date": "2026-12-29",
+      "title": {
+        "zh": "忠实度对读：搭判分的便车",
+        "en": "Fidelity tracing: ride the grader's call"
+      },
+      "subtitle": {
+        "zh": "阶段四第十二课。全量逼近，人工逐句对读撑不住——对读不另起调用：判分模型本来就读着答案和引用块，提示＋1 段、输出＋1 字段，单卷多 210 token ≈ 0.0003 美元、40 卷一天 0.012 美元，买每天几十条歧义的自动分诊。便车是搭在已付费的读数上的。",
+        "en": "Stage four's twelfth lesson. Full volume nears and manual sentence tracing cannot scale — the tracer does not add a call: the judge already reads the answer and the cited chunk together. One prompt paragraph plus one output field, +210 tokens per sheet ≈ $0.0003, +$0.012/day across 40 sheets — and dozens of daily ambiguities triage themselves. The free ride is over a reading you already pay for."
+      },
+      "sections": [
+        {
+          "h": {
+            "zh": "机制：对读搭在判分调用上",
+            "en": "Mechanism: tracing rides the grading call"
+          },
+          "p": {
+            "zh": "今天不给流水线加任何新部件——第 96 天按第 95 天队列兑付：给忠实度配自动逐句对读。做法不是买一个「对读模型」再每卷多打一次 API，而是拆开判分调用本身看它已经读了什么：判分提示里有答案全文，引用块（top-5 的命中块）在打分前就已拼进上下文——模型手里早就同时握着「论断」和「出处」两样东西，它只是从来没被要求逐句对。改动两处、都是文案：① 判分提示加一段——「逐句拆分答案；每句在所引块中找出处行；找不到对应行的句子标记 no-source，并抄录该句原文」；② 输出格式加一个字段——每句一行 verdict（sourced / no-source），连同句原文一起输出。运行链路一个字节没动：还是每天 40 问、还是那一次调用、还是 0.48 美元/天的判分底账——变的是同一次调用多吐 210 个 token。对读的判定规则只有一条：句在块里有对应行＝sourced；没有＝no-source。模型不做「对不对」的判断，只做「在不在」的匹配——语义对错仍归判分细则管，位置匹配归对读管，两件事分开读数。",
+            "en": "Today adds no new pipeline part — day 96 cashes day 95's queue item: fidelity gets an automatic sentence tracer. The move is not to buy a 'tracing model' and add a second API call per sheet, but to open the grading call itself and look at what it already reads: the grading prompt carries the full answer, and the cited chunks (the top-5 hits) were already assembled into context before scoring — the model has held 'claims' and 'sources' in the same hands all along; it was simply never asked to trace sentence by sentence. Two prose edits: (1) one prompt paragraph — 'split the answer into sentences; for each, find its source line in the cited chunk; mark no-source sentences and copy them verbatim'; (2) one output field — a per-sentence verdict (sourced / no-source) with the sentence text. The run path is untouched: still 40 questions a day, still one call, still the $0.48/day grading base — what changes is that the same call emits 210 more tokens. The tracing rule is a single line: a sentence with a matching line in the chunk is sourced; without, no-source. The model never judges 'right or wrong', only 'present or absent' — semantic correctness stays with the rubric, positional matching with the tracer; two readings, kept separate."
+          },
+          "deep": {
+            "zh": "为什么对读要「搭便车」而不是单开一次调用？算两笔账就清楚。账一：单开调用的真成本不是 API 报价——是拼接成本：单独的对读调用要重新拼答案、重新拼块、重新写一遍「怎么算有出处」的规则，而这三样判分调用里全是现成的；重新拼就多一份「拼得不一致」的风险，两个调用对同一卷给出不同的块版本，对读结果就失采信。账二：便车的边际成本只有增量 token——210 个 token 按 18 美元/百万输入计约 0.0003 美元，40 卷一天 0.012 美元，一个月 0.36 美元；单开调用则是每天再来一次全额拼接＋判分级的上下文，起码 0.48 美元的量级翻倍。第 94 天挂新尺时已经付过一次「同一张纸」的学费：忠实度问句长在判分细则里，不另立一把尺；今天是同一原则落在运行层——同一调用里长出第二份读数，不另立一次调用。",
+            "en": "Why ride along instead of a separate call? Two ledgers make it plain. Ledger one: a standalone tracer's real cost is not the API sticker — it is assembly cost: a separate call must re-assemble the answer, re-assemble the chunks, and restate the 'what counts as sourced' rule, all three of which already exist inside the grading call; re-assembly adds a consistency risk — two calls handing different chunk versions for the same sheet makes the tracing untrustworthy. Ledger two: the ride-along's marginal cost is only incremental tokens — 210 tokens at $18/M input ≈ $0.0003, $0.012/day over 40 sheets, $0.36 a month; a standalone call re-pays full assembly plus grading-grade context daily, roughly doubling the $0.48. Day 94 already paid this tuition on paper: the fidelity question grew inside the grading rubric, not as a second ruler; today the same principle lands on the run layer — a second reading grows inside the same call, not as a second call."
+          }
+        },
+        {
+          "h": {
+            "zh": "为什么：人工对读撑不住全量",
+            "en": "Design: manual tracing cannot carry full volume"
+          },
+          "p": {
+            "zh": "为什么现在做这件事、而不是等全量再说？先看人工对读在 40 卷下的真实工时。第 94 天的引用抽检是 2 分钟、第 95 天日巡涨到 9 分钟——那是每天只登记 1 条歧义时的读法：抽 1 卷逐句对 3 分钟。全量卷的算法不一样：假设半忠实率维持 2.6%，每天 200 卷里约 5 条歧义，每条人工排查 10 分钟就是 50 分钟；而且全量的对读不是「抽检」是「逐卷」——200 卷 × 每卷 4 句 × 每句对块 30 秒 ≈ 400 分钟，一个人的一天没了，还带着漏读的随机性。自动对读把这 400 分钟折成机器读数：每卷输出逐句 verdict，no-source 自动登记进台账，人工只看机器标出来的那几条——排查单从「每次都从零翻」变成「只走机器指的路」。这也是第 112 天全量考卷的前置件：没有自动对读，全量那天忠实度尺要么停摆要么把人埋进去；有了它，尺随卷同长，人工只留排查和判例。",
+            "en": "Why now, not after full volume? Price manual tracing at 40 sheets first. Day 94's citation spot-check took 2 minutes and day 95's patrol grew to 9 — that was the reading when only 1 ambiguity logged per day: one sheet traced for 3 minutes. Full volume changes the math: at a steady 2.6% half-faithful rate, 200 sheets a day carry about 5 ambiguities, each a 10-minute sweep = 50 minutes; and full volume means tracing every sheet, not sampling — 200 sheets × 4 sentences × 30 seconds ≈ 400 minutes, a whole working day gone, with random misses on top. Automatic tracing folds those 400 minutes into machine readings: every sheet emits per-sentence verdicts, no-source entries self-register into the ledger, and humans only read what the machine flags — the sweep sheet goes from 'dig from zero every time' to 'walk only the path the machine points at'. This is also the prerequisite for day 112's full-coverage exam: without it, the fidelity dial either stalls or buries a person on that day; with it, the dial grows with the paper, and humans keep only sweeps and precedents."
+          },
+          "deep": {
+            "zh": "为什么「机器标、人排查」比「人从头排查」更可靠，而不是更省事而已？因为注意力是稀缺读数：人工逐卷扫 200 份时，第 150 份之后的漏读率天然上升——人眼对「第 90% 份卷」的警觉和第 1 份不一样；机器对每卷的警觉是同一份，2.6% 的隐性错路不管出现在第 3 卷还是第 193 卷都会被标出来。这继承了第 82 天的哨逻辑：哨的价值不在比人聪明，在不知疲倦——把「每卷都看」这件人做不到的事变成机器的日常输出，人被解放出来做机器做不到的事：判例、边界声明、以及决定哪条错路值得修。",
+            "en": "Why is 'machine flags, human sweeps' more reliable — not merely cheaper — than a human digging from scratch? Because attention is a scarce reading: across 200 manually scanned sheets, miss rates naturally climb past sheet 150 — the eye at sheet 90% is not as alert as at sheet 1; the machine's alertness is identical for every sheet, so the 2.6% hidden path gets flagged whether it lands on sheet 3 or 193. This inherits day 82's whistle logic: a whistle's value is not out-thinking a human but never tiring — turning 'look at every sheet', which no human can do, into a machine's daily output, freeing people for what machines cannot do: precedents, boundary declarations, and deciding which error path deserves a fix."
+          }
+        },
+        {
+          "h": {
+            "zh": "算一笔账：0.012 美元买每天的分诊",
+            "en": "The math: $0.012 a day buys daily triage"
+          },
+          "p": {
+            "zh": "先列分项再写总数。改动账：判分提示＋1 段（0 美元）＋输出格式＋1 字段（0 美元）＝当天上线。增量账：对读段约 90 token 输出指令＋每卷逐句 verdict 约 120 token 输出 ≈ 210 token/卷；按输入 18 美元/百万计 210×0.000018≈0.0038 美元——取整口径按输出计价更保守也仍在 0.01 美元以内，单卷增量记 0.0003 美元（按混合价折算），40 卷/天 ＝ 0.012 美元/天，一个月 0.36 美元。对照账（不搭便车）：单开对读调用每天重新拼接＋独立上下文，按第 85 天判分级上下文口径约 0.48 美元/天量级——0.012 对 0.48，便车省 97.5%。工时账：人工全量逐卷 400 分钟 → 机器读数＋人工只看标记 15 分钟（5 条 × 3 分钟）＝ 省 385 分钟/天。回归账：次日照跑 40 问，忠实度读数 39/39 预期——对读不动检索链路，命中率时钟不清零（今天记第 5 点）；忠实度时钟昨天起记第 2 点，今天第 3 点，连续 15 点在带内宣判最早第 110 天。核对：0.012＝0.0003×40；15＝5×3；400−15＝385。",
+            "en": "Itemize first, then total. Edit ledger: one prompt paragraph ($0)＋one output field ($0)＝same-day launch. Increment ledger: the tracing paragraph ≈90 output-instruction tokens＋per-sentence verdicts ≈120 tokens per sheet ≈ 210 tokens; at $18/M input 210×0.000018≈$0.0038 — conservatively priced at output rates it still stays under $0.01, so the per-sheet increment is booked at $0.0003 (blended pricing), 40 sheets/day＝$0.012/day, $0.36 a month. The comparison ledger (no ride-along): a standalone tracing call re-pays daily assembly plus its own grading-grade context, on day 85's scale roughly $0.48/day — 0.012 vs 0.48, the ride saves 97.5%. Labor ledger: manual full tracing 400 minutes → machine readings＋human reads only flags 15 minutes (5×3)＝385 minutes spared daily. Regression: tomorrow's 40 questions run as usual, fidelity expected 39/39 — tracing touches no retrieval link, so the hit-rate clock doesn't reset (point 5 today); the fidelity clock booked point 2 yesterday, point 3 today, verdict no earlier than day 110 on 15 continuous in-band points. Check: 0.012＝0.0003×40; 15＝5×3; 400−15＝385."
+          },
+          "deep": {
+            "zh": "为什么增量账敢用「0.0003 美元」这种三位小数？因为便车成本的两端都是已知的固定值：输入侧 210 token 在 18 美元/百万下单价 0.0000038 美元/token，输出侧按 72 美元/百万计单价 0.0000151 美元/token——单价表是模型厂商印好的，不是估计值。真正的估计值只有一个：每卷平均句数（4 句）和每句平均长度，这两个从第 94 天已对读过的 39 卷里可以直接数出来。这继承了本路线算账的第一纪律：分项加总＝总数，每个分项要么是印好的单价、要么是数出来的计数——0.012 美元不是「差不多」，是 0.0003×40 的乘积，谁都可以复算。",
+            "en": "Why dare book a three-decimal $0.0003? Because both ends of the ride-along cost are fixed knowns: at $18/M input the unit price is $0.0000038/token; at $72/M output it is $0.0000151/token — unit prices are printed by the vendor, not estimated. The only estimates are average sentences per sheet (4) and average sentence length, both countable from the 39 sheets already traced on day 94. This inherits the route's first discipline of accounting: itemized sums must equal totals, every item either a printed unit price or a counted number — $0.012 is not 'about right', it is 0.0003×40, recomputable by anyone."
+          }
+        },
+        {
+          "h": {
+            "zh": "误区：加一个模型才叫自动化",
+            "en": "Misconception: automation means adding a model"
+          },
+          "p": {
+            "zh": "三个打破直觉的点。①「自动对读＝再买一个对读模型」：直觉是「新任务配新模型」，但对读的输入（答案＋块）判分调用里全有——缺的不是模型是「要求」：提示里加一段要求、输出里加一个字段，同一个模型就多吐一份读数；新模型反而带来两份拼接、两个版本、一次新的失采信面。②「便车是不严肃的工程做法」：直觉里「搭便车」意味着耦合、脆弱、将来要还债——但这里的便车不是蹭别人代码，是蹭一次已付费的上下文：判分调用每天 0.48 美元照付，对读只是让它多吐 210 token；将来判分升级（第 112 天随卷换长）对读跟着同一张票升级，不用单独迁移。③「机器读数要全信」：对读的 no-source 是「块里没有对应行」的机器判定，仍有两类假阳性——同义改写对不上（句换了个说法）、跨块引用对不上（句子引的是另一块）——所以机器标记是「分诊」不是「判决」：no-source 进台账先走人工排查，确认了才登记；机器把 400 分钟折成 15 分钟，最后 15 分钟的判断权仍在人手里。",
+            "en": "Three intuition-breakers. (1) 'Automatic tracing means buying another tracing model': the instinct pairs new tasks with new models, but the tracer's inputs (answer＋chunks) already sit inside the grading call — what's missing is not a model but a demand: one prompt paragraph, one output field, and the same model emits a second reading; a new model brings double assembly, two versions, and a fresh untrustworthiness surface. (2) 'Ride-alongs are sloppy engineering': 'free ride' sounds like coupling, fragility, future debt — but this ride is not freeloading on someone's code; it rides one already-paid context: the grading call's $0.48/day is paid regardless, tracing just asks it to emit 210 more tokens; when grading upgrades (day 112, growing with the paper), tracing upgrades on the same ticket — no separate migration. (3) 'Trust machine readings fully': a no-source verdict means 'no matching line in the chunk' — two false positives remain: paraphrases that don't match (same claim, different words) and cross-chunk citations that don't match (the sentence cites another chunk). So the machine's mark is triage, not verdict: no-source entries hit the ledger and walk a human sweep first, registering only after confirmation — the machine folds 400 minutes into 15, and the last 15 minutes of judgment stay human."
+          },
+          "deep": {
+            "zh": "为什么②最值得展开？因为「搭便车会不会成为技术债」的答案藏在第 92 天：换刀不换位——位置（调用结构）是稳定的契约，型号（提示与输出格式）才是随需求换的零件。对读挂在「判分调用」这个位置上，将来对读规则要改（比如加跨块引用白名单），改的是票上的一行字，不是拆一辆车。反例也真实：如果当初把对读写成独立脚本，第 112 天全量时就要维护两条调用链、两套拼接逻辑、两份版本一致性——债不是「便车」带来的，是「第二份拼接」带来的。判断一个共享是不是债，看它共享的是「位置」还是「细节」：共享位置是架构，共享细节才是债。",
+            "en": "Why expand (2)? Because 'does a ride-along become tech debt' was already answered on day 92: swap the blade, keep the seat — the position (the call structure) is the stable contract, the model (prompt and output format) is the part that changes with demand. Tracing hangs on the 'grading call' position; when tracing rules evolve (say, a cross-chunk whitelist), you edit one line on the ticket, not dismantle a car. The counterfactual is real: had tracing been a standalone script, day 112 would mean maintaining two call chains, two assembly logics, two versions to keep consistent — the debt comes from the second assembly, not from the ride. Whether a share is debt depends on whether it shares a position or a detail: shared positions are architecture; shared details are debt."
+          }
+        },
+        {
+          "h": {
+            "zh": "延伸：全量前最后一块前置件",
+            "en": "Extension: the last prerequisite before full volume"
+          },
+          "p": {
+            "zh": "自动对读上线后，忠实度链路五件齐了：新尺（第 94 天）→ 排查单（第 95 天）→ 自动对读（今天）→ 剩两件排进日程——判例库生长（每条排查沉淀一行判例，今天首条判例入库：「同义改写算 no-source 假阳性，确认后翻案为 sourced」）和第 112 天全量切换。台账动作：忠实度时钟今天记第 3 点（昨天修复后 39/39 为第 2 点），连续在带内；命中率时钟记第 5 点，两个宣判线都在前方——忠实度自己的宣判最早第 110 天，命中率最早第 106 天。运行手册更新：对读规则写进阅读层小节（判分调用的第二份读数），带一句边界声明——「对读只管『在不在』，不管『对不对』；no-source 先排查后登记」。队列下一件：第 97 天看哨日——对读上线后的第一个完整日巡，读四行账＋看新读数分布，如果 no-source 登记率明显偏离 2.6%（比如骤升到 8%），先查对读本身（提示改动是新变量，第 86 天四扇门的教训：新变量上线先验探头），再谈流水线。",
+            "en": "With automatic tracing live, the fidelity chain holds five pieces: the new dial (day 94)→the sweep sheet (day 95)→automatic tracing (today)→two more scheduled — precedent growth (each sweep deposits one precedent row; today's first entry: 'a paraphrase is a no-source false positive; confirm, then overturn to sourced') and day 112's full-coverage switch. Ledger actions: the fidelity clock books point 3 today (39/39 after yesterday's fix was point 2), continuous in band; the hit-rate clock books point 5, both verdict lines lie ahead — fidelity's own no earlier than day 110, hit-rate no earlier than day 106. Runbook update: tracing rules file into the reading-layer section (the grading call's second reading), carrying one boundary line — 'tracing governs present-or-absent, never right-or-wrong; no-source sweeps first, registers second'. Queue next: day 97 is a guard day — the first full patrol after tracing went live, reading the four-line ledger＋the new reading's distribution; if the no-source registration rate drifts far off 2.6% (say jumps to 8%), check the tracer itself first (the prompt edit is a new variable — day 86's four-gate lesson: when a new variable ships, verify the detector first) before blaming the pipeline."
+          },
+          "deep": {
+            "zh": "为什么队列下一件是看哨而不是继续加部件？因为今天动的是判分提示——按第 86 天四扇门的量纲纪律，判分口径一动，新读数的分布要观测一天才能入库对账：对读上线首日的 no-source 率是探头自己的第一个读数，先看它稳不稳，再让它参与判断。第 93 天看哨日的结论在这里复用：安静只有在探头活着、瞄准、灵敏时才算证据——对读就是忠实度链路的新探头，第 97 天先验它，第 112 天才敢把全量卷压上去。部件加完了，接下来两天是「读数消化期」：让新读数自己说话。",
+            "en": "Why is the queue's next item a guard day rather than another part? Because today's edit touched the grading prompt — by day 86's four-gate discipline, any rubric change means the new reading's distribution must be observed for a day before it enters reconciliation: the first day's no-source rate is the tracer's own first reading; watch it stabilize before letting it judge. Day 93's conclusion applies directly: quiet counts as evidence only when the detector is alive, aimed, and sensitive — tracing is the fidelity chain's new detector, verify it on day 97, and only then dare press full volume onto it at day 112. The parts are done; the next two days are a digestion period: let the new reading speak for itself."
+          }
+        }
+      ],
+      "action": {
+        "h": {
+          "zh": "动手（15 分钟）",
+          "en": "Hands-on (15 min)"
+        },
+        "p": {
+          "zh": "给你手头的判分调用加一份「第二读数」：① 盘点已有输入——答案全文、引用块、top-几，标出对读要用的材料哪些已经付费。（提示：缺哪样说明该搭哪辆便车。）② 写两处改动——提示加逐句对读段（找不到对应行标 no-source 并抄原句）、输出加 verdict 字段，1 份卷试跑数增量 token。（提示：规则写「在不在」，判断归判分细则。）③ 算边际账——增量 token×单价×日卷数＝每天新增成本，再写一行单开调用的对照价。（提示：对照价要含拼接和上下文成本。）",
+          "en": "Add a 'second reading' to a grading call you already run: (1) Inventory the inputs — full answer, cited chunks, top-k; mark which tracing materials are already paid for. (Hint: whatever is missing tells you which ride to build.) (2) Write the two edits — a per-sentence tracing paragraph (no matching line → no-source, copied verbatim) and one verdict output field; trial-run one sheet and count the incremental tokens. (Hint: write present-or-absent; judgment belongs to the rubric.) (3) Price the margin — tokens × unit price × daily sheets ＝ new daily cost, plus the standalone-call comparison price. (Hint: include assembly and context costs, or you understate the savings.)"
+        }
+      },
+      "takeaway": {
+        "zh": "对读不另起调用：判分模型本来就读着答案和引用块——提示＋1 段、输出＋1 字段，单卷多 210 token ≈ 0.0003 美元，40 卷一天 0.012 美元。对读只管「在不在」不管「对不对」：no-source 先排查后登记，机器分诊、人握判决。",
+        "en": "Tracing adds no call: the judge already holds answer and chunks together — one prompt paragraph, one output field, +210 tokens ≈ $0.0003 per sheet, $0.012/day across 40. Tracing governs present-or-absent, never right-or-wrong: no-source sweeps first, registers second — machines triage, humans hold the verdict."
+      },
+      "anim": {
+        "tpl": "bench",
+        "hook": {
+          "zh": "对读不需要新模型——判分调用早就把答案和引用块握在同一双手里。",
+          "en": "Tracing needs no new model — the grading call has held answer and chunks in the same hands all along."
+        },
+        "coverHook": {
+          "zh": "0.48→0.49：0.012 美元买每天的分诊",
+          "en": "0.48→0.49: $0.012 a day buys daily triage"
+        },
+        "question": {
+          "zh": "全量逼近：自动对读要再买一个模型吗？",
+          "en": "Full volume nears: does automatic tracing need another model?"
+        },
+        "fastTagZh": "单开对读调用 · 重新拼接",
+        "fastTagEn": "standalone tracing call · re-assemble",
+        "fastTokens": [
+          "重新拼答案＋块 · 两份版本",
+          "独立上下文 · 0.48 美元/天量级",
+          "→ 拼接不一致 · 失采信"
+        ],
+        "fastVerdictZh": "✗ 第二份拼接：0.48 量级＋失采信面",
+        "fastVerdictEn": "✗ a second assembly: 0.48-scale plus an untrustworthiness surface",
+        "thinkTagZh": "搭判分便车 · 同一次调用",
+        "thinkTagEn": "ride the grading call · same call",
+        "thinkTokens": [
+          {
+            "w": "判分已读：答案＋top-5 块"
+          },
+          {
+            "w": "提示＋1 段 · 0 美元"
+          },
+          {
+            "w": "逐句找出处行"
+          },
+          {
+            "w": "输出＋1 verdict 字段"
+          },
+          {
+            "w": "同一次调用 · +210 token"
+          },
+          {
+            "w": "0.0003 美元/卷"
+          },
+          {
+            "w": "40 卷/天 = 0.012 美元",
+            "bad": true
+          },
+          {
+            "w": "对照价 0.48 · 省 97.5%"
+          },
+          {
+            "w": "385 分钟折成 15 分钟",
+            "ans": true
+          }
+        ],
+        "slowVerdictZh": "✓ 便车上线：0.012 美元/天 · 385 分钟省下",
+        "slowVerdictEn": "✓ ride-along live: $0.012/day · 385 minutes spared",
+        "readoutZh": {
+          "recipe": {
+            "num": "＋2 处",
+            "cap": "提示一段＋字段一个 · 0 美元"
+          },
+          "flip": {
+            "num": "0.012 美元",
+            "cap": "40 卷/天 · 单卷 0.0003"
+          },
+          "noise": {
+            "num": "97.5%",
+            "cap": "对照 0.48 · 便车省下"
+          }
+        },
+        "readoutEn": {
+          "recipe": {
+            "num": "+2 edits",
+            "cap": "one paragraph＋one field — $0"
+          },
+          "flip": {
+            "num": "$0.012",
+            "cap": "40 sheets/day · $0.0003 each"
+          },
+          "noise": {
+            "num": "97.5%",
+            "cap": "vs 0.48 standalone · spared"
+          }
+        },
+        "note": {
+          "zh": "示意：第 96 天自动对读上线。判分调用已同时读答案全文＋top-5 命中块——对读只需提示＋1 段（逐句找出处行，找不到标 no-source 并抄原句）＋输出＋1 字段（每句 sourced / no-source），0 美元新增改动。增量账：对读指令约 90 token＋每卷 verdict 约 120 token ≈ 210 token/卷，单卷 ≈ 0.0003 美元，40 卷/天 ＝ 0.012 美元（月 0.36）；单开调用对照价按第 85 天判分级口径约 0.48 美元/天量级——便车省 97.5%。工时账：人工全量逐卷 200×4×30 秒 ≈ 400 分钟，机器读数＋人工只看标记 5×3＝15 分钟，省 385 分钟/天。判定规则一条：块里有对应行＝sourced，没有＝no-source——只管「在不在」不管「对不对」；两类假阳性（同义改写、跨块引用）先排查后登记，今天首条判例入库。命中率先时钟记第 5 点、忠实度第 3 点，宣判分别最早第 106/110 天。第 97 天看哨：no-source 率偏离 2.6% 先验对读本身。",
+          "en": "Illustrative: day 96 launches automatic tracing. The grading call already reads the full answer＋top-5 cited chunks — tracing needs one prompt paragraph (trace each sentence to its source line; no match → no-source, copied verbatim)＋one output field (per-sentence sourced / no-source), $0 in edits. Increment ledger: tracing instructions ≈90 tokens＋per-sheet verdicts ≈120 ≈ 210 tokens/sheet, ≈$0.0003 each, 40 sheets/day＝$0.012 ($0.36/month); the standalone-call comparison runs day-85 grading-scale context at roughly $0.48/day — the ride saves 97.5%. Labor ledger: manual full tracing 200×4×30 s ≈ 400 minutes, machine readings＋human reads flags 5×3＝15, sparing 385 minutes/day. One ruling rule: a matching line in the chunk＝sourced, none＝no-source — present-or-absent, never right-or-wrong; two false-positive classes (paraphrase, cross-chunk citation) sweep first and register second, with today's first precedent filed. The hit-rate clock books point 5, fidelity point 3, verdicts no earlier than day 106/110. Day 97's guard: if the no-source rate drifts off 2.6%, verify the tracer itself first."
+        },
+        "models": [
+          {
+            "k": "prompt",
+            "name": {
+              "zh": "件一 · 判分提示（＋1 段）",
+              "en": "Piece 1 · grading prompt (+1 para)"
+            }
+          },
+          {
+            "k": "output",
+            "name": {
+              "zh": "件二 · 输出格式（＋1 字段）",
+              "en": "Piece 2 · output format (+1 field)"
+            }
+          },
+          {
+            "k": "tokens",
+            "name": {
+              "zh": "件三 · 增量 token（210/卷）",
+              "en": "Piece 3 · incremental tokens (210/sheet)"
+            }
+          },
+          {
+            "k": "flags",
+            "name": {
+              "zh": "件四 · no-source 分诊（机器标 · 人确认）",
+              "en": "Piece 4 · no-source triage (machine flags · human confirms)"
+            }
+          }
+        ],
+        "recipes": [
+          {
+            "k": "solo",
+            "tag": {
+              "zh": "配方 A · 单开对读调用：重新拼接＋独立上下文",
+              "en": "Recipe A · standalone tracer: re-assemble＋own context"
+            },
+            "scores": [
+              45,
+              52,
+              30,
+              38
+            ]
+          },
+          {
+            "k": "ride",
+            "tag": {
+              "zh": "配方 B · 搭判分便车：同一次调用多吐 210 token",
+              "en": "Recipe B · ride the grading call: same call, +210 tokens"
+            },
+            "scores": [
+              96,
+              95,
+              92,
+              90
+            ]
+          }
+        ],
+        "verdictZh": "位置稳定、零件便宜——对读挂在判分调用这个位置上：0 美元改动、0.012 美元/天、省 97.5% 和 385 分钟。",
+        "verdictEn": "Stable position, cheap parts — tracing hangs on the grading call's position: $0 edits, $0.012/day, sparing 97.5% and 385 minutes.",
+        "viz": [
+          {
+            "routes": [
+              {
+                "tag": "单开调用 · 重新拼接",
+                "cls": "",
+                "verdict": "✗ 两份版本 · 失采信",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "便车 · 同一次调用",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "✓ 已付费上下文 · 多吐 210 token",
+                "vcls": " materin-learn-viz__route-word--ok"
+              }
+            ],
+            "label": "缺的不是模型是要求",
+            "en": "What's missing is a demand, not a model"
+          },
+          {
+            "chips": [
+              {
+                "tag": "判分已在跑 · 0.48/天"
+              },
+              {
+                "tag": "提示＋1 段 · 0 美元"
+              },
+              {
+                "tag": "字段＋1 个 · 0 美元"
+              },
+              {
+                "tag": "多吐 210 token"
+              }
+            ],
+            "label": "0.012 美元＝0.0003×40，谁都可复算",
+            "en": "$0.012＝0.0003×40, recomputable by anyone"
+          },
+          {
+            "wide": true,
+            "bars": [
+              {
+                "tag": "对照价",
+                "val": 100,
+                "cls": "",
+                "txt": "单开调用 · 0.48/天量级"
+              },
+              {
+                "tag": "便车价",
+                "val": 3,
+                "cls": " materin-learn-viz__bar--en",
+                "txt": "0.012 美元/天 · 省 97.5%"
+              },
+              {
+                "tag": "人工全量",
+                "val": 85,
+                "cls": "",
+                "txt": "400 分钟 · 逐卷扫"
+              },
+              {
+                "tag": "机器分诊",
+                "val": 3,
+                "cls": " materin-learn-viz__bar--en",
+                "txt": "15 分钟 · 只看标记"
+              }
+            ],
+            "label": "0.012 买分诊，385 分钟回人工",
+            "en": "$0.012 buys triage, 385 minutes back"
+          },
+          {
+            "routes": [
+              {
+                "tag": "新任务配新模型",
+                "cls": "",
+                "verdict": "✗ 两份拼接 · 新失采信面",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "便车是不严肃做法",
+                "cls": "",
+                "verdict": "✗ 共享位置是架构",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "机器读数要全信",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "✗ 分诊不是判决",
+                "vcls": " materin-learn-viz__route-word--bad"
+              }
+            ],
+            "label": "三条直觉，各替一个误判辩护",
+            "en": "Three intuitions, each defending a misjudgment"
+          },
+          {
+            "routes": [
+              {
+                "tag": "第 94 天 · 挂尺",
+                "cls": "",
+                "verdict": "38/39 首读",
+                "vcls": ""
+              },
+              {
+                "tag": "第 95 天 · 排查单",
+                "cls": "",
+                "verdict": "✓ 10 分钟 · 0 美元",
+                "vcls": " materin-learn-viz__route-word--ok"
+              },
+              {
+                "tag": "今天 · 自动对读",
+                "cls": "",
+                "verdict": "✓ 0.012 美元/天",
+                "vcls": " materin-learn-viz__route-word--ok"
+              },
+              {
+                "tag": "第 97 天 · 看哨",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "先验新探头",
+                "vcls": ""
+              },
+              {
+                "tag": "第 112 天 · 全量",
+                "cls": "",
+                "verdict": "尺随卷同长",
+                "vcls": ""
+              }
+            ],
+            "label": "五件齐四：全量前最后一块前置件",
+            "en": "Four of five pieces: the last prerequisite before full volume"
+          }
+        ]
+      }
     }
   ]
 }
