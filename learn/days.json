@@ -24687,6 +24687,344 @@
           }
         ]
       }
+    },
+    {
+      "n": 97,
+      "stage": 4,
+      "week": 14,
+      "tpl": "think",
+      "date": "2026-12-30",
+      "title": {
+        "zh": "看哨日：先验新探头",
+        "en": "Guard day: test the new probe first"
+      },
+      "subtitle": {
+        "zh": "阶段四第十三课。对读上线后的第一个完整日巡：账从四行变五行——40 卷 3 条 no-source 标记，排查 15 分钟、2 条同义改写翻案；率 2.5% 贴 2.6% 先验，过探头三问才算验过——观测期读数不参与闸门。",
+        "en": "Stage four's thirteenth lesson. The first full patrol since the tracer went live: the ledger grows from four lines to five — 40 sheets carry 3 no-source flags, 15 minutes of sweeping flips 2 paraphrase false positives; the 2.5% rate hugs the 2.6% prior, the new probe passes the three questions, and during observation its readings only enter the ledger, never the gates."
+      },
+      "sections": [
+        {
+          "h": {
+            "zh": "机制：日巡从四行变五行",
+            "en": "Mechanism: the patrol grows from four lines to five"
+          },
+          "p": {
+            "zh": "今天不换件——对读上线后的第一个完整日巡，按预案走。账多了一行：① 命中率 39/40＝0.975 带内，时钟记第 6 点；② 灰带 1.8% 继续退潮；③ 判分尺——歧义 0 新增，忠实度 39/39 在带，时钟记第 4 点；④ 延迟毛 848、净 688 在线；⑤ 新一行：no-source 率——40 卷逐句 verdict 里标出 3 条，3/40＝2.5%。判定规则照旧一条：块里有对应行＝sourced，没有＝no-source，机器只管「在不在」。但这行读数今天只登记、不判案：3 条标记先走排查——逐条回到块里找对应行，15 分钟出结果：1 条真病（答案把「超出需事前审批」压成「无需手续」，生成层，进台账），2 条同义改写（句换了说法、块里有对应行，翻案 sourced）。探头三问对新探头自己再问一遍：活着——40 卷 verdict 全部落盘无缺点；瞄准——no-source 率量的就是阅读层，对象没变；灵敏——首读就分出了真病和假阳性，没有贴顶贴底。",
+            "en": "No swaps today — the first full patrol since the tracer went live, run per plan. The ledger gains a line: (1) hit rate 39/40＝0.975, in band, clock point 6; (2) gray band 1.8%, still ebbing; (3) grading scale — zero new ambiguities, fidelity 39/39 in band, clock point 4; (4) latency gross 848, net 688, on the line; (5) the new line: no-source rate — 3 flags across 40 sheets of per-sentence verdicts, 3/40＝2.5%. The ruling rule is unchanged: a matching line in the chunk＝sourced, none＝no-source — the machine only says present-or-absent. But today the line only registers, it does not judge: all 3 flags go to the sweep first — back to the chunk, line by line, 15 minutes, three outcomes: 1 real defect (the answer compressed 'needs prior approval' into 'no other formalities' — generation layer, into the ledger), 2 paraphrases (reworded sentences with matching lines in the chunk — flipped to sourced). The three detector questions get asked about the new probe itself: alive — all 40 sheets of verdicts landed, no gaps; aimed — the no-source rate measures the reading layer, the object hasn't moved; sensitive — the first read already separated real defects from false positives, no pinning."
+          },
+          "deep": {
+            "zh": "为什么新探头也要过探头三问？因为「探头」说的是读数，不是部件：对读上线不代表它在出可信读数——第 93 天的三种死法（饱和、脱靶、断流）它一样可能得：提示写错口径它会脱靶，输出字段没落盘它会断流，标记数常年是 0 它会饱和。三问是通用的体检，跟探头新旧无关；区别只是新探头第一天的体检更严——它的「正常区间」还没有历史，只能拿先验（2.6%，第 94 天首读推出的半忠实率）当参照。",
+            "en": "Why do the three questions apply to the new probe? Because 'detector' describes readings, not parts: going live doesn't mean the tracer emits trustworthy readings — day 93's three deaths (saturation, off-target, starvation) all apply: a miswritten prompt criterion sends it off-target, an output field that never lands starves it, a flag count forever zero means saturation. The three questions are a universal checkup, indifferent to a probe's age; the only difference is that a new probe's first-day checkup is stricter — its 'normal band' has no history, so the prior (2.6%, the half-faithful rate from day 94's first read) is the only reference."
+          }
+        },
+        {
+          "h": {
+            "zh": "为什么：新读数先看一天再入账",
+            "en": "Design: a new reading watches a day before it judges"
+          },
+          "p": {
+            "zh": "为什么 3 条标记不当天入判例、不参与任何闸门？第 86 天四扇门的量纲纪律：判分口径一动，新读数的分布要观测一天才能入库对账。昨天动的是判分提示——对读段是判分调用的新变量，今天的 2.5% 是探头自己的第一个读数。先验从哪来：第 94 天首读 39 命中里 1 条半忠实，半忠实率 2.6%——no-source 率的长期期望就挂在这个数上。今天 2.5% 贴 2.6%，偏离 0.1 个百分点，带内。反过来，如果首日就冲到 8%（第 96 天预案里写的假想），先查的也是对读自己——提示的新改动是新变量，探头病和流水线病的排查顺序是探头在前。观测期的边界也写清楚：这 24 小时里 no-source 读数只进台账、不参与闸门、不触发停发——先验探头，再让它参与判断。",
+            "en": "Why don't the 3 flags become precedents today, or touch any gate? Day 86's four-door discipline: when the grading criterion moves, a new reading's distribution gets observed for a day before it can reconcile into the ledger. Yesterday's move was the grading prompt — the tracing paragraph is a new variable of the grading call, and today's 2.5% is the probe's own first reading. Where does the prior come from? Day 94's first read found 1 half-faithful among 39 hits — a 2.6% rate, which is exactly where the no-source rate's long-run expectation hangs. Today's 2.5% hugs 2.6%, 0.1 points off, in band. Conversely, had the first day spiked to 8% (the scenario in day 96's plan), the tracer itself would be checked first — the prompt's new paragraph is the new variable, and between probe disease and pipeline disease, the probe goes first. The observation window's boundary is written down too: for these 24 hours, no-source readings only enter the ledger, touch no gate, trigger no shutdown — verify the probe first, then let it judge."
+          },
+          "deep": {
+            "zh": "为什么「观测一天」不是浪费的一天？因为分布需要样本：一天的 40 卷才给探头一个可对照的读数，而读数要可对照才有「偏离」可言——没有先验和首读，8% 和 2.5% 都只是数字，说不出正常不正常。第 93 天的结论在这里对偶成立：安静要过探头三问才算证据，读数要贴得上先验才算探头活着。观测期真正产出的东西只有一件：探头自己的第一档「正常区间」——明天起它才有资格参与对账。",
+            "en": "Why isn't 'watching a day' a wasted day? Because distributions need samples: one day of 40 sheets gives the probe exactly one comparable reading, and a reading must be comparable before 'deviation' means anything — without the prior and the first read, 8% and 2.5% are both just numbers, neither normal nor abnormal. Day 93's conclusion holds here as a dual: quiet counts as evidence only after the three questions, and a reading counts as a living probe only when it can hug the prior. The observation window really produces one thing: the probe's own first 'normal band' — from tomorrow, it is qualified to reconcile."
+          }
+        },
+        {
+          "h": {
+            "zh": "算一笔账：15 分钟买新探头的信任",
+            "en": "The math: 15 minutes buy the new probe's trust"
+          },
+          "p": {
+            "zh": "先列分项再写总数。现金账：对读增量 0.012 美元/天（昨天入账的既有项，210 token×40 卷），今天新增现金 0 美元。时间账：排查 3 条 no-source，每条 5 分钟（回到块里逐句对）＝15 分钟，一次性；日巡本体 8 分钟照旧，合计 23 分钟。产出账：1 条真病进台账（忠实度歧义第 2 条，排查单照第 95 天三行走）、2 条判例入库（同义改写→sourced，白名单第一例）。对照账：不验探头、标记照单全收——台账混进 2 条假病，第 95 天的排查单每次都要替假病白走一遍三行（约 10 分钟×假病数）；更贵的是判例库被污染，白名单永远长不出来。核对：15＝3×5；23＝8＋15；2.5%＝3/40；0.012 为昨天已入账项。",
+            "en": "Itemize first, then total. Cash: the tracer increment is $0.012/day (an existing line booked yesterday, 210 tokens × 40 sheets) — new cash today is $0. Time: sweeping 3 no-source flags at 5 minutes each (back to the chunk, sentence by sentence)＝15 minutes, one-off; the patrol itself stays 8 minutes, 23 total. Output: 1 real defect enters the ledger (the fidelity ledger's second ambiguity, swept along day 95's three lines), 2 precedents filed (paraphrase→sourced, whitelist case #1). The counterfactual: skip the probe check, accept every flag — 2 false diseases pollute the ledger, and day 95's sweep sheet must walk its three lines for each of them every time (about 10 minutes × false count); dearer still, the precedent library gets contaminated and the whitelist never grows. Check: 15＝3×5; 23＝8＋15; 2.5%＝3/40; the 0.012 was booked yesterday."
+          },
+          "deep": {
+            "zh": "为什么这笔账里最值钱的是 2 条判例而不是 1 条真病？因为真病走的是既有流程（排查单＋修复），边际成本已经摊过；判例是新的资产：每翻一条案，下次同型标记就直接跳过人工——假阳性越集中，白名单的杠杆越大。第 95 天说过「判例让下次更快」，今天第一次有实数可引：3 条标记 15 分钟，若白名单已收这 2 型，下次同类天只花 5 分钟——15 分钟买的不是今天省下多少，是判例库的第一笔本金。",
+            "en": "Why are the 2 precedents worth more than the 1 real defect? The defect walks an existing flow (sweep sheet＋fix) whose marginal cost is already amortized; a precedent is a new asset: every flipped flag teaches the tracer to skip humans next time the same pattern appears — the more concentrated the false positives, the bigger the whitelist's leverage. Day 95 said 'precedents speed the next run'; today is the first time a real number backs it: 3 flags cost 15 minutes, but with these 2 patterns whitelisted, the next such day costs 5 — the 15 minutes buy not today's savings but the precedent library's first principal."
+          }
+        },
+        {
+          "h": {
+            "zh": "误区：标记多就是探头坏了",
+            "en": "Misconception: many flags mean a broken probe"
+          },
+          "p": {
+            "zh": "三个打破直觉的点。①「no-source＝有病」：标记的意思是「块里找不到对应行」，不是「这句话是假的」——同义改写、跨块引用都算对不上，今天 3 条里 2 条就是改写；把标记当病，台账会变成假病收集器。②「假阳性多说明探头该拆」：恰恰相反——标记率贴先验（2.5% 贴 2.6%）说明探头灵敏，假阳性集中说明白名单该养；探头真的坏是另外两种信号：标记率骤增（提示口径错位）或常年为 0（字段没落盘，断流）。③「观测期读数反正没用，跳过」：观测期产出的是探头自己的正常区间——跳过一天，明天就没有「偏离」的参照系，探头永远处于没法判断的状态；和第 93 天「攒点断一天」同一条纪律，只不过这次断的是刻度。",
+            "en": "Three counter-intuitive points. (1) 'no-source＝defective': a flag means 'no matching line in the chunk', not 'this sentence is false' — paraphrase and cross-chunk citation both count as no-match, and 2 of today's 3 flags were paraphrases; treat flags as diseases and the ledger becomes a collector of fake ones. (2) 'Many false positives mean tear the probe out': the opposite — a flag rate hugging the prior (2.5% vs 2.6%) means the probe is sensitive, and concentrated false positives mean the whitelist needs feeding; a genuinely sick probe shows two other signals: a flag-rate spike (misaligned prompt criterion) or a count pinned at zero (field never lands — starvation). (3) 'Observation readings are useless anyway, skip them': the observation window produces the probe's own normal band — skip a day and tomorrow has no reference frame for 'deviation', leaving the probe permanently un-judgeable; same discipline as day 93's 'a broken clock day', except what breaks is the scale."
+          },
+          "deep": {
+            "zh": "为什么②最值得展开？因为「拆探头」和「养白名单」的分岔点在新判例的处理位置：判例记进对读规则里（跨块引用白名单、同义改写对照），探头下次自己翻案；判例只记在台账里，同样的假阳性明天还要再排查一遍。判断探头好坏看两个率：标记率对先验的偏离（灵敏度）、翻案数对标记数的占比（假阳性结构）——今天翻案率 66%，看着高，但标记基数只有 3，统计上不作数；等第 112 天全量后基数上来了，这个率才是调白名单的依据。",
+            "en": "Why does (2) deserve the most space? Because 'tear it out' vs 'feed the whitelist' forks on where the new precedent is filed: filed into the tracer's rules (cross-chunk whitelist, paraphrase table), the probe flips the next one itself; filed only in the ledger, tomorrow's identical false positive needs another human sweep. Judge a probe by two rates: the flag rate's deviation from the prior (sensitivity) and flips over flags (false-positive structure) — today's flip rate is 66%, which looks high, but on a base of 3 flags it is statistically void; only after day 112 scales the base does that rate become the whitelist's tuning signal."
+          }
+        },
+        {
+          "h": {
+            "zh": "延伸：判例库开始生长",
+            "en": "Extension: the precedent library starts to grow"
+          },
+          "p": {
+            "zh": "今天起忠实度链路的第五件「判例库」从零起步：2 条翻案判例入库（同义改写→sourced，附块行号），1 条真病判例入库（生成压缩→排查单三行）。时钟：命中率记第 6 点，忠实度记第 4 点——宣判线分别最早第 106/110 天，都在前方。队列下一件：第 98 天判例库资产化——判例怎么从「一条条记录」长成「一套规则」（翻案判例沉淀成对读白名单，真病判例沉淀成排查单加速项）；第 112 天全量切换时，判例库是「尺随卷同长」的第四块前置件。运行手册更新：对读小节加一行「标记先排查后登记；翻案判例回写对读规则」。探头三问的结论记进台账：新探头活着、瞄准、灵敏——第 96 天开始的「读数消化期」今天走完，部件期正式收尾。",
+            "en": "Today the fidelity chain's fifth piece, the precedent library, starts from zero: 2 flip precedents filed (paraphrase→sourced, with chunk line numbers), 1 real-defect precedent filed (generation compression→the sweep sheet's three lines). Clocks: hit rate books point 6, fidelity point 4 — verdicts no earlier than day 106/110, both ahead. Next in the queue: day 98 turns the precedent library into an asset — how precedents grow from 'a pile of records' into 'a set of rules' (flip precedents settle into the tracer's whitelist, defect precedents into sweep-sheet accelerators); by day 112's full-volume switch it is the fourth prerequisite of 'the scale grows with the volume'. Runbook update: the tracer section gains one line — 'flags sweep first, register second; flip precedents write back into the tracer's rules.' The three-question verdict enters the ledger: the new probe is alive, aimed, sensitive — day 96's 'reading digestion window' closes today, and the parts phase officially ends."
+          },
+          "deep": {
+            "zh": "为什么判例库排全量前而不是全量后？因为全量把标记基数从 3 放大到约 5 条/天（200 卷×2.6%）——基数一大，假阳性量也放大，没有白名单的人工排查会把第 96 天省下的 385 分钟吃回去；判例库必须在基数变大之前长出第一层规则。这也是第 88 天「数据层换件先重标再读数」的同构逻辑：先备好消化新读数的器官，再放大读数的流量。",
+            "en": "Why does the precedent library queue before full volume, not after? Because full volume scales the flag base from 3 to about 5 a day (200 sheets × 2.6%) — a bigger base scales false positives too, and without a whitelist the manual sweeps would eat back the 385 minutes day 96 saved; the library must grow its first layer of rules before the base grows. It is the same structure as day 88's 're-label before readings on a data-layer swap': build the organ that digests the new readings first, then turn up the flow."
+          }
+        }
+      ],
+      "action": {
+        "h": {
+          "zh": "动手（15 分钟）",
+          "en": "Hands-on (15 min)"
+        },
+        "p": {
+          "zh": "给你的新读数排第一次验探头日：① 列新读数的先验——它的长期期望值是多少、从哪个首读推出。（提示：写不出先验的读数没法判断「偏离」，先补基线再谈监控。）② 首读走一遍探头三问——活着（读数全落盘无缺点）、瞄准（量的对象没变）、灵敏（读数能分出真信号和假信号）。（提示：首读就贴顶贴底的探头，先查口径再谈上线。）③ 定观测期边界——写明这段时间读数「只进台账、不参与闸门、不触发动作」，以及转正条件（贴先验满几天）。（提示：没有转正条件的观测期会变成永久试用期。）",
+          "en": "Schedule your new reading's first probe-check day: (1) Write the reading's prior — what is its long-run expectation, and which first read produced it. (Hint: a reading without a prior can't judge 'deviation'; build the baseline before talking monitoring.) (2) Walk the three questions on the first read — alive (every reading landed, no gaps), aimed (the measured object hasn't moved), sensitive (the reading separates real signal from false signal). (Hint: a probe pinned to the ceiling or floor on day one needs its criterion checked before it goes live.) (3) Set the observation window's boundary — state that during this period readings 'only enter the ledger, touch no gate, trigger no action', plus the promotion condition (how many days hugging the prior). (Hint: an observation window without a promotion clause becomes a permanent probation.)"
+        }
+      },
+      "takeaway": {
+        "zh": "验探头日＝账从四行变五行：no-source 率 2.5%（3/40）贴 2.6% 先验，15 分钟排查出 1 条真病、2 条同义改写翻案（白名单第一例）；探头三问对新探头自己也成立——观测期读数只进台账不参与闸门，新分布先看一天再对账。",
+        "en": "Probe-check day＝the ledger grows from four lines to five: the no-source rate 2.5% (3/40) hugs the 2.6% prior; 15 minutes of sweeping finds 1 real defect and flips 2 paraphrase false positives (whitelist case #1). The three detector questions apply to the new probe itself — during observation its readings only enter the ledger, never the gates: a new distribution gets a day of watching before it can reconcile."
+      },
+      "anim": {
+        "tpl": "think",
+        "hook": {
+          "zh": "标记多不是探头坏——是白名单该养了：探头三问对新探头自己也要问一遍。",
+          "en": "Many flags don't mean a broken probe — they mean feed the whitelist: the three detector questions apply to the new probe too."
+        },
+        "coverHook": {
+          "zh": "40 卷首读：3 条标记，2 条翻案",
+          "en": "First read: 3 flags, 2 flipped, rate 2.5%"
+        },
+        "question": {
+          "zh": "新探头第一次日巡：什么算验过、读数什么时候才能判案？",
+          "en": "The new probe's first patrol: what counts as verified, and when may its readings judge?"
+        },
+        "fastTagZh": "只看哨声 · 标记照单全收",
+        "fastTagEn": "whistle-only · accept every flag",
+        "fastTokens": [
+          "今天：五行走完",
+          "→ 新读数直接判案"
+        ],
+        "fastVerdictZh": "✗ 假病混进台账：排查单白走",
+        "fastVerdictEn": "✗ false flags pollute the ledger",
+        "thinkTagZh": "盲区自查 · 先验新探头",
+        "thinkTagEn": "blind-zone audit · test the new probe",
+        "thinkTokens": [
+          {
+            "w": "①命中 0.975 · 6 点"
+          },
+          {
+            "w": "②忠实 39/39 · 4 点"
+          },
+          {
+            "w": "③3 条 no-source 全登记",
+            "bad": true
+          },
+          {
+            "w": "先排查：15 分钟"
+          },
+          {
+            "w": "2 条同义改写 → 翻案"
+          },
+          {
+            "w": "1 条真病入台账"
+          },
+          {
+            "w": "率 2.5% 贴先验"
+          },
+          {
+            "w": "④延迟净 688 在线"
+          },
+          {
+            "w": "五行全带内：探头验过",
+            "ans": true
+          }
+        ],
+        "slowVerdictZh": "✓ 五行全带内：率贴先验",
+        "slowVerdictEn": "✓ five lines in band: rate hugs the prior",
+        "readoutZh": {
+          "fast": {
+            "num": "3 条",
+            "cap": "no-source 标记 · 不直登台账"
+          },
+          "think": {
+            "num": "4/15",
+            "cap": "忠实度时钟 · 宣判最早 110 天"
+          },
+          "aime": {
+            "num": "15 分钟",
+            "cap": "排查 3 条 · 新增现金 0 美元"
+          }
+        },
+        "readoutEn": {
+          "fast": {
+            "num": "3 flags",
+            "cap": "no-source marks · never auto-filed"
+          },
+          "think": {
+            "num": "4/15",
+            "cap": "fidelity clock · verdict ≥ day 110"
+          },
+          "aime": {
+            "num": "15 min",
+            "cap": "sweep 3 flags · $0 new cash"
+          }
+        },
+        "note": {
+          "zh": "示意：第 97 天对读上线后的第一个完整日巡。五行读数：命中率 39/40＝0.975 带内、时钟第 6 点；灰带 1.8% 继续退潮；忠实度 39/39 在带、时钟第 4 点；延迟毛 848、净 688 在线；新一行 no-source 率——40 卷标出 3 条，3/40＝2.5%，贴第 94 天首读推出的 2.6% 先验。排查 15 分钟（3×5）：1 条真病（生成压缩，进台账）、2 条同义改写翻案 sourced（白名单第一例）。探头三问对新探头自己：活着（40 卷 verdict 全落盘）、瞄准（量的就是阅读层）、灵敏（首读分出真病与假阳性）。观测期纪律：no-source 读数只进台账、不参与闸门——判分口径一动，分布先观测一天（第 86 天四扇门量纲纪律）。对读增量 0.012 美元/天为昨天既有项，今天新增现金 0 美元。命中率时钟第 6 点、忠实度第 4 点，宣判最早第 106/110 天。第 98 天判例库资产化：翻案判例沉淀成白名单，真病判例沉淀成排查单加速项。",
+          "en": "Illustrative: day 97's first full patrol since the tracer went live. Five readings: hit rate 39/40＝0.975 in band, clock point 6; gray band 1.8%, still ebbing; fidelity 39/39 in band, clock point 4; latency gross 848, net 688, on the line; and the new line, the no-source rate — 3 flags across 40 sheets, 3/40＝2.5%, hugging the 2.6% prior from day 94's first read. The sweep costs 15 minutes (3×5): 1 real defect (generation compression, into the ledger), 2 paraphrase flips to sourced (whitelist case #1). The three questions about the new probe itself: alive (all 40 sheets of verdicts landed), aimed (it measures the reading layer), sensitive (the first read separated defect from false positive). Observation discipline: no-source readings only enter the ledger, touch no gate — when the grading criterion moves, the distribution watches a day first (day 86's four-door rule). The $0.012/day tracer increment was booked yesterday; new cash today is $0. The hit-rate clock books point 6, fidelity point 4, verdicts no earlier than day 106/110. Day 98 turns the precedent library into an asset: flip precedents settle into the whitelist, defect precedents into sweep-sheet accelerators."
+        },
+        "viz": [
+          {
+            "routes": [
+              {
+                "tag": "标记 1：生成压缩",
+                "cls": "",
+                "verdict": "✓ 真病 · 入台账",
+                "vcls": " materin-learn-viz__route-word--ok"
+              },
+              {
+                "tag": "标记 2：同义改写",
+                "cls": "",
+                "verdict": "✓ 翻案 sourced",
+                "vcls": " materin-learn-viz__route-word--ok"
+              },
+              {
+                "tag": "标记 3：同义改写",
+                "cls": "",
+                "verdict": "✓ 翻案 sourced",
+                "vcls": " materin-learn-viz__route-word--ok"
+              },
+              {
+                "tag": "率 2.5% 贴先验",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "探头灵敏",
+                "vcls": ""
+              }
+            ],
+            "label": "五行账：3 条标记各归其位",
+            "en": "Five lines: 3 flags each filed where they belong"
+          },
+          {
+            "routes": [
+              {
+                "tag": "新读数当天参与闸门",
+                "cls": "",
+                "verdict": "✗ 分布没观测",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "观测一天：只进台账",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "✓ 先验探头",
+                "vcls": " materin-learn-viz__route-word--ok"
+              },
+              {
+                "tag": "率骤增先查流水线",
+                "cls": "",
+                "verdict": "✗ 新变量在前",
+                "vcls": " materin-learn-viz__route-word--bad"
+              }
+            ],
+            "label": "四扇门纪律：先看一天",
+            "en": "Four-door rule: watch a day first"
+          },
+          {
+            "wide": true,
+            "bars": [
+              {
+                "tag": "排查账",
+                "val": 30,
+                "cls": "",
+                "txt": "15 分钟＝3 条×5 分钟"
+              },
+              {
+                "tag": "日巡账",
+                "val": 16,
+                "cls": "",
+                "txt": "8 分钟 · 照旧"
+              },
+              {
+                "tag": "对读增量",
+                "val": 3,
+                "cls": " materin-learn-viz__bar--en",
+                "txt": "0.012 美元/天 · 昨天"
+              },
+              {
+                "tag": "不验的代价",
+                "val": 100,
+                "cls": "",
+                "txt": "假病进台账 · 判例污染"
+              }
+            ],
+            "label": "23 分钟＝8＋15，新增现金 0 美元",
+            "en": "23 minutes＝8＋15, $0 new cash"
+          },
+          {
+            "routes": [
+              {
+                "tag": "no-source＝有病",
+                "cls": "",
+                "verdict": "✗ 对不上≠不存在",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "假阳性多＝拆探头",
+                "cls": "",
+                "verdict": "✗ 白名单该养",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "观测期反正没用",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "✗ 断的是刻度",
+                "vcls": " materin-learn-viz__route-word--bad"
+              }
+            ],
+            "label": "三条直觉，各替一个抢跑辩护",
+            "en": "Three intuitions, each defending a false start"
+          },
+          {
+            "routes": [
+              {
+                "tag": "第 94 天 · 挂尺",
+                "cls": "",
+                "verdict": "首读 38/39",
+                "vcls": ""
+              },
+              {
+                "tag": "第 96 天 · 对读",
+                "cls": "",
+                "verdict": "✓ 0.012 美元/天",
+                "vcls": " materin-learn-viz__route-word--ok"
+              },
+              {
+                "tag": "今天 · 验探头",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "✓ 率贴先验",
+                "vcls": ""
+              },
+              {
+                "tag": "第 98 天 · 判例库",
+                "cls": "",
+                "verdict": "白名单第一例",
+                "vcls": ""
+              },
+              {
+                "tag": "第 112 天 · 全量",
+                "cls": "",
+                "verdict": "尺随卷同长",
+                "vcls": ""
+              }
+            ],
+            "label": "部件期收尾：读数消化期走完",
+            "en": "Parts phase ends: the digestion window closes"
+          }
+        ]
+      }
     }
   ]
 }
