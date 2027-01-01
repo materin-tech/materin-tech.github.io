@@ -25025,6 +25025,334 @@
           }
         ]
       }
+    },
+    {
+      "n": 98,
+      "stage": 4,
+      "week": 14,
+      "tpl": "chain",
+      "date": "2026-12-31",
+      "title": {
+        "zh": "判例库：标记长成规则",
+        "en": "The precedent library: flags grow into rules"
+      },
+      "subtitle": {
+        "zh": "阶段四第十四课。判例库资产化——3 条判例走两条去向：2 条翻案判例回写对读白名单（对读自己翻案），1 条真病判例沉淀成排查单加速项（直奔生成层）；65 分钟一次性投入，全量后省 15 分钟/天、约 4 天回本——判例要在第 112 天基数放大前长出第一层规则。",
+        "en": "Stage four's fourteenth lesson. The precedent library becomes an asset — three precedents, two destinations: 2 flip precedents write back into the tracer's whitelist (the tracer flips the next one itself), 1 real-defect precedent settles into the sweep sheet as an accelerator (straight to the generation layer); 65 minutes one-off buys 15 minutes a day after full volume, payback about 4 days — the library must grow its first layer of rules before day 112 scales the base."
+      },
+      "sections": [
+        {
+          "h": {
+            "zh": "机制：判例走两条去向",
+            "en": "Mechanism: precedents take two destinations"
+          },
+          "p": {
+            "zh": "今天不日巡——判例库资产化：把第 97 天的 3 条判例从「台账记录」搬进「规则」。资产化的判据只有一条：这条判例下次由谁执行——机器自己执行才叫规则，等人翻记录只是存档。翻案判例走对读白名单：①同义改写对照——「无需手续」对「需事前审批」这一型登记进对读提示的白名单段（约 +60 token/卷，增量约 0.003 美元/天），对读下次自己判 sourced；②跨块引用——答案跨块拼行的型登记块间距规则，对读按块邻近自己接回。真病判例走排查单加速项：生成压缩型在排查单第一行加「答案压短且语义收窄 → 直查生成层」，重排层和块层免读，三行变一行。写不进任何机器可执行位置的判例留在台账攒样本——它不是资产，是日记。",
+            "en": "No patrol today — the precedent library becomes an asset: day 97's three precedents move from 'ledger records' into 'rules'. The criterion for assetizing is one line: who executes this precedent next time — if the machine runs it, it is a rule; if a human must re-read the record, it is an archive. Flip precedents go to the tracer's whitelist: (1) the paraphrase table — the 'no formalities needed' vs 'needs prior approval' pattern enters the whitelist paragraph of the tracing prompt (about +60 tokens a sheet, ~$0.003/day), and the tracer judges sourced by itself next time; (2) cross-chunk citation — the answer-spans-two-chunks pattern registers a chunk-proximity rule the tracer applies on its own. The real-defect precedent goes to the sweep sheet as an accelerator: the generation-compression pattern adds one line at the top — 'answer shortened and narrowed → go straight to the generation layer' — the rerank and chunk layers skip their reads, three lines become one. Precedents that fit no machine-executable slot stay in the ledger to gather samples — those are not assets, they are a diary."
+          },
+          "deep": {
+            "zh": "为什么判据是「下次由谁执行」？因为台账里的记录和规则库里的规则，字面可能一字不差，差别只在执行者：记录等人读，规则被机器读。第 96 天对读搭判分的便车——同一个道理反过来用：对读的提示就是机器可执行的位置，判例回写进提示段，等于把人从循环里换出来。登记位置也跟着定：能写进对读提示段的进白名单，能写进排查单判据行的进加速项，两处都写不进的留在台账——位置不是修辞，是执行者。",
+            "en": "Why is 'who executes it next' the criterion? A ledger record and a library rule can be word-for-word identical; the difference is only the executor: records wait for a reader, rules get read by the machine. Day 96 hitched the tracer to the grading call — the same logic run in reverse: the tracing prompt is a machine-executable slot, and writing a precedent back into that prompt paragraph swaps the human out of the loop. The filing location follows: whatever fits the tracing prompt's whitelist paragraph goes there, whatever fits a sweep-sheet criterion line goes there, and what fits neither stays in the ledger — the slot is not rhetoric, it is the executor."
+          }
+        },
+        {
+          "h": {
+            "zh": "为什么：赶在基数放大之前",
+            "en": "Design: ahead of the base getting bigger"
+          },
+          "p": {
+            "zh": "为什么今天做资产化，不等攒更多判例？第 97 天算过：全量把标记基数从 3 条/天放大到约 5 条/天（200 卷×2.6%＝5.2），排查是 5×5＝25 分钟/天——人工对读省下的时间会被排查吃回去。白名单拦的是假阳性里可判定的型：今天 3 条里 2 条翻案（同义改写、跨块引用），全量后这两型按同结构出现——约 3.5 条假阳性由规则自动翻案（0 分钟），剩下约 2 条真病走排查 10 分钟，排查从 25 分钟/天回落到 10 分钟/天。第 88 天「数据层换件先重标再读数」的同构：先备好消化读数的器官，再放大流量——判例库必须在基数变大之前长出第一层规则，否则全量第一天人工排查就超预算。",
+            "en": "Why assetize today instead of accumulating more precedents first? Day 97 did the arithmetic: full volume scales the flag base from 3 a day to about 5 (200 sheets×2.6%＝5.2), and sweeping costs 5×5＝25 minutes a day — the time the human tracer saved gets eaten back by sweeps. The whitelist catches the decidable types among false positives: today 2 of 3 flags flipped (paraphrase, cross-chunk), and after full volume those types appear in the same structure — about 3.5 false positives get flipped by rules automatically (0 minutes), the remaining ~2 real defects take 10 minutes of sweeping, and the sweep falls from 25 minutes a day back to 10. It is day 88's 're-label before readings on a data-layer swap' in the same shape: build the organ that digests the readings first, then turn up the flow — the library must grow its first layer of rules before the base grows, or the very first full-volume day blows the sweep budget."
+          },
+          "deep": {
+            "zh": "为什么只收「可判定」的假阳性？白名单不是把「翻案」全自动化，是把「有明确形态的翻案」自动化——同义改写有词面对照可查，跨块引用有块间距可查，都能写成机器判据；「判分模型那天状态差」没有形态，写不成规则。资产化的准入门槛因此是双重的：重复出现（形态稳定）＋可写成判据（机器可判）——缺一条，先留在台账攒样本。这个门槛同时是护栏：每条白名单规则都是对读提示里的新变量（第 86 天四扇门纪律），囤积规则等于放大判分口径漂移的面。",
+            "en": "Why admit only 'decidable' false positives? The whitelist does not automate all flips, only flips with a clear shape — paraphrase has a word-level table to check, cross-chunk has chunk proximity to check, both writable as machine criteria; 'the grading model was off that day' has no shape and cannot become a rule. The admission gate is therefore double: recurring (the shape is stable) and decidable (writable as a criterion) — miss one and the precedent stays in the ledger gathering samples. The gate is also a guardrail: every whitelist rule is a new variable inside the tracing prompt (day 86's four-door discipline), and hoarding rules widens the grading criterion's drift surface."
+          }
+        },
+        {
+          "h": {
+            "zh": "算一笔账：65 分钟买 10 分钟/天",
+            "en": "The math: 65 minutes buy 10 a day"
+          },
+          "p": {
+            "zh": "先列分项再写总数。投入账（一次性）：写同义改写对照 30 分钟（含 3 组真实改写对）；写跨块引用规则 20 分钟；排查单加加速项 15 分钟——合计 65 分钟。运行账（每天）：对读 +60 token/卷，增量约 0.003 美元/天，可忽略；排查 25→10 分钟/天，省 15 分钟/天。回本：65÷15≈4.3 天，离第 112 天全量还有 14 天，余量三倍。产出口径：判例库资产从 0 条规则到 3 条（白名单 2＋加速项 1），台账存档 3 条不变。核对：65＝30＋20＋15；25＝5×5；10＝2×5；4.3≈65÷15。",
+            "en": "Itemize first, then total. Investment (one-off): the paraphrase table 30 minutes (including 3 real paraphrase pairs); the cross-chunk rule 20 minutes; the sweep-sheet accelerator 15 minutes — 65 total. Operations (per day): the tracer gains +60 tokens a sheet, about $0.003/day, negligible; sweeping falls 25→10 minutes a day, saving 15. Payback: 65÷15≈4.3 days, with 14 days until day 112's full volume — three times the margin. Output: the library goes from 0 rules to 3 (whitelist 2＋accelerator 1), while the ledger's 3 archived records stay. Check: 65＝30＋20＋15; 25＝5×5; 10＝2×5; 4.3≈65÷15."
+          },
+          "deep": {
+            "zh": "为什么这笔账里最值钱的不是省下的 15 分钟？因为加速项同时改变排查的路径——下次同型真病直接落到生成层，跳过重排和块的两层误检：排查单的误检次数下降，置信度上升，这正是第 70 天「复盘的复利」在忠实度链路上的复现——资产的定义就是「下次更快」：账上算的是分钟，账外攒的是排查单越用越准的复利。",
+            "en": "Why is the saved 15 minutes not the most valuable line? Because the accelerator also changes the sweep's path — the next real defect of the same pattern lands directly on the generation layer, skipping the rerank and chunk layers' mischecks: fewer mischecks per sweep, higher confidence, which is day 70's 'compounding retrospectives' recurring on the fidelity chain — an asset is by definition 'faster next time': the ledger counts minutes, off the books the sweep sheet compounds toward more accurate."
+          }
+        },
+        {
+          "h": {
+            "zh": "误区：白名单越长越好",
+            "en": "Misconception: a longer whitelist is better"
+          },
+          "p": {
+            "zh": "三个打破直觉的点。①「规则越多越省人工」：反了——白名单每一行都是对读提示里的新变量，行数越多，判分口径漂移的面越大（第 86 天四扇门纪律）；准入门槛是「重复出现＋可写成判据」，攒一条进一条不叫资产化叫囤积。②「翻案率高说明白名单可以放宽」：66% 的翻案率建立在 3 条基数上，统计上不作数（第 97 天说过）；放宽的依据是全量后翻案结构稳定，不是首读一天的印象。③「加速项是排查单的提效，随便加」：加速项是「跳过检查」的授权——加错一条（把重排层病标成生成层病），排查直奔错误层，10 分钟变 40 分钟；加速项和白名单一样要走「判例回写」，不是拍脑袋的快捷方式。",
+            "en": "Three counter-intuitive points. (1) 'More rules save more labor': backwards — every whitelist line is a new variable in the tracing prompt; the more lines, the wider the grading criterion's drift surface (day 86's four-door discipline). The gate is 'recurring＋decidable'; admit-everything is hoarding, not assetizing. (2) 'A high flip rate means loosen the whitelist': the 66% flip rate sits on a base of 3 flags, statistically void (day 97 said so); loosening needs the post-full-volume flip structure, not a first-read impression. (3) 'The accelerator is a sweep-sheet shortcut, add freely': an accelerator is authorization to skip checks — one wrong entry (a rerank-layer disease labeled generation-layer) sends the sweep straight to the wrong layer, 10 minutes become 40; accelerators, like whitelist rules, must come from filed precedents, not hunches."
+          },
+          "deep": {
+            "zh": "为什么②最危险？因为它带着正确的直觉（白名单该养）走向错误的动作（凭单日印象放宽）。正确的节奏是「等基数」：第 112 天全量后标记升到 5 条/天，两周就是 70 条样本，翻案结构才可判——第 23 天刷榜的教训在这里同构：任何率在小基数上都会说谎，监控读数要攒点，白名单要攒判例。①的根源同一条：规则条数不是收益是敞口——第 54 天「闸的失灵」说过没有度量的闸会静默烂掉，白名单同样需要计数器（自动翻案率、误翻率），没有读数的规则库就是不受监控的闸。",
+            "en": "Why is (2) the most dangerous? It walks a correct intuition (feed the whitelist) into a wrong move (loosen on a one-day impression). The right rhythm is 'wait for the base': after day 112 flags rise to 5 a day, two weeks is 70 samples, and only then is the flip structure judgeable — day 23's leaderboard lesson in the same shape: any rate lies on a small base; monitoring accumulates points, whitelists accumulate precedents. (1) shares the root: rule count is not yield but exposure — day 54 said a gate without measurement rots silently, and a whitelist needs counters too (auto-flip rate, wrong-flip rate); a rule library with no readings is an unmonitored gate."
+          }
+        },
+        {
+          "h": {
+            "zh": "延伸：全量卷与尺随卷同长",
+            "en": "Extension: full volume and the scale that grows with it"
+          },
+          "p": {
+            "zh": "判例库现在是忠实度链路的第五件部件：白名单 2 条规则、排查单加速项 1 条、台账判例 3 条存档。队列下一件：第 99 天全量前最后一次压力核对——判分与对读在全量流量下的 token 预算与延迟复核（对读全量日约 0.1 美元/天，240 token/卷×200 卷，仍在闸内）；第 112 天全量切换时，判例库是「尺随卷同长」的第四块前置件——考卷长到 200 卷，判分细则、对读白名单、排查单加速项都要跟着考卷长。运行手册更新：对读小节再添一行「白名单只收可判定翻案，加速项只收有判据的真病」。时钟不动：命中率第 6 点、忠实度第 4 点，宣判最早第 106/110 天。",
+            "en": "The precedent library is now the fidelity chain's fifth part: 2 whitelist rules, 1 sweep-sheet accelerator, 3 archived ledger records. Next in the queue: day 99's last stress check before full volume — token budget and latency for grading and tracing at full flow (tracing at full volume is about $0.1/day, 240 tokens×200 sheets, still inside the gate); at day 112's full-volume switch, the library is the fourth prerequisite of 'the scale grows with the volume' — as the exam grows to 200 sheets, the grading criteria, the tracer's whitelist, and the sweep-sheet accelerators all grow with it. Runbook update: the tracer section gains one more line — 'the whitelist admits only decidable flips; the accelerator admits only criterial defects.' Clocks unmoved: hit rate point 6, fidelity point 4, verdicts no earlier than day 106/110."
+          },
+          "deep": {
+            "zh": "为什么部件期在第 97 天「收尾」之后还有第 98 天这一课？第 97 天收尾的是「读数消化期」（探头验过、读数进账），第 98 天处理的是读数的产物（判例）——部件期的完整顺序是「先让读数可信，再让读数的产物变成资产」：没有第 97 天的验探头，今天的翻案判例可能全是噪声；没有今天的资产化，第 112 天的全量只是把排查工作量放大 5 倍。两课合起来，才是「尺随卷同长」的完整前置。",
+            "en": "Why does the parts phase have this lesson after day 97 'closed' it? Day 97 closed the reading-digestion window (probe verified, readings booked); day 98 handles the readings' product (precedents) — the phase's full order is 'make the readings trustworthy first, then make their product an asset': without day 97's probe check, today's flip precedents could be pure noise; without today's assetizing, day 112's full volume just multiplies the sweep workload by five. The two lessons together are the complete prerequisite of 'the scale grows with the volume'."
+          }
+        }
+      ],
+      "action": {
+        "h": {
+          "zh": "动手（15 分钟）",
+          "en": "Hands-on (15 min)"
+        },
+        "p": {
+          "zh": "给你台账里的判例做一次资产化分流：① 逐条问「下次由谁执行」——机器可执行的登记规则候选，写不出执行位置的留在台账。（提示：写不出「哪个调用读它」的规则，只是日记的另一个名字。）② 规则候选过双门槛——重复出现吗？形态能写成判据吗？（提示：只出现一次的先攒样本；「模型状态差」没有词面可查，写不成判据。）③ 算回本窗口——写规则的分钟数 ÷ 每天省下的分钟数。（提示：窗口比截止日期长，就先做拦截率最高的那条；放量在即的，优先保最大的基数。）",
+          "en": "Run one assetizing pass over your ledger's precedents: (1) Ask each one 'who executes it next time' — machine-executable ones become rule candidates; those with no executable slot stay in the ledger. (Hint: a rule that can't name 'which call reads it' is just a diary entry with a better name.) (2) Put candidates through the double gate — does the pattern recur? Is the shape writable as a criterion? (Hint: one-off shapes gather samples first; 'the model was off that day' has no word-level trace and can't become a criterion.) (3) Compute your payback window — minutes to write the rule ÷ minutes saved per day. (Hint: if the window is longer than your deadline, start with the highest-interception rule; if a volume ramp is imminent, protect the biggest base first.)"
+        }
+      },
+      "takeaway": {
+        "zh": "判例库资产化＝判例走两条去向：2 条翻案判例回写对读白名单、1 条真病判例沉淀成排查单加速项；准入双门槛「重复出现＋可写成判据」。65 分钟一次性投入，全量后省 15 分钟/天、约 4 天回本——判例必须在第 112 天基数放大前长出第一层规则。",
+        "en": "Assetizing＝two destinations: 2 flip precedents write back into the tracer's whitelist, 1 real-defect precedent settles into the sweep sheet as an accelerator; the double gate is 'recurring＋decidable'. 65 minutes one-off saves 15 minutes a day at full volume, payback about 4 days — precedents must grow their first layer of rules before day 112 scales the base."
+      },
+      "anim": {
+        "tpl": "chain",
+        "hook": {
+          "zh": "判例不是存档是资产——「下次由谁执行」决定它进白名单、排查单，还是留台账。",
+          "en": "A precedent is an asset, not an archive — 'who executes it next' decides: whitelist, sweep sheet, or ledger."
+        },
+        "coverHook": {
+          "zh": "65 分钟买回每天 15 分钟",
+          "en": "65 minutes buy back 15 a day"
+        },
+        "question": {
+          "zh": "3 条判例，下次由谁执行？",
+          "en": "3 precedents — who executes each next time?"
+        },
+        "steps": [
+          {
+            "k": "doc",
+            "tagZh": "翻案判例 · 白名单",
+            "tagEn": "Flips · whitelist",
+            "capZh": "机器判：对读自己翻案",
+            "capEn": "machine-judged: the tracer flips it",
+            "inZh": "2 条翻案记录",
+            "inEn": "2 flip records",
+            "outZh": "白名单 2 条规则",
+            "outEn": "2 whitelist rules",
+            "tok": "50 分钟"
+          },
+          {
+            "k": "defect",
+            "tagZh": "真病判例 · 加速项",
+            "tagEn": "Defect · accelerator",
+            "capZh": "人判：排查直奔生成层",
+            "capEn": "human-run: sweep hits generation layer",
+            "inZh": "1 条压缩病记录",
+            "inEn": "1 compression record",
+            "outZh": "排查单加速项 1 条",
+            "outEn": "1 sweep accelerator",
+            "tok": "15 分钟"
+          },
+          {
+            "k": "residue",
+            "tagZh": "无形态判例 · 台账",
+            "tagEn": "Shapeless · ledger",
+            "capZh": "攒样本：等重复出现",
+            "capEn": "gathering samples: wait for recurrence",
+            "inZh": "写不出判据的",
+            "inEn": "no criterion writable",
+            "outZh": "台账存档 · 不进规则",
+            "outEn": "ledger only · never a rule",
+            "tok": "0 分钟"
+          }
+        ],
+        "retry": {
+          "failZh": "✗ 凭单日印象放宽——基数不作数",
+          "failEn": "✗ loosened on a one-day impression — base void",
+          "okZh": "✓ 双门槛过：重复出现＋可写成判据",
+          "okEn": "✓ double gate passed: recurring＋decidable"
+        },
+        "mergeZh": "3 条规则入库 · 65 分钟一次性 · 省 15 分钟/天，约 4 天回本",
+        "mergeEn": "3 rules filed · 65 min one-off · 15 min/day saved, payback ≈ 4 days",
+        "readoutZh": [
+          {
+            "num": "3 条",
+            "cap": "规则入库：白名单 2＋加速项 1"
+          },
+          {
+            "num": "65 分钟",
+            "cap": "一次性投入 · 6.5→4 天回本"
+          },
+          {
+            "num": "15 分钟/天",
+            "cap": "全量后排查省下 · 25→10"
+          }
+        ],
+        "readoutEn": [
+          {
+            "num": "3 rules",
+            "cap": "filed: whitelist 2＋accelerator 1"
+          },
+          {
+            "num": "65 min",
+            "cap": "one-off · payback ≈ 4 days"
+          },
+          {
+            "num": "15 min/day",
+            "cap": "sweep saved at full volume · 25→10"
+          }
+        ],
+        "note": {
+          "zh": "示意：第 98 天判例库资产化。第 97 天的 3 条判例走两条去向：2 条翻案判例（同义改写、跨块引用）回写对读白名单——同义改写对照 +60 token/卷（对读增量 0.012→0.015 美元/天），对读下次自己判 sourced；跨块引用登记块间距规则。1 条真病判例（生成压缩）沉淀成排查单加速项——「答案压短且语义收窄→直查生成层」，重排层与块层免读。写不进机器可执行位置的判例留台账攒样本。投入：30＋20＋15＝65 分钟一次性；运行：全量后排查 25→10 分钟/天，省 15 分钟/天，65÷15≈4.3 天回本，距第 112 天全量还有 14 天。准入双门槛：重复出现＋可写成判据——「模型状态差」没有词面可查，写不成规则；放宽白名单要等全量后的翻案结构，不是单日印象（基数 3 不作数）。时钟不动：命中率第 6 点、忠实度第 4 点，宣判最早第 106/110 天。第 99 天全量前压力核对；第 112 天全量切换时判例库是「尺随卷同长」的第四块前置件。",
+          "en": "Illustrative: day 98 assetizes the precedent library. Day 97's three precedents take two destinations: 2 flip precedents (paraphrase, cross-chunk) write back into the tracer's whitelist — the paraphrase table adds +60 tokens a sheet (tracer increment $0.012→$0.015/day) and the tracer judges sourced by itself next time; cross-chunk registers a chunk-proximity rule. 1 real-defect precedent (generation compression) settles into the sweep sheet as an accelerator — 'answer shortened and narrowed → straight to the generation layer', rerank and chunk layers skip their reads. Precedents with no machine-executable slot stay in the ledger gathering samples. Investment: 30＋20＋15＝65 minutes one-off; operations: sweeping falls 25→10 minutes a day at full volume, saving 15, payback 65÷15≈4.3 days with 14 days until day 112. Admission gate: recurring＋decidable — 'the model was off that day' has no word-level trace; loosening waits for the post-full-volume flip structure, not a one-day impression (a base of 3 is void). Clocks unmoved: hit rate point 6, fidelity point 4, verdicts no earlier than day 106/110. Day 99 is the pre-full-volume stress check; at day 112 the library is the fourth prerequisite of 'the scale grows with the volume'."
+        },
+        "viz": [
+          {
+            "routes": [
+              {
+                "tag": "翻案判例→白名单",
+                "cls": "",
+                "verdict": "对读自己翻案",
+                "vcls": ""
+              },
+              {
+                "tag": "真病判例→加速项",
+                "cls": "",
+                "verdict": "排查直奔生成层",
+                "vcls": ""
+              },
+              {
+                "tag": "由谁执行定去向",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "机器读才叫规则",
+                "vcls": ""
+              }
+            ],
+            "label": "判例两条去向：白名单与加速项",
+            "en": "Two destinations: whitelist and accelerator"
+          },
+          {
+            "routes": [
+              {
+                "tag": "无白名单全量",
+                "cls": "",
+                "verdict": "✗ 25 分钟/天",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "白名单拦可判定型",
+                "cls": "",
+                "verdict": "✓ 回落 10 分钟",
+                "vcls": " materin-learn-viz__route-word--ok"
+              },
+              {
+                "tag": "先备器官再放大",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "D88 同构",
+                "vcls": ""
+              }
+            ],
+            "label": "判例库排在基数放大之前",
+            "en": "Precedents scale before the base does"
+          },
+          {
+            "bars": [
+              {
+                "tag": "写规则",
+                "val": 65,
+                "cls": "",
+                "txt": "一次性 · 30＋20＋15 分钟"
+              },
+              {
+                "tag": "每天省",
+                "val": 15,
+                "cls": "",
+                "txt": "排查 25→10 分钟/天"
+              },
+              {
+                "tag": "回本窗口",
+                "val": 4.3,
+                "cls": " materin-learn-viz__bar--en",
+                "txt": "约 4 天 · 全量前 14 天"
+              }
+            ],
+            "label": "65 分钟÷15 分钟/天≈4 天回本",
+            "en": "65 min ÷ 15 min/day ≈ 4-day payback"
+          },
+          {
+            "routes": [
+              {
+                "tag": "规则越多越省人工",
+                "cls": "",
+                "verdict": "✗ 口径漂移面大",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "翻案率高就放宽",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "✗ 3 条不作数",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "加速项随便加",
+                "cls": "",
+                "verdict": "✗ 跳错层最贵",
+                "vcls": " materin-learn-viz__route-word--bad"
+              }
+            ],
+            "label": "三条直觉，各错在哪个门槛",
+            "en": "Three intuitions, three wrong gates"
+          },
+          {
+            "routes": [
+              {
+                "tag": "第 94 天 · 挂尺",
+                "cls": "",
+                "verdict": "首读 38/39",
+                "vcls": ""
+              },
+              {
+                "tag": "第 96–97 天 · 对读",
+                "cls": "",
+                "verdict": "✓ 0.012 美元/天",
+                "vcls": " materin-learn-viz__route-word--ok"
+              },
+              {
+                "tag": "今天 · 判例库",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "3 条规则入库",
+                "vcls": ""
+              },
+              {
+                "tag": "第 99 天 · 压力核对",
+                "cls": "",
+                "verdict": "全量前最后一闸",
+                "vcls": ""
+              },
+              {
+                "tag": "第 112 天 · 全量",
+                "cls": "",
+                "verdict": "尺随卷同长",
+                "vcls": ""
+              }
+            ],
+            "label": "部件期外传：读数的产物也成部件",
+            "en": "Epilogue: the readings' product becomes a part too"
+          }
+        ]
+      }
     }
   ]
 }
