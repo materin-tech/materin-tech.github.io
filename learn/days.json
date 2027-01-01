@@ -25353,6 +25353,345 @@
           }
         ]
       }
+    },
+    {
+      "n": 99,
+      "stage": 4,
+      "week": 14,
+      "tpl": "bench",
+      "date": "2027-01-01",
+      "title": {
+        "zh": "压力核对日：空转验闸线",
+        "en": "The stress check: idle-run the gates"
+      },
+      "subtitle": {
+        "zh": "阶段四第十五课。全量前最后一次压力核对：账不动、闸动——现金闸线按公式直接×5（0.86→4.3 美元/天），延迟台账原样复挂（848/688 毫秒，流量只改条数不改路径），命中率带宽按 1/√n 从 ±0.18 收到 ±0.08；空转 90 分钟、0 美元抓出「写死的老账」，第 112 天只切开关。",
+        "en": "Stage four's fifteenth lesson. The last stress check before full volume: the books don't move, the gates do — the cash gate re-hung by formula straight ×5 ($0.86→4.30/day), the latency ledger re-hung as-is (848/688 ms; volume changes the count, not the path), the hit-rate band narrowed by 1/√n from ±0.18 to ±0.08; 90 idle minutes, $0, to catch the 'hardcoded old books' — day 112 only flips the switch."
+      },
+      "sections": [
+        {
+          "h": {
+            "zh": "机制：账不动闸动",
+            "en": "Mechanism: books unchanged, gates re-hung"
+          },
+          "p": {
+            "zh": "今天不跑题——全量前最后一次压力核对，方法只有一条：账不动、闸动。卷没变快、检索没换刀、判分没换尺，四本台账的读数全部原样；变的是闸线的挂法——流量×5 后每本账按自己的公式重新过一遍。①现金闸：全量日账＝判分 0.48×5＝2.4＋灰带 0.36×5＝1.8＋对读 240 token×200 卷≈0.1——合计 4.3 美元/天，线性账没有意外，闸线 0.86×5＝4.3 直接重挂。②延迟台账：单问毛 848＝380＋5＋12＋1＋450，全链路只跟单卷走，200 卷只是同一道题做 200 遍——848/688 原样复挂，一格不用改。③命中率闸：带宽 ∝1/√n，n 从 40 到 200，±0.18 收到 ±0.08——不是闸变松，是刻度变细。核对完成的标准：三本账的重挂数字各写一行，且没有一条要等流量才能算。",
+            "en": "No questions today — the last stress check before full volume, with one method: the books don't move, the gates do. The sheets aren't faster, the retriever isn't swapped, the grader isn't changed — all four ledgers' readings stay as they are; what changes is how the gates hang — after flow ×5, each ledger passes through its own formula once. (1) Cash gate: a full-volume day ＝ grading 0.48×5＝2.4＋gray-band 0.36×5＝1.8＋tracing 240 tokens×200 sheets ≈0.1 — $4.30/day total, no surprises in a linear ledger, the gate re-hung straight at 0.86×5＝4.3. (2) Latency ledger: a single query's gross 848＝380＋5＋12＋1＋450; the whole chain follows the single sheet, and 200 sheets are just the same question done 200 times — 848/688 re-hung as-is, not one cell changes. (3) Hit-rate gate: the band ∝1/√n; n goes from 40 to 200, so ±0.18 narrows to ±0.08 — the gate isn't looser, the scale is finer. The check is done when each ledger has its re-hung number on one line and none of them needs the flow to arrive first."
+          },
+          "deep": {
+            "zh": "为什么核对的对象是闸线而不是流水线？因为压力核对的假设是「全量只是同一件事重复五遍」——单卷的路径、延迟、token 全部不变，会变的只有读数的统计形状：现金是累加（线性），延迟是均值（不变），命中率是比例（方差收窄）。流水线若有任何一处随流量改变（排队、并发、缓存失效），它就不属于「重复五遍」的假设，要单独排查——这正是空转日要抓的漏网项。",
+            "en": "Why check the gates and not the pipeline? Because the stress check's premise is 'full volume is just the same thing repeated five times' — the single sheet's path, latency, and tokens all stay; only the readings' statistical shape changes: cash accumulates (linear), latency averages (unchanged), hit rate is a proportion (variance narrows). Any pipeline spot that changes with flow — queuing, concurrency, cache misses — falls outside the 'repeated five times' premise and needs its own sweep; that is exactly the escapee the idle day hunts."
+          }
+        },
+        {
+          "h": {
+            "zh": "为什么：空转一天验三本",
+            "en": "Design: one idle day to verify three books"
+          },
+          "p": {
+            "zh": "为什么不直接在第 112 天切流量？因为三本账里有两条会「静默变脸」。延迟账最阴险：单问 848 毫秒不变，但日巡脚本若写死「每天 40 问」，全量第一天它只核对 40 卷——漏 160 卷，读数还是绿的，账却是错的；今天空转一天把脚本按 200 卷空跑一遍（0 题判分、只验覆盖），0 美元抓出这类「写死的老账」。命中率闸更值得提前挂：±0.08 的新带宽比 ±0.18 紧一倍多，若等全量当天现挂，判据问句、预案、排查单都要临场改——第 86 天「判据预写、数值算出」的纪律在流量闸上同样成立。空转一天的产出是三行重挂数字＋零份改动单：任何一行对不上公式，暴露在 112 天前都是 0 美元，暴露在 112 天后都是事故。",
+            "en": "Why not just switch the flow on day 112? Because two of the three books change faces silently. The latency ledger is the sneakiest: the single query stays 848 ms, but if the daily script hardcodes '40 questions a day', on day one of full volume it checks only 40 sheets — missing 160; the reading stays green and the book is wrong. Today's idle run executes the script against 200 sheets (0 questions graded, coverage only) and catches such 'hardcoded old books' for $0. The hit-rate gate is even more worth hanging early: the new ±0.08 band is over twice as tight as ±0.18; hung on the spot on day 112, the criteria sentence, the contingency plan, and the sweep sheet would all need live edits — day 86's 'criteria pre-written, numbers computed' applies to flow gates too. The idle day's output is three re-hung numbers and zero change orders: any line that disagrees with its formula costs $0 to expose before day 112 and an incident after."
+          },
+          "deep": {
+            "zh": "为什么「空转」也值一天？因为这是第 88 天「数据层换件先重标再读数」的同构：新刻度要先被验证，读数才能入账——空转验证的是「账的量纲」，重标验证的是「尺的刻度」，两者共用同一条纪律：换测量环境的那一天不产出业务读数，只产出「测量系统本身正常」的读数。容量事故最贵的形态不是超支，是「第一天全部读数失真、两周后才发现」——空转日就是用一天买掉这个形态。",
+            "en": "Why does even idling deserve a day? It is day 88's 're-label before readings on a data-layer swap' in the same shape: a new scale must be verified before its readings book — idling verifies the books' dimensions, re-labeling verifies the ruler's scale, and both share one discipline: on the day the measuring environment changes, no business readings are produced, only readings that say 'the measuring system itself is healthy'. The most expensive form of a capacity incident is not overspend but 'every reading distorted on day one, discovered two weeks later' — the idle day buys that form away for one day."
+          }
+        },
+        {
+          "h": {
+            "zh": "算一笔账：4.3 美元贴线",
+            "en": "The math: $4.30 hangs at the line"
+          },
+          "p": {
+            "zh": "先列分项再写总数。全量日现金账：判分 0.48×5＝2.4；灰带判分 0.36×5＝1.8；对读 240 token×200 卷≈0.1（第 98 天后口径 210＋60）；合计 4.3 美元/天，闸线 0.86×5＝4.3 原样重挂——若对读不是便车（单开 0.48 量级）这一项就是 2.4，全量账 6.6 美元、贴闸线的预算一分不剩。月账：4.3×22＝94.6 美元。带宽账：40 卷 ±0.18 → 200 卷 ±0.08，收窄 1−1/√5≈55%。工时账：三本账重挂各一行 30 分钟＋脚本空跑核对 40 分钟＋排查单预案重签 20 分钟＝90 分钟，新增现金 0 美元。核对：2.4＝0.48×5；1.8＝0.36×5；0.1≈240×200×0.000002 的对读混合价；4.3＝2.4＋1.8＋0.1；±0.08≈±0.18÷√5。",
+            "en": "Itemize first, then total. Full-volume-day cash: grading 0.48×5＝2.4; gray-band grading 0.36×5＝1.8; tracing 240 tokens×200 sheets ≈0.1 (the post-day-98口径 210＋60); total $4.30/day, the gate re-hung as-is at 0.86×5＝4.3 — if tracing weren't a hitchhiker (standalone at the 0.48 scale) this line alone would be 2.4, the full-volume bill $6.60, and the gate's headroom gone to the last cent. Month: 4.3×22＝$94.60. Band: 40 sheets ±0.18 → 200 sheets ±0.08, a 1−1/√5≈55% narrowing. Labor: one re-hung line per ledger, 30 min＋idle script coverage 40 min＋sweep-sheet and plan re-signing 20 min＝90 minutes, $0 new cash. Check: 2.4＝0.48×5; 1.8＝0.36×5; 0.1≈240×200×0.000002 at the tracing's blended price; 4.3＝2.4＋1.8＋0.1; ±0.08≈±0.18÷√5."
+          },
+          "deep": {
+            "zh": "为什么「贴线」不是风险而是刻度变细的证据？线性账 ×5 后离闸线的距离不变（都是满额），真正变的是命中率的带宽——±0.08 意味着约 2 个卷的波动就出界，而旧带宽下要 9% 才出界：闸从「粗网」换成「细网」，同样的抖动更容易被看见。这不是闸变严，是流量给了你更细的刻度——第 86 天说「闸线数值是数据算出来的」，现在数据变厚，闸线自然变细，判据问句一个字不动。",
+            "en": "Why is 'hanging at the line' a risk and evidence at once — evidence, actually? After the linear ×5 the distance to the gate is unchanged (both are full), what really changes is the hit-rate band — ±0.08 means a wobble of about 2 sheets crosses the line, where the old band needed 9%: the gate swaps its coarse mesh for a fine one, and the same jitter is easier to see. The gate didn't get stricter; the flow gave you a finer scale — day 86 said gate numbers are computed from data; now the data thickens, the band narrows on its own, and the criteria sentence doesn't move a character."
+          }
+        },
+        {
+          "h": {
+            "zh": "误区：全量就是流量×5",
+            "en": "Misconception: full volume is just ×5"
+          },
+          "p": {
+            "zh": "三个打破直觉的点。①「全量只是把 40 改成 200」：改卷数是最小的一步——带宽重挂（±0.18→±0.08）、判例库消化 5 条/天的标记（第 98 天）、排查回落 25→10 分钟（第 98 天账），三件不备，流量×5 就是事故×5。②「延迟账要重新压测」：单问路径一条没改，848 毫秒重新压测只会测出同样的数——要核对的是日巡脚本对 200 卷的覆盖（写死 40 问是最常见的静默变脸），不是流水线的速度。③「带宽收窄是好消息，预案可以放宽」：反了——带宽减半，同样 2% 的波动从「带内噪声」变成「出界信号」，排查单的调用频率会上升；预案要写清「细网期的第一响先查量纲再查病」（第 86 天语法），不是宣布系统变坏了。",
+            "en": "Three counter-intuitive points. (1) 'Full volume is just changing 40 to 200': changing the count is the smallest step — the band re-hung (±0.18→±0.08), the precedent library digesting 5 flags a day (day 98), sweeps falling back 25→10 minutes (day 98's math); miss any of the three and flow ×5 is incidents ×5. (2) 'The latency ledger needs a fresh load test': not one step of the single-query path changed; re-testing would measure the same 848 — what needs checking is the daily script's coverage of 200 sheets (hardcoding 40 is the commonest silent face-change), not the pipeline's speed. (3) 'A narrower band is good news, loosen the contingency plan': backwards — the band halved, so the same 2% wobble turns from 'in-band noise' into an 'out-of-band signal', and the sweep sheet gets called more often; the plan must say 'in the fine-mesh period, check the dimension first and the disease second' (day 86's grammar), not declare the system broken."
+          },
+          "deep": {
+            "zh": "为什么②最反直觉？因为「压力测试」的直觉是「高负载下测性能」——但这条流水线的性能与并发无关（单问路径串行、无共享状态），负载只改变事件数不改变事件形状。真正会随流量变脸的是「账的覆盖面」：脚本写死 40 问、告警阈值写死 0.86、判例库按 3 条/天攒样本——三个「写死」都是按旧流量定格的账。压力核对查的不是系统扛不扛得住，是「按旧流量定格的东西还剩几处」。",
+            "en": "Why is (2) the most counter-intuitive? The 'load test' intuition is 'measure performance under high load' — but this pipeline's performance is independent of concurrency (the single-query path is serial, no shared state); load changes the number of events, never their shape. What really changes faces with flow is the books' coverage: the script hardcoded at 40 questions, the alert threshold hardcoded at 0.86, the precedent library sampling at 3 flags a day — three 'hardcodings', all books frozen at the old volume. The stress check does not ask whether the system can take it; it asks how much is still frozen at the old volume."
+          }
+        },
+        {
+          "h": {
+            "zh": "延伸：第 112 天只切开关",
+            "en": "Extension: day 112 only flips the switch"
+          },
+          "p": {
+            "zh": "空转日之后，全量的前置件全部就位：判例库 3 条规则消化翻案（第 98 天）、对读白名单与加速项挂好、四本闸线按 200 卷重挂、运行手册添一行「细网期第一响先查量纲」。第 112 天的动作因此被压缩到一行：改卷数参数、开流量开关、当天只读三个数——4.3 美元是否贴线、848 毫秒是否原样、命中率是否带内。时钟不动：命中率第 6 点、忠实度第 4 点，宣判最早第 106/110 天——全量不改变宣判节奏，只改变读数的密度。队列下一件：第 100 天全量前最后一段缓冲——把第 95 天排查单、第 96 天对读、第 98 天判例库三条新流程在 40 卷上再合练一天：流程过一遍再放量。",
+            "en": "After the idle day, every full-volume prerequisite is in place: the precedent library's 3 rules digest the flips (day 98), the tracer's whitelist and accelerator are hung, all four gates re-hung for 200 sheets, the runbook gains one line — 'in the fine-mesh period, check the dimension first'. Day 112's move is therefore compressed to one line: change the sheet-count parameter, open the flow switch, and read three numbers that day — is the cash at 4.3 on the line, is the latency still 848 as-is, is the hit rate in band. Clocks unmoved: hit rate point 6, fidelity point 4, verdicts no earlier than day 106/110 — full volume changes the readings' density, not the verdicts' rhythm. Next in the queue: day 100's last buffer before full volume — one rehearsal day running day 95's sweep sheet, day 96's tracing, and day 98's precedent library together on 40 sheets: rehearse the process before turning up the volume."
+          },
+          "deep": {
+            "zh": "为什么全量日要「只切开关」？因为第 84 天宣读会的纪律——宣判只执行不临场：全量当天如果还要现场改脚本、重算闸线、签预案，说明前置件没收齐，开关就不该切。把全量压缩成「一个参数＋三个读数」，是把 13 天准备期的复利兑现：每一天的前置工作都换成了开关日的「不做」。这也回答了「为什么要提前 13 天空转」：空转日的 90 分钟落在 13 天的窗口里，买的是开关日的 0 项临场改动。",
+            "en": "Why must day 112 'only flip the switch'? Because of day 84's verdict discipline — verdicts execute, never improvise: if full-volume day still needs live script edits, gate recomputation, or plan signing, the prerequisites aren't collected and the switch shouldn't be flipped. Compressing full volume into 'one parameter＋three readings' cashes in the compounding of 13 days of preparation: each day's prerequisite work converts into 'not doing' on switch day. It also answers 'why idle 13 days early': the idle day's 90 minutes, landed inside a 13-day window, buy the switch day's zero live edits."
+          }
+        }
+      ],
+      "action": {
+        "h": {
+          "zh": "动手（15 分钟）",
+          "en": "Hands-on (15 min)"
+        },
+        "p": {
+          "zh": "给你的台账做一次流量核对（不用等全量）：① 把每本账的读数公式写成「随什么变」——现金随卷数线性、延迟随单问路径、命中率带宽随 √n。（提示：写不出「随什么变」的账，全量时就是第一个静默变脸的。）② 按新流量把闸线重挂一行——现金×倍数、延迟原样、带宽÷√倍数。（提示：带宽按样本量算，不是按流量倍数除——公式里的 n 是样本数。）③ 检查三处「写死」——脚本里的卷数、告警里的金额、判例库的日容量。（提示：搜代码里的 40、0.86、3 条——写死的数字就是事故的预留位。）",
+          "en": "Run a flow check on your own ledgers (no need to wait for full volume): (1) Write each ledger's reading formula as 'changes with what' — cash linear in sheet count, latency in the single-query path, hit-rate band in √n. (Hint: a ledger that can't say what it changes with is the first to change faces silently at full volume.) (2) Re-hang one line per gate at the new flow — cash ×multiple, latency as-is, band ÷√multiple. (Hint: compute the band from the sample size, not by dividing by the flow multiple — the n in the formula is the number of samples.) (3) Check three 'hardcodings' — the sheet count in scripts, the dollar figure in alerts, the daily capacity in the precedent library. (Hint: search your code for 40, 0.86, 3 — hardcoded numbers are reserved seats for incidents.)"
+        }
+      },
+      "takeaway": {
+        "zh": "压力核对日＝账不动闸动：现金 0.86×5＝4.3 美元/天原样重挂、延迟 848/688 毫秒原样复挂、命中率带宽 ±0.18 收到 ±0.08；空转 90 分钟、0 美元，抓「写死的老账」——第 112 天只切开关：改卷数、读三个数，零临场改动。",
+        "en": "The stress check ＝ books unchanged, gates re-hung: cash 0.86×5＝$4.30/day re-hung as-is, latency 848/688 ms re-hung as-is, hit-rate band ±0.18 narrowed to ±0.08; 90 idle minutes, $0, to catch the hardcoded old books — day 112 only flips the switch: change the count, read three numbers, zero live edits."
+      },
+      "anim": {
+        "tpl": "bench",
+        "coverHook": {
+          "zh": "±0.18→±0.08：账不动，闸重挂",
+          "en": "±0.18→±0.08: books unchanged, gates re-hung"
+        },
+        "hook": {
+          "zh": "流量×5 不改变单问路径，改变的是读数的统计形状——空转一天，把三本闸线按公式重挂。",
+          "en": "Flow ×5 doesn't change the single-query path; it changes the readings' statistical shape — one idle day to re-hung three gates by formula."
+        },
+        "models": [
+          {
+            "k": "cash",
+            "name": {
+              "zh": "现金闸 · 线性×5",
+              "en": "Cash gate · linear ×5"
+            }
+          },
+          {
+            "k": "latency",
+            "name": {
+              "zh": "延迟账 · 原样复挂",
+              "en": "Latency · re-hung as-is"
+            }
+          },
+          {
+            "k": "band",
+            "name": {
+              "zh": "命中率闸 · 1/√n",
+              "en": "Hit-rate gate · 1/√n"
+            }
+          },
+          {
+            "k": "script",
+            "name": {
+              "zh": "脚本核对 · 空跑 200 卷",
+              "en": "Script check · idle 200 sheets"
+            }
+          }
+        ],
+        "recipes": [
+          {
+            "k": "naive",
+            "tag": {
+              "zh": "配方 A · 直觉口径：全量＝流量×5，全部重测",
+              "en": "Recipe A · intuition: full volume＝×5, retest everything"
+            },
+            "scores": [
+              55,
+              48,
+              62,
+              40
+            ]
+          },
+          {
+            "k": "formula",
+            "tag": {
+              "zh": "配方 B · 公式口径：账不动闸动，各按各的公式重挂",
+              "en": "Recipe B · formula: books unchanged, each gate by its own law"
+            },
+            "scores": [
+              96,
+              98,
+              93,
+              95
+            ]
+          }
+        ],
+        "readoutZh": {
+          "recipe": {
+            "num": "90 分钟",
+            "cap": "空转核对 · 新增现金 0 美元"
+          },
+          "flip": {
+            "num": "±0.18→±0.08",
+            "cap": "命中率带宽 · ÷√5 收窄"
+          },
+          "noise": {
+            "num": "4.3 美元",
+            "cap": "全量日现金 · 0.86×5 贴线"
+          }
+        },
+        "readoutEn": {
+          "recipe": {
+            "num": "90 min",
+            "cap": "idle check · $0 new cash"
+          },
+          "flip": {
+            "num": "±0.18→±0.08",
+            "cap": "hit-rate band · ÷√5"
+          },
+          "noise": {
+            "num": "$4.30",
+            "cap": "full-volume day · 0.86×5"
+          }
+        },
+        "verdictZh": "全量不是重测是重挂：现金×5、延迟不动、带宽÷√5——三本账各按各的公式，空转一天验完，第 112 天只切开关。",
+        "verdictEn": "Full volume is not a retest but a re-hang: cash ×5, latency unchanged, band ÷√5 — each ledger by its own law, one idle day to verify, day 112 only flips the switch.",
+        "note": {
+          "zh": "示意：第 99 天全量前压力核对的成色（0–100，越高越接近「三本闸线按公式挂对、无临场改动」）。配方 A 直觉口径：现金 55——重测一天全量流量才发现线性，白付一天；延迟 48——重新压测测出同样的 848，还漏了脚本写死 40 问；带宽 62——按流量÷5 而不是 √n 重算，刻度挂错；脚本 40——不管不问，全量第一天只核对 40 卷。配方 B 公式口径：延迟 98——848/688 原样复挂＋空跑 200 卷抓写死；现金 96——0.86×5＝4.3 一行重挂；脚本 95；带宽 93——±0.08 按 √n 收窄。核对成本 90 分钟、新增现金 0 美元。",
+          "en": "Illustrative: day 99's pre-full-volume stress check, graded 0–100 (higher ＝ closer to 'all three gates hung by formula, zero live edits'). Recipe A intuition: cash 55 — a full day of full-flow retesting to discover linearity, a day wasted; latency 48 — a fresh load test measures the same 848 and still misses the script hardcoded at 40; band 62 — recomputed by ÷5 instead of √n, the scale hung wrong; script 40 — untouched, day one of full volume checks only 40 sheets. Recipe B formula: latency 98 — 848/688 re-hung as-is＋200-sheet idle run catches the hardcodings; cash 96 — 0.86×5＝4.3 on one line; script 95; band 93 — ±0.08 by √n. Check cost: 90 minutes, $0 new cash."
+        },
+        "viz": [
+          {
+            "routes": [
+              {
+                "tag": "现金闸 · 线性×5",
+                "cls": "",
+                "verdict": "0.86→4.3 美元/天",
+                "vcls": ""
+              },
+              {
+                "tag": "延迟账 · 只随单问",
+                "cls": "",
+                "verdict": "✓ 848/688 原样",
+                "vcls": " materin-learn-viz__route-word--ok"
+              },
+              {
+                "tag": "命中率闸 · ∝1/√n",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "±0.18→±0.08",
+                "vcls": ""
+              }
+            ],
+            "label": "三本账三种变法：×5、不动、÷√5",
+            "en": "Three books, three laws: ×5, unchanged, ÷√5"
+          },
+          {
+            "chips": [
+              {
+                "tag": "脚本写死 40 问 · 漏 160 卷"
+              },
+              {
+                "tag": "判据预写 · 数值算出"
+              },
+              {
+                "tag": "空转 0 美元 · 事故 4.3"
+              },
+              {
+                "tag": "新刻度先验再入账"
+              }
+            ],
+            "label": "静默变脸先抓：写死的老账",
+            "en": "Catch the silent rewrites: hardcoded old books"
+          },
+          {
+            "wide": true,
+            "bars": [
+              {
+                "tag": "判分×5",
+                "val": 56,
+                "cls": "",
+                "txt": "0.48→2.4 美元/天"
+              },
+              {
+                "tag": "灰带×5",
+                "val": 42,
+                "cls": "",
+                "txt": "0.36→1.8 美元/天"
+              },
+              {
+                "tag": "对读全量",
+                "val": 2,
+                "cls": " materin-learn-viz__bar--en",
+                "txt": "240 token×200 卷≈0.1"
+              },
+              {
+                "tag": "全量日合计",
+                "val": 100,
+                "cls": "",
+                "txt": "2.4＋1.8＋0.1＝4.3"
+              }
+            ],
+            "label": "4.3＝2.4＋1.8＋0.1，贴线重挂",
+            "en": "$4.30＝2.4＋1.8＋0.1, re-hung at the line"
+          },
+          {
+            "routes": [
+              {
+                "tag": "全量就是改卷数",
+                "cls": "",
+                "verdict": "✗ 三件不备＝事故×5",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "延迟要重新压测",
+                "cls": "",
+                "verdict": "✗ 测出同样的 848",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "带宽收窄放宽预案",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "✗ 细网期先查量纲",
+                "vcls": " materin-learn-viz__route-word--bad"
+              }
+            ],
+            "label": "按旧流量定格的东西还剩几处",
+            "en": "How much is still frozen at the old volume"
+          },
+          {
+            "routes": [
+              {
+                "tag": "第 95 天 · 排查单",
+                "cls": "",
+                "verdict": "10 分钟定位",
+                "vcls": ""
+              },
+              {
+                "tag": "第 96 天 · 对读",
+                "cls": "",
+                "verdict": "0.012 美元/天",
+                "vcls": ""
+              },
+              {
+                "tag": "第 98 天 · 判例库",
+                "cls": "",
+                "verdict": "省 15 分钟/天",
+                "vcls": ""
+              },
+              {
+                "tag": "今天 · 空转核对",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "90 分钟 · 0 美元",
+                "vcls": ""
+              },
+              {
+                "tag": "第 112 天 · 全量",
+                "cls": "",
+                "verdict": "只切开关",
+                "vcls": ""
+              }
+            ],
+            "label": "前置件全齐：开关只剩一个参数",
+            "en": "All prerequisites in: one parameter left to flip"
+          }
+        ]
+      }
     }
   ]
 }
