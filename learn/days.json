@@ -25692,6 +25692,333 @@
           }
         ]
       }
+    },
+    {
+      "n": 100,
+      "stage": 4,
+      "week": 15,
+      "tpl": "think",
+      "date": "2027-01-02",
+      "title": {
+        "zh": "合练日：流程跑通再放量",
+        "en": "The dress rehearsal: run the flow before the volume"
+      },
+      "subtitle": {
+        "zh": "阶段四第十六课。全量前最后一次合练：判例消化、对读分诊、加速排查三条新流程在 40 卷上各跑一遍——合练抓出对读白名单的漏匹配，白名单补一行（0 美元）；90 分钟、新增现金 0 美元，三条流程从「写好的」变成「跑通的」，第 112 天开关只切流量不切流程。",
+        "en": "Stage four's sixteenth lesson. The last rehearsal before full volume: the three new flows — precedent digestion, tracing triage, accelerated sweeps — each run once on 40 sheets; the drill catches a whitelist miss, one whitelist line fixes it ($0); 90 minutes, $0 new cash, the flows go from 'written' to 'run' — day 112 flips the flow volume, not the flows."
+      },
+      "sections": [
+        {
+          "h": {
+            "zh": "机制：三条流程各跑一遍",
+            "en": "Mechanism: each flow runs once"
+          },
+          "p": {
+            "zh": "今天不切流量、不加卷——40 卷照旧，跑的是流程不是流量。第 98 天落了三条新流程：判例库消化（翻案回写白名单、真病沉淀排查单）、对读分诊（no-source 标记→排查单）、加速排查（三行变一行）。合练的定义是「每条流程至少触发一次」：①判例消化——本周判例库进 2 条新判例，按双门槛（重复出现＋可写成判据）各走一遍准入，1 条写成白名单行、1 条留台账攒样本；②对读分诊——40 卷里出现的 no-source 标记逐条走排查单，验「标记→定位→修」的链路自己在转；③加速排查——第 95 天的三行排查按新排查单重走一遍，对表「加速项第一行就命中」的预期。合练完成的判据只有一条：三条流程各自留下「跑了、通了、耗时」三行记录，没有一条靠临场发挥。",
+            "en": "No flow change today, no extra sheets — the same 40, but what runs is the process, not the volume. Day 98 landed three new flows: precedent digestion (flips write back to the whitelist, real defects settle into the sweep sheet), tracing triage (no-source flags → sweep sheet), and the accelerated sweep (three lines folded into one). A rehearsal means 'each flow fires at least once': (1) precedent digestion — two new precedents this week each pass the double gate (repeated ＋ writable as a rule); one becomes a whitelist line, one stays in the ledger to gather samples; (2) tracing triage — every no-source flag in the 40 sheets walks the sweep sheet, proving the 'flag → locate → fix' loop runs on its own; (3) the accelerated sweep — day 95's three-line sweep re-walked on the new sheet, checking the expectation 'the accelerator line hits first'. The drill is done when each flow leaves three lines — ran, passed, time taken — and none of them relied on improvisation."
+          },
+          "deep": {
+            "zh": "为什么合练的对象是流程而不是人？因为第 84 天宣读会立的纪律是「宣判只执行不临场」，而「不临场」的前提是每个动作都有位置——流程就是动作的位置。压力核对（第 99 天）验的是账的量纲，合练验的是动作的接线：一条流程若只在文档里成立、在人手上没走过，全量第一天它就会退化成「临场发挥」，而临场发挥正是第 84 天要消灭的东西。流程合练的产出不是数字，是「每个动作都有出处」这份证据。",
+            "en": "Why rehearse the flows and not the people? Because day 84's readout rule — 'the verdict executes, nothing improvised' — holds only if every move has a place, and a flow is exactly that place. The stress check (day 99) verified the books' dimensions; the rehearsal verifies the wiring of actions: a flow that exists only in the document, never walked by human hands, degrades into improvisation on day one of full volume — and improvisation is what day 84 set out to kill. The rehearsal's product is not a number but the evidence that every move has a citation."
+          }
+        },
+        {
+          "h": {
+            "zh": "为什么：跑通的才算前置件",
+            "en": "Why: only a run flow counts as ready"
+          },
+          "p": {
+            "zh": "为什么「写好了」不算就绪？因为流程和代码一样，没跑过就有 bug——今天的合练真抓出一处：对读白名单的第一例（第 97 天「无需手续」对「需事前审批」）在今天的 40 卷里再现同义改写的第二种说法——「无须事先核准」，白名单按字面匹配没接住，标记落进排查单走了一遍全流程（15 分钟），定位后白名单补一行「须／需＋事前／事先＋审批／核准」的变体组（0 美元，对读提示＋约 30 token/卷）。这正是合练要买的：漏匹配在全量日意味着每天 5 条标记全部人工排查（25 分钟/天），白名单一行把它折回 2 分钟——90 分钟合练换全量后每天省 23 分钟，两天回本。",
+            "en": "Why doesn't 'written down' count as ready? Because a flow, like code, ships with bugs if it has never run — today's drill catches one for real: the tracing whitelist's first entry (day 97's 'no formalities needed' vs 'needs prior approval') meets a second paraphrase in today's 40 sheets — 'no prior sign-off required'. The whitelist matches by wording and misses; the flag drops to the sweep sheet and walks the full loop (15 minutes); located, the whitelist gains one variant line 'prior ＋ approval ／ sign-off ／ clearance' ($0; about +30 tokens a sheet). That is exactly what a rehearsal buys: a miss on day 112 means every flag swept by hand — 25 minutes a day; one whitelist line folds it back to 2 — 90 drill minutes save 23 a day after full volume, payback in two days."
+          },
+          "deep": {
+            "zh": "为什么白名单用「变体组」而不是逐字枚举？因为同义改写是开放集合——「无需／无须／不必」乘「事前／事先」乘「审批／核准／批准」的组合每遇一例添一例，逐字枚举永远追不上。变体组（词槽）把匹配从「句子对句子」降到「部件对部件」，新说法只要落在槽里就自动接住——这是第 91 天判据「可执行」的落地形态：一条规则要能被机器执行，先要能被机器匹配。",
+            "en": "Why a variant group instead of literal listings? Because paraphrase is an open set — 'no need ／ not required ／ unnecessary' times 'prior ／ advance' times 'approval ／ sign-off ／ clearance' grows one combination per case, and literal listings never catch up. A variant group (word slots) drops the match from 'sentence vs sentence' to 'part vs part': any new phrasing that lands in a slot is caught automatically — the runnable form of day 91's rule criterion: before a rule can be executed by a machine, it must first be matchable by a machine."
+          }
+        },
+        {
+          "h": {
+            "zh": "算一笔账：23 分钟/天的合练",
+            "en": "The math: a 23-minute-a-day rehearsal"
+          },
+          "p": {
+            "zh": "先列分项再写总数。合练工时：判例准入 2 条各 10 分钟＝20；对读分诊 1 条标记全流程 15；加速排查对表 10；白名单补行与验证 15；记录与清单 30——合计 90 分钟，新增现金 0 美元。省出的账：全量日标记约 5 条/天（2.5%×200），无白名单变体组时逐条人工排查 5 分钟/条＝25 分钟/天；补行后 4/5 条自动翻案、只剩 1 条入排查单＝2 分钟——每天省 23 分钟。月账 22 天：506 分钟≈8.4 小时；合练投入 90 分钟，回本约 1.7 天。现金账复核：对读＋30 token/卷×200 卷×0.000002≈0.012 美元/天，贴 4.3 美元闸线不动；判例库容量 3 条/天不变。核对：90＝20＋15＋10＋15＋30；23＝25−2；506≈23×22。",
+            "en": "Line items first, then the total. Drill hours: precedent admission, 2 × 10＝20; tracing triage, one flag through the full loop, 15; accelerated sweep against the sheet, 10; whitelist line and verification, 15; records and checklist, 30 — 90 minutes, $0 new cash. What it saves: a full-volume day brings about 5 flags a day (2.5%×200); without the variant group each is swept by hand at 5 minutes — 25/day; with the line, 4 of 5 flip automatically and 1 reaches the sweep sheet — 2 minutes — saving 23 a day. Month at 22 days: 506 minutes ≈ 8.4 hours; payback for the 90-minute drill, about 1.7 days. Cash check: tracing ＋30 tokens×200 sheets×0.000002 ≈ $0.012/day, the $4.30 gate line untouched; library capacity 3/day unchanged. Verify: 90＝20＋15＋10＋15＋30; 23＝25−2; 506≈23×22."
+          },
+          "deep": {
+            "zh": "为什么按「每分钟省多少」而不是「总共省多少」算回本？因为流程维护是年金不是首付——白名单行、排查单加速项的收益按天发生，合练投入是一次性的；「回本天数」把两种时间单位折算到同一把尺上，才比较得出「值不值」。第 98 天的判例库（65 分钟买 15 分钟/天）与今天的白名单行（90 分钟买 23 分钟/天）共用同一公式：一次性投入÷日节省＝回本天数——这是阶段四「资产化」三条目（判例、白名单、排查单）的统一估值法。",
+            "en": "Why payback per day saved rather than a lump sum? Because flow maintenance is an annuity, not a down payment — the whitelist line and the sweep accelerator pay out daily while the drill is one-off; 'payback days' folds both time units onto one ruler so 'worth it' can be compared. Day 98's library (65 minutes buys 15/day) and today's line (90 minutes buys 23/day) share one formula: one-off cost ÷ daily saving ＝ payback days — the common valuation for all three assets of stage four: precedents, whitelist, sweep sheet."
+          }
+        },
+        {
+          "h": {
+            "zh": "误区：合练就是再跑一遍日巡",
+            "en": "Misconception: a rehearsal is just another patrol"
+          },
+          "p": {
+            "zh": "三个打破直觉的点。①「40 卷天天在跑，不用专门合练」：日巡跑的是读数，合练跑的是流程——日巡里流程若没被触发（本周恰好没有新判例、恰好没有标记），它就还是没跑过；合练把「触发」变成必做项，每条流程至少过一次。②「流程跑通一次就够了」：不对——今天验出的是「白名单对第二种说法失灵」，同类漏洞（第三种说法、别的词槽）依然可能存在；合练的正确姿势是「跑通＋记录失灵点」，失灵点回写白名单/排查单，让每次合练都比上次多接住一类。③「合练应该在全量前一天」：太晚——合练抓出的改动（今天＋30 token/卷、补一行）也要走「改动→台账→次日复验」的节奏，压到前一天就没有复验窗口；合练放在窗口中段（今天，第 100 天），留 12 天消化。",
+            "en": "Three points that break intuition. (1) 'The 40 sheets run daily anyway — no drill needed': the patrol runs readings; the drill runs flows — if a flow never fires during patrols (no new precedent, no flag this week), it still has never run; the drill makes firing itself the mandatory item, each flow at least once. (2) 'One clean pass is enough': no — today's catch is 'the whitelist misses the second paraphrase'; siblings (a third phrasing, another slot) may still lurk; the drill's posture is 'run ＋ record the miss', and the miss writes back so each drill catches one more class than the last. (3) 'Rehearse the day before full volume': too late — drill findings (today ＋30 tokens, one line) still follow the 'change → ledger → next-day re-verify' rhythm; crammed into the eve there is no re-verify window. Mid-window (today, day 100) leaves 12 days to digest."
+          },
+          "deep": {
+            "zh": "为什么「触发即合练」的等价物不成立？因为日巡的注意力预算分给读数（四行台账、15 点时钟），流程触发只占余量——一个「恰好没触发」的流程可以无限期不被验。合练的本质是把验证对象从「系统输出」切到「系统动作」：输出有台账盯着，动作只有刻意的演练盯着。全量放大的是事件数，动作的缺陷按事件数复利——5 条/天的标记若走的是没跑过的分诊流程，放大 5 倍就是 5 份手忙脚乱。",
+            "en": "Why can't patrols substitute for drills? A patrol's attention budget goes to readings (four ledger lines, the 15-point clock); flow triggers only get the slack — a flow that 'happens not to fire' can stay unverified indefinitely. A drill moves the object of verification from 'system outputs' to 'system actions': outputs have ledgers watching; actions only have deliberate rehearsal. Full volume multiplies events, and action defects compound with events — 5 flags a day through an unrun triage flow is 5 cases of scrambling."
+          }
+        },
+        {
+          "h": {
+            "zh": "延伸：流程清单与开关日",
+            "en": "Extension: the flow checklist and the switch day"
+          },
+          "p": {
+            "zh": "合练日之后，全量前置件从「件」升级成「清单」：①判例库——准入双门槛跑过、白名单 2 行变体组、台账攒样本区在记；②对读——分诊链路跑通、漏匹配已补、＋30 token 计入日账；③排查单——加速项第一行命中过一次、三行变一行的省时对过账；④闸线——第 99 天按 200 卷重挂完毕。第 112 天开关日的动作因此再加一层「零临场」：不只读三个数，还要「只执行清单上的动作」——清单上没有的临场操作一律不做，留给次日排查。队列下一件：第 101 天进入全量前最后缓冲段——重读阶段四 15 天台账，把「哪些读数进了闸线、哪些只进台账」盘一遍，给第 112 天的三个数腾出干净的注意力。",
+            "en": "After the drill, the full-volume prerequisites upgrade from 'items' to a 'checklist': (1) the library — double gate walked, a two-line variant whitelist, the sample ledger recording; (2) tracing — the triage loop run end to end, the miss patched, ＋30 tokens booked; (3) the sweep sheet — the accelerator line has hit once, the three-to-one saving checked; (4) the gates — re-hung for 200 sheets on day 99. The switch day's 'zero improvisation' thus gains a layer: not only read three numbers, but 'execute only what the checklist lists' — any off-list live move is deferred to next-day sweeping. Next in the queue: day 101 opens the last buffer before full volume — re-reading stage four's 15 days of ledgers to sort 'which readings feed the gates and which only the ledger', clearing clean attention for the three numbers of day 112."
+          },
+          "deep": {
+            "zh": "为什么前置件要「清单化」而不是口头「都齐了」？因为「齐不齐」是判断，「哪五件齐」是证据——第 84 天宣读会的教训是临场争论最贵：若全量当天有人问「排查单加速项验过吗」，口头回答是记忆，清单回答是第 100 天的三行记录。清单化的深层收益是把「放心」从人的记性搬到纸面：开关日的注意力预算只有三个数的空间，清单把其余 13 天的工作封存成「可指认的完成」，注意力不再被「是不是忘了什么」分走——这正是第 84 天「宣判只执行」在准备期最后一环的兑现。",
+            "en": "Why turn prerequisites into a checklist instead of a spoken 'all set'? Because 'ready or not' is a judgment while 'which five are ready' is evidence — day 84's lesson was that live argument costs most: if someone asks on the switch day 'was the accelerator verified?', a spoken answer is memory; a checklist answer is day 100's three-line record. The deeper gain moves 'confidence' from human recall onto paper: the switch day's attention budget has room for exactly three numbers, and the checklist seals the other 13 days' work into 'completed and citable', so attention stops leaking to 'did we forget something' — day 84's 'execute, don't improvise' cashed in at the last link of preparation."
+          }
+        }
+      ],
+      "takeaway": {
+        "zh": "合练日＝流程过一遍再放量：判例准入、对读分诊、加速排查三条流程各触发一次，抓出白名单漏匹配、补一行变体组（0 美元）；90 分钟买全量后每天省 23 分钟、约 1.7 天回本——写好的不算就绪，跑通的才算前置件。",
+        "en": "The rehearsal ＝ run the flow before the volume: precedent admission, tracing triage, accelerated sweep each fire once; the drill catches a whitelist miss and patches one variant line ($0); 90 minutes buys 23 minutes a day after full volume, payback about 1.7 days — written isn't ready; run is."
+      },
+      "action": {
+        "h": {
+          "zh": "动手（15 分钟）",
+          "en": "Hands-on (15 min)"
+        },
+        "p": {
+          "zh": "给你自己的流程做一次触发检查（不用等放量）：① 列出你最近两周新增的三条流程——写进文档的规则、沉淀的判据、改过的模板。（提示：只在文档里存在、从没被一件事触发过的流程，写上「未跑」。）② 给每条流程补一行「触发条件」——什么样的事件会让它启动。（提示：写不出触发条件的流程，放量时永远不会启动。）③ 挑一条触发概率最低的，在现有流量上人为触发一次——制造一个小案例走全流程。（提示：合练的价值在「跑过」，不在「跑出问题」——没跑过的流程才是最大的风险。）",
+          "en": "Run a firing check on your own flows (no need to wait for scale): (1) list the three flows you added in the last two weeks — rules written into docs, settled criteria, edited templates. (Hint: a flow that exists only in the doc and has never been fired by a single event gets marked 'not run'.) (2) give each flow one line of 'firing condition' — which event starts it. (Hint: a flow with no writable firing condition never starts at scale.) (3) pick the least likely to fire and force-fire it once on current volume — manufacture a small case and walk the whole loop. (Hint: the drill's value is 'has run', not 'found bugs' — the unrun flow is the biggest risk.)"
+        }
+      },
+      "anim": {
+        "tpl": "think",
+        "hook": {
+          "zh": "写好的不算就绪——白名单漏掉第二种说法，全量日就是 25 分钟/天的人工排查。",
+          "en": "Written isn't ready — a whitelist miss on the second paraphrase becomes 25 minutes a day of hand-sweeping at full volume."
+        },
+        "coverHook": {
+          "zh": "90 分钟合练买每天省 23 分钟",
+          "en": "90 drill minutes buy 23 minutes back every day"
+        },
+        "question": {
+          "zh": "三条新流程：跑没跑过怎么算数？",
+          "en": "Three new flows: when does 'has run' count?"
+        },
+        "fastTagZh": "口头确认 · 「都写好了」",
+        "fastTagEn": "verbal check · 'it's all written down'",
+        "fastTokens": [
+          "文档 3 条 · 已写",
+          "触发 0 次 · 全未跑",
+          "全量日 · 临场发挥"
+        ],
+        "fastVerdictZh": "✗ 写好的不算就绪：流程 bug 全量日现付",
+        "fastVerdictEn": "✗ written isn't ready: flow bugs billed live on the switch day",
+        "thinkTagZh": "合练 90 分钟 · 三条各触发一次",
+        "thinkTagEn": "90-minute drill · each flow fires once",
+        "thinkTokens": [
+          {
+            "w": "①判例准入 · 2 条各 10 分"
+          },
+          {
+            "w": "1 条进白名单 · 1 条留台账"
+          },
+          {
+            "w": "②对读分诊 · 标记全流程"
+          },
+          {
+            "w": "15 分钟 · 链路自己在转"
+          },
+          {
+            "w": "白名单漏第二种说法",
+            "bad": true
+          },
+          {
+            "w": "变体组补一行 · 0 美元"
+          },
+          {
+            "w": "③加速排查 · 第一行命中"
+          },
+          {
+            "w": "三行变一行 · 对表通过"
+          },
+          {
+            "w": "清单三行记录 · 跑通",
+            "ans": true
+          }
+        ],
+        "slowVerdictZh": "✓ 跑通的才算前置件：90 分钟 · 每天 −23 分钟",
+        "slowVerdictEn": "✓ only a run flow is a prerequisite: 90 minutes · −23 minutes a day",
+        "readoutZh": {
+          "fast": {
+            "num": "25 分钟/天",
+            "cap": "漏匹配全量日 · 逐条人工排查"
+          },
+          "think": {
+            "num": "90 分钟",
+            "cap": "合练一次 · 三条各触发"
+          },
+          "aime": {
+            "num": "1.7 天",
+            "cap": "回本 · 每天 −23 分钟"
+          }
+        },
+        "readoutEn": {
+          "fast": {
+            "num": "25 min/day",
+            "cap": "whitelist miss at volume · all by hand"
+          },
+          "think": {
+            "num": "90 min",
+            "cap": "one drill · each flow fires"
+          },
+          "aime": {
+            "num": "1.7 days",
+            "cap": "payback · −23 min/day"
+          }
+        },
+        "note": {
+          "zh": "示意：第 100 天全量前合练。三条流程在 40 卷上各触发一次：判例准入 2 条（1 条写成白名单变体组、1 条留台账攒样本）20 分钟；对读分诊 1 条标记走全流程 15 分钟——期间抓出白名单按字面匹配漏掉「无须事先核准」这一型，补一行变体组（须／需×事前／事先×审批／核准），0 美元、对读＋30 token/卷≈0.012 美元/天；加速排查按新排查单对表 10 分钟，加速项第一行命中。合计 90 分钟、新增现金 0 美元。省出的账：全量日约 5 条标记/天，无变体组逐条人工 5 分钟＝25 分钟/天；补行后 4/5 自动翻案、1 条入排查单＝2 分钟——每天省 23 分钟，90 分钟投入约 1.7 天回本。合练完成的判据：三条流程各留「跑了、通了、耗时」三行记录，第 112 天只执行清单上的动作。",
+          "en": "Illustrative: day 100's pre-full-volume rehearsal. Three flows each fire once on 40 sheets: precedent admission, 2 precedents (1 becomes a whitelist variant line, 1 stays in the ledger) 20 minutes; tracing triage, 1 flag through the full loop 15 minutes — catching that the whitelist's literal match misses 'no prior sign-off required'; one variant line added (prior × approval ／ sign-off ／ clearance), $0, tracing ＋30 tokens a sheet ≈ $0.012/day; accelerated sweep re-walked against the new sheet 10 minutes, the accelerator line hitting first. Ninety minutes total, $0 new cash. What it saves: a full-volume day brings about 5 flags; without the line, 5 minutes each by hand ＝ 25/day; with it, 4 of 5 flip automatically and 1 reaches the sweep sheet ＝ 2 — saving 23 a day, the 90 minutes back in about 1.7 days. Done means each flow leaves three lines — ran, passed, time — and day 112 executes only what the checklist lists."
+        },
+        "viz": [
+          {
+            "routes": [
+              {
+                "tag": "①判例消化 · 双门槛",
+                "cls": "",
+                "verdict": "2 条 · 20 分钟",
+                "vcls": ""
+              },
+              {
+                "tag": "②对读分诊 · 全链路",
+                "cls": "",
+                "verdict": "✗ 漏匹配 · 补行",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "③加速排查 · 对表",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "✓ 第一行命中",
+                "vcls": " materin-learn-viz__route-word--ok"
+              }
+            ],
+            "label": "三条流程各触发一次，不靠余量",
+            "en": "Each flow fires once, none by slack"
+          },
+          {
+            "routes": [
+              {
+                "tag": "口头确认「写好了」",
+                "cls": "",
+                "verdict": "✗ 触发 0 次",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "合练只跑一遍",
+                "cls": "",
+                "verdict": "✗ 失灵点不回写",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "跑通＋记录失灵点",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "✓ 每轮多接一类",
+                "vcls": " materin-learn-viz__route-word--ok"
+              }
+            ],
+            "label": "写好的不算就绪，跑通的才算",
+            "en": "Written isn't ready; run is"
+          },
+          {
+            "wide": true,
+            "bars": [
+              {
+                "tag": "人工排查账",
+                "val": 100,
+                "cls": "",
+                "txt": "25 分钟/天 · 无变体组"
+              },
+              {
+                "tag": "补行后账",
+                "val": 8,
+                "cls": " materin-learn-viz__bar--en",
+                "txt": "2 分钟/天 · 4/5 自动翻案"
+              },
+              {
+                "tag": "合练投入",
+                "val": 44,
+                "cls": "",
+                "txt": "90 分钟 · 一次性"
+              },
+              {
+                "tag": "对读增量",
+                "val": 3,
+                "cls": "",
+                "txt": "＋30 token · 0.012 美元/天"
+              }
+            ],
+            "label": "90 分钟买每天 −23 分钟，1.7 天回本",
+            "en": "90 minutes buy −23 a day, back in 1.7"
+          },
+          {
+            "routes": [
+              {
+                "tag": "日巡能替合练",
+                "cls": "",
+                "verdict": "✗ 流程可能零触发",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "全量前一天合练",
+                "cls": "",
+                "verdict": "✗ 没有复验窗口",
+                "vcls": " materin-learn-viz__route-word--bad"
+              },
+              {
+                "tag": "窗口中段合练",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "✓ 留 12 天消化",
+                "vcls": " materin-learn-viz__route-word--ok"
+              }
+            ],
+            "label": "合练放在哪：两个坑，一个走通",
+            "en": "Where to drill: two traps, one way through"
+          },
+          {
+            "routes": [
+              {
+                "tag": "第 98 天 · 三流程落库",
+                "cls": "",
+                "verdict": "判例＋白名单＋排查单",
+                "vcls": ""
+              },
+              {
+                "tag": "第 99 天 · 闸线重挂",
+                "cls": "",
+                "verdict": "✓ 空转验量纲",
+                "vcls": " materin-learn-viz__route-word--ok"
+              },
+              {
+                "tag": "今天 · 流程合练",
+                "cls": " materin-learn-viz__route-row--think",
+                "verdict": "✓ 验动作接线",
+                "vcls": " materin-learn-viz__route-word--ok"
+              },
+              {
+                "tag": "第 112 天 · 开关日",
+                "cls": "",
+                "verdict": "只执行清单动作",
+                "vcls": ""
+              }
+            ],
+            "label": "前置件清单化：开关日零临场",
+            "en": "Checklist ready: zero improvisation on day 112"
+          }
+        ]
+      }
     }
   ]
 }
